@@ -116,6 +116,11 @@ const confirmedByCoauthor = new Set([
   "The initialization of the learner model combining the Bayesian networks and the stereotypes methods",
   "There's No More Need to be a Night OWL: on the PR-OWL for a MEBN Tool Before Nightfall",
   "A new research tool for hybrid Bayesian networks using script language",
+  // CGU (Brazil's Office of the Comptroller General) work: the full text doesn't name the
+  // tool, but Rommel confirmed UnBBayes was used.
+  "Bayesian Models to Assess Risk of Corruption of Federal Management Units",
+  "Measuring the Risk of Public Contracts Using Bayesian Classifiers",
+  "Bayesian Networks on Income Tax Audit Selection - A Case Study of Brazilian Tax Administration",
 ].map(norm));
 const confirmedVenue: Record<string, string> = {
   [norm("There's No More Need to be a Night OWL: on the PR-OWL for a MEBN Tool Before Nightfall")]:
