@@ -1,0 +1,1770 @@
+[
+ {
+  "title": "UnBBayes: Modeling Uncertainty for Plausible Reasoning in the Semantic Web",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa",
+   "Marcelo Ladeira",
+   "Laecio L. Santos",
+   "Shou Matsumoto"
+  ],
+  "year": 2010,
+  "venue": "Semantic Web (book, InTech, ed. Gang Wu), pp. 1-28",
+  "type": "chapter",
+  "url_or_doi": "10.5772/7315",
+  "citations": {
+   "count": 13,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "UnB (Brazil) + GMU C4I (USA)",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html",
+   "Crossref",
+   "OpenAIRE",
+   "web search"
+  ]
+ },
+ {
+  "title": "Probabilistic Ontology and Knowledge Fusion for Procurement Fraud Detection in Brazil",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa",
+   "Marcelo Ladeira",
+   "Laecio L. Santos",
+   "Shou Matsumoto"
+  ],
+  "year": 2009,
+  "venue": "5th Uncertainty Reasoning for the Semantic Web workshop (URSW 2009) at ISWC 2009",
+  "type": "conference",
+  "url_or_doi": "http://c4i.gmu.edu/ursw/2009/papers/URSW2009_F2_CarvalhoEtAl.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "fraud detection (public procurement)",
+  "country_or_institution": "UnB (Brazil) + GMU C4I (USA)",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html",
+   "web search",
+   "GMU klaskey papers directory (full-text check)"
+  ]
+ },
+ {
+  "title": "Probabilistic Ontology and Knowledge Fusion for Procurement Fraud Detection in Brazil (revised, URSW II)",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Shou Matsumoto",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa",
+   "Marcelo Ladeira",
+   "Laecio L. Santos"
+  ],
+  "year": 2013,
+  "venue": "Uncertainty Reasoning for the Semantic Web II, LNCS 7123 (Springer)",
+  "type": "chapter",
+  "url_or_doi": "10.1007/978-3-642-35975-0_2",
+  "citations": {
+   "count": 15,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "fraud detection (public procurement)",
+  "country_or_institution": "UnB (Brazil) + GMU C4I (USA)",
+  "confidence": "high",
+  "found_via": [
+   "Crossref"
+  ]
+ },
+ {
+  "title": "A Performance Evaluation Tool for Multi-Sensor Classification Systems",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Kuo-Chu Chang"
+  ],
+  "year": 2009,
+  "venue": "12th International Conference on Information Fusion (FUSION 2009), Seattle (Best Student Paper)",
+  "type": "conference",
+  "url_or_doi": "http://isif.org/fusion2009.htm",
+  "citations": null,
+  "relation": "core",
+  "topic": "bayesian-networks",
+  "application_domain": "defense / sensor fusion",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "medium",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html"
+  ]
+ },
+ {
+  "title": "A Multi-Disciplinary Approach to High Level Fusion in Predictive Situational Awareness",
+  "authors": [
+   "Paulo C. G. Costa",
+   "Kathryn B. Laskey",
+   "Kuo-Chu Chang",
+   "Rommel N. Carvalho"
+  ],
+  "year": 2009,
+  "venue": "12th International Conference on Information Fusion (FUSION 2009)",
+  "type": "conference",
+  "url_or_doi": "http://seor.vse.gmu.edu/~klaskey/papers/Fusion2009_Prognos.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "defense / maritime situational awareness",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html",
+   "GMU klaskey papers directory (full-text check)"
+  ]
+ },
+ {
+  "title": "A First-Order Bayesian Tool for Probabilistic Ontologies",
+  "authors": [
+   "Paulo C. G. Costa",
+   "Marcelo Ladeira",
+   "Rommel N. Carvalho",
+   "Kathryn B. Laskey",
+   "Laecio L. Santos",
+   "Shou Matsumoto"
+  ],
+  "year": 2008,
+  "venue": "21st FLAIRS Conference, Uncertain Reasoning Special Track (AAAI Press), pp. 631-637",
+  "type": "conference",
+  "url_or_doi": "http://www.aaai.org/Library/FLAIRS/flairs08contents.php",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "UnB (Brazil) + GMU C4I (USA)",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html",
+   "GMU klaskey papers directory (full-text check)",
+   "web search"
+  ]
+ },
+ {
+  "title": "UnBBayes-MEBN: Comments on Implementing a Probabilistic Ontology Tool",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Laecio L. Santos",
+   "Shou Matsumoto",
+   "Marcelo Ladeira",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2008,
+  "venue": "IADIS Applied Computing 2008, Algarve, Portugal",
+  "type": "conference",
+  "url_or_doi": "https://www.researchgate.net/publication/229150798",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html",
+   "web search"
+  ]
+ },
+ {
+  "title": "A GUI Tool for Plausible Reasoning in the Semantic Web Using MEBN (book chapter)",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Laecio L. Santos",
+   "Shou Matsumoto",
+   "Marcelo Ladeira",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2009,
+  "venue": "Innovative Applications in Data Mining, Studies in Computational Intelligence vol. 169 (Springer), pp. 17-45",
+  "type": "chapter",
+  "url_or_doi": "http://www.springer.com/engineering/book/978-3-540-88044-8",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html"
+  ]
+ },
+ {
+  "title": "A GUI Tool for Plausible Reasoning in the Semantic Web using MEBN",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Laecio L. Santos",
+   "Marcelo Ladeira",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2007,
+  "venue": "Seventh International Conference on Intelligent Systems Design and Applications (ISDA 2007), Rio de Janeiro",
+  "type": "conference",
+  "url_or_doi": "10.1109/ISDA.2007.4389638",
+  "citations": {
+   "count": 5,
+   "source": "Crossref is-referenced-by-count, summed over two DOIs (10.1109/isda.2007.4389638: 1; 10.1109/isda.2007.127: 4) (2026-12)"
+  },
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html",
+   "Crossref"
+  ]
+ },
+ {
+  "title": "Consistency Algorithm for MEBN",
+  "authors": [
+   "Shou Matsumoto",
+   "Rommel N. Carvalho",
+   "Laecio L. Santos",
+   "Marcelo Ladeira",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2007,
+  "venue": "4th Congresso de Iniciacao Cientifica do DF / XIII Congresso de Iniciacao Cientifica da UnB",
+  "type": "conference",
+  "url_or_doi": null,
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html"
+  ]
+ },
+ {
+  "title": "GUI for Creating MEBN",
+  "authors": [
+   "Laecio L. Santos",
+   "Rommel N. Carvalho",
+   "Shou Matsumoto",
+   "Marcelo Ladeira",
+   "Paulo C. G. Costa",
+   "Bruno S. Tiussi"
+  ],
+  "year": 2007,
+  "venue": "4th Congresso de Iniciacao Cientifica do DF / XIII Congresso de Iniciacao Cientifica da UnB",
+  "type": "conference",
+  "url_or_doi": null,
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html"
+  ]
+ },
+ {
+  "title": "An Algorithm to Handle Structural Uncertainties in Learning Bayesian Network",
+  "authors": [
+   "Cleuber M. Fernandes",
+   "Wagner T. da Silva",
+   "Marcelo Ladeira"
+  ],
+  "year": 2004,
+  "venue": "JIISIC 2004",
+  "type": "conference",
+  "url_or_doi": "http://grise.upm.es/rearviewmirror/conferencias/jiisic04/Papers/32.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "learning-datamining",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html",
+   "web search"
+  ]
+ },
+ {
+  "title": "Based solution in Bayesian Networks for Prevention of Frauds in Credit Cards",
+  "authors": [
+   "Cleuber M. Fernandes",
+   "Wagner T. da Silva",
+   "Marcelo Ladeira"
+  ],
+  "year": 2004,
+  "venue": "Brazilian Symposium of Information Systems, Porto Alegre",
+  "type": "conference",
+  "url_or_doi": null,
+  "citations": null,
+  "relation": "core",
+  "topic": "applications",
+  "application_domain": "fraud detection (credit cards)",
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html"
+  ]
+ },
+ {
+  "title": "Structural Learning in Bayesian Networks Using Small Data Sets",
+  "authors": [
+   "Cleuber M. Fernandes"
+  ],
+  "year": 2003,
+  "venue": "M.Sc. thesis, Dept. of Computer Science, University of Brasilia (advisors: W. T. da Silva, M. Ladeira)",
+  "type": "thesis",
+  "url_or_doi": null,
+  "citations": null,
+  "relation": "core",
+  "topic": "learning-datamining",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html"
+  ]
+ },
+ {
+  "title": "UnBBayes with support for intranet/internet and wireless devices - UnBBayesServer",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Marcelo Ladeira",
+   "Raphael S. Teixeira",
+   "Thelmo E. S. Martins",
+   "Bruno G. P. Domingues"
+  ],
+  "year": 2003,
+  "venue": "9th Congresso de Iniciacao Cientifica da UnB",
+  "type": "conference",
+  "url_or_doi": null,
+  "citations": null,
+  "relation": "core",
+  "topic": "bayesian-networks",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html"
+  ]
+ },
+ {
+  "title": "Framework and API for Intelligent Systems Design Based on Influence Diagram and Multiply Sectioned Bayesian Network",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Michael S. Onishi"
+  ],
+  "year": 2003,
+  "venue": "Graduation project, Dept. of Computer Science, University of Brasilia",
+  "type": "thesis",
+  "url_or_doi": null,
+  "citations": null,
+  "relation": "core",
+  "topic": "decision",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html"
+  ]
+ },
+ {
+  "title": "Open and Platform Independent Tool For Probabilistic Networks",
+  "authors": [
+   "Marcelo Ladeira",
+   "Rommel N. Carvalho",
+   "Danilo C. Silva",
+   "Mario H. P. Vieira",
+   "Michael S. Onishi",
+   "Wagner T. Silva"
+  ],
+  "year": 2003,
+  "venue": "Anais do XXIII Congresso da Sociedade Brasileira de Computacao, v. I, p. 220",
+  "type": "conference",
+  "url_or_doi": null,
+  "citations": null,
+  "relation": "core",
+  "topic": "bayesian-networks",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html"
+  ]
+ },
+ {
+  "title": "Multiagent Bayesian Networks (Redes Bayesianas Multiagentes)",
+  "authors": [
+   "Marcelo Ladeira",
+   "Rosa M. Vicari",
+   "Helder Coelho"
+  ],
+  "year": 2002,
+  "venue": "Revista Eletronica de Iniciacao Cientifica (SBC), year II, vol. II, no. I",
+  "type": "journal",
+  "url_or_doi": "http://www.sbc.org.br/reic/edicoes/2002e1/tutoriais/Edicao_Marco_2002_Artigo13_Resumo.htm",
+  "citations": null,
+  "relation": "core",
+  "topic": "bayesian-networks",
+  "application_domain": null,
+  "country_or_institution": "UnB / UFRGS (Brazil); Univ. of Lisbon (Portugal)",
+  "confidence": "medium",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html"
+  ]
+ },
+ {
+  "title": "Development of the Java version of the UnBBayes Framework for probabilistic reasoning",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Michael S. Onishi",
+   "Marcelo Ladeira"
+  ],
+  "year": 2002,
+  "venue": "Congresso de Iniciacao Cientifica da UnB",
+  "type": "conference",
+  "url_or_doi": null,
+  "citations": null,
+  "relation": "core",
+  "topic": "bayesian-networks",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/publications.html"
+  ]
+ },
+ {
+  "title": "UnBBayes: a Java Framework for Probabilistic Models in AI",
+  "authors": [
+   "Shou Matsumoto",
+   "Rommel N. Carvalho",
+   "Marcelo Ladeira",
+   "Paulo C. G. Costa",
+   "Laecio L. Santos",
+   "Danilo Silva",
+   "Michael Onishi",
+   "Emerson Machado",
+   "Ke Cai"
+  ],
+  "year": 2011,
+  "venue": "Java in Academia and Research (iConcept Press)",
+  "type": "chapter",
+  "url_or_doi": "https://www.semanticscholar.org/paper/c099dc3aa16322f04a28b48e2b123b1de8e0caca",
+  "citations": null,
+  "relation": "core",
+  "topic": "bayesian-networks",
+  "application_domain": null,
+  "country_or_institution": "UnB (Brazil) + GMU C4I (USA)",
+  "confidence": "high",
+  "found_via": [
+   "web search",
+   "arXiv:1210.4900 reference list"
+  ]
+ },
+ {
+  "title": "Probabilistic Ontology: Representation and Modeling Methodology",
+  "authors": [
+   "Rommel N. Carvalho"
+  ],
+  "year": 2011,
+  "venue": "PhD dissertation, George Mason University",
+  "type": "thesis",
+  "url_or_doi": "https://www.researchgate.net/publication/229150795",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "high",
+  "found_via": [
+   "web search"
+  ]
+ },
+ {
+  "title": "Raciocinio plausivel na web semantica atraves de redes bayesianas multi-entidades - MEBN",
+  "authors": [
+   "Rommel N. Carvalho"
+  ],
+  "year": 2008,
+  "venue": "M.Sc. dissertation, University of Brasilia (advisor M. Ladeira; co-advisor P. C. G. Costa)",
+  "type": "thesis",
+  "url_or_doi": "http://repositorio.unb.br/handle/10482/5691",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "RIUnB repository search",
+   "web search"
+  ]
+ },
+ {
+  "title": "Um framework baseado em plug-ins para raciocinio em ontologias PR-OWL 2",
+  "authors": [
+   "Shou Matsumoto"
+  ],
+  "year": 2011,
+  "venue": "M.Sc. dissertation, University of Brasilia (advisor M. Ladeira)",
+  "type": "thesis",
+  "url_or_doi": "http://repositorio.unb.br/handle/10482/9819",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "RIUnB repository search"
+  ]
+ },
+ {
+  "title": "PR-OWL 2 RL: um formalismo para tratamento de incerteza na web semantica",
+  "authors": [
+   "Laecio L. dos Santos"
+  ],
+  "year": 2016,
+  "venue": "Doctoral thesis, University of Brasilia (advisor Li Weigang; co-advisor M. Ladeira)",
+  "type": "thesis",
+  "url_or_doi": "10.26512/2016.07.d.21547",
+  "citations": {
+   "count": 0,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "RIUnB repository search",
+   "Crossref",
+   "OpenAIRE"
+  ]
+ },
+ {
+  "title": "PR-OWL 2.0 - Bridging the Gap to OWL Semantics",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2013,
+  "venue": "Uncertainty Reasoning for the Semantic Web II, LNCS 7123 (Springer); earlier version at URSW 2010",
+  "type": "chapter",
+  "url_or_doi": "10.1007/978-3-642-35975-0_1",
+  "citations": {
+   "count": 18,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "high",
+  "found_via": [
+   "Crossref",
+   "GMU klaskey papers directory (full-text check)"
+  ]
+ },
+ {
+  "title": "PR-OWL - a language for defining probabilistic ontologies",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2017,
+  "venue": "International Journal of Approximate Reasoning 91",
+  "type": "journal",
+  "url_or_doi": "10.1016/j.ijar.2017.08.011",
+  "citations": {
+   "count": 42,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "high",
+  "found_via": [
+   "Crossref"
+  ]
+ },
+ {
+  "title": "Uncertainty modeling process for semantic technology",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2016,
+  "venue": "PeerJ Computer Science 2:e77",
+  "type": "journal",
+  "url_or_doi": "10.7717/peerj-cs.77",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "fraud detection (public procurement)",
+  "country_or_institution": "UnB (Brazil) + GMU C4I (USA)",
+  "confidence": "high",
+  "found_via": [
+   "Crossref",
+   "web search"
+  ]
+ },
+ {
+  "title": "UMP-ST plug-in: a tool for documenting, maintaining, and evolving probabilistic ontologies",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Marcelo Ladeira",
+   "Rafael M. de Souza",
+   "Shou Matsumoto",
+   "Henrique A. da Rocha",
+   "Gilson L. Mendes"
+  ],
+  "year": 2013,
+  "venue": "URSW 2013 (CEUR-WS Vol-1073)",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-1073/paper2.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "UnB + Brazilian Office of the Comptroller General (CGU), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "web search"
+  ]
+ },
+ {
+  "title": "UMP-ST Plug-in: Documenting, Maintaining and Evolving Probabilistic Ontologies Using UnBBayes Framework",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Laecio L. dos Santos",
+   "Marcelo Ladeira",
+   "Henrique A. da Rocha",
+   "Gilson L. Mendes"
+  ],
+  "year": 2014,
+  "venue": "Uncertainty Reasoning for the Semantic Web III, LNCS 8816 (Springer)",
+  "type": "chapter",
+  "url_or_doi": "10.1007/978-3-319-13413-0_1",
+  "citations": {
+   "count": 3,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "UnB + CGU, Brazil",
+  "confidence": "high",
+  "found_via": [
+   "Crossref",
+   "OpenAIRE",
+   "web search"
+  ]
+ },
+ {
+  "title": "A GUI for MLN",
+  "authors": [
+   "Estevao F. Aguiar",
+   "Marcelo Ladeira",
+   "Rommel N. Carvalho",
+   "Shou Matsumoto"
+  ],
+  "year": 2013,
+  "venue": "URSW 2013 poster (CEUR-WS Vol-1073)",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-1073/pospaper4.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "other",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "web search"
+  ]
+ },
+ {
+  "title": "Automatic generation of Probabilistic Ontologies from UMP-ST model",
+  "authors": [
+   "Diego M. Azevedo",
+   "Marcelo Ladeira",
+   "Laecio L. Santos",
+   "Rommel N. Carvalho"
+  ],
+  "year": 2016,
+  "venue": "URSW (CEUR-WS Vol-1665)",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-1665/paper3.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "UnB + CGU, Brazil",
+  "confidence": "high",
+  "found_via": [
+   "web search"
+  ]
+ },
+ {
+  "title": "A New Algorithm for Generating Situation-Specific Bayesian Networks Using Bayes-Ball Method",
+  "authors": [
+   "Laecio L. Santos",
+   "Rommel N. Carvalho",
+   "Marcelo Ladeira",
+   "Li Weigang"
+  ],
+  "year": 2016,
+  "venue": "URSW (CEUR-WS Vol-1665)",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-1665/paper4.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "high",
+  "found_via": [
+   "web search"
+  ]
+ },
+ {
+  "title": "Scalable Uncertainty Treatment Using Triplestores and the OWL 2 RL Profile",
+  "authors": [
+   "Laecio L. Santos",
+   "Rommel N. Carvalho",
+   "Marcelo Ladeira",
+   "Li Weigang",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2015,
+  "venue": "18th International Conference on Information Fusion (FUSION 2015)",
+  "type": "conference",
+  "url_or_doi": "https://c4i.gmu.edu/~pcosta/F15/data/fileserver/file/472203/filename/Paper_1570113703.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "UnB (Brazil) + GMU C4I (USA)",
+  "confidence": "high",
+  "found_via": [
+   "web search"
+  ]
+ },
+ {
+  "title": "Probabilistic Ontologies Incremental Modeling Using UnBBayes",
+  "authors": [],
+  "year": null,
+  "venue": null,
+  "type": "other",
+  "url_or_doi": "https://www.academia.edu/28884209",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": null,
+  "confidence": "low",
+  "found_via": [
+   "web search"
+  ]
+ },
+ {
+  "title": "PROGNOS: Applying Probabilistic Ontologies to Distributed Predictive Situation Assessment in Naval Operations",
+  "authors": [
+   "Paulo C. G. Costa",
+   "Kathryn B. Laskey",
+   "Kuo-Chu Chang"
+  ],
+  "year": 2009,
+  "venue": "14th International Command and Control Research and Technology Symposium (ICCRTS)",
+  "type": "conference",
+  "url_or_doi": "http://seor.vse.gmu.edu/~klaskey/papers/14th_ICCRTS_108_CostaLaskeyChang_final.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "defense / naval situational awareness",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "high",
+  "found_via": [
+   "GMU klaskey papers directory (full-text check)",
+   "web search"
+  ]
+ },
+ {
+  "title": "PROGNOS: Predictive Situational Awareness with Probabilistic Ontologies",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Paulo C. G. Costa",
+   "Kathryn B. Laskey",
+   "Kuo-Chu Chang"
+  ],
+  "year": 2010,
+  "venue": "13th International Conference on Information Fusion (FUSION 2010)",
+  "type": "conference",
+  "url_or_doi": "10.1109/ICIF.2010.5711970",
+  "citations": {
+   "count": 28,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "defense / naval situational awareness",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "high",
+  "found_via": [
+   "GMU klaskey papers directory (full-text check)",
+   "Crossref",
+   "web search"
+  ]
+ },
+ {
+  "title": "High-Level Fusion: Issues in Developing a Formal Theory",
+  "authors": [
+   "Paulo C. G. Costa",
+   "Kuo-Chu Chang",
+   "Kathryn B. Laskey",
+   "Tod Levitt",
+   "Wei Sun"
+  ],
+  "year": 2010,
+  "venue": "13th International Conference on Information Fusion (FUSION 2010)",
+  "type": "conference",
+  "url_or_doi": "10.1109/ICIF.2010.5711860",
+  "citations": {
+   "count": 10,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "defense / maritime",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "medium",
+  "found_via": [
+   "GMU klaskey papers directory (full-text check)",
+   "Crossref"
+  ]
+ },
+ {
+  "title": "Modeling a Probabilistic Ontology for Maritime Domain Awareness",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Richard Haberlin",
+   "Paulo C. G. Costa",
+   "Kathryn B. Laskey",
+   "Kuo-Chu Chang"
+  ],
+  "year": 2011,
+  "venue": "14th International Conference on Information Fusion (FUSION 2011)",
+  "type": "conference",
+  "url_or_doi": "http://seor.vse.gmu.edu/~klaskey/papers/CarvalhoEtAlFusion2011.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "defense / maritime domain awareness",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "high",
+  "found_via": [
+   "GMU klaskey papers directory (full-text check)",
+   "web search"
+  ]
+ },
+ {
+  "title": "Evaluating uncertainty representation and reasoning in HLF systems",
+  "authors": [
+   "Paulo C. G. Costa",
+   "Rommel N. Carvalho",
+   "Kathryn B. Laskey",
+   "Cheol Young Park"
+  ],
+  "year": 2011,
+  "venue": "14th International Conference on Information Fusion (FUSION 2011)",
+  "type": "conference",
+  "url_or_doi": "http://seor.vse.gmu.edu/~klaskey/papers/CostaEtAlFusion2011.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "defense / maritime",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "medium",
+  "found_via": [
+   "GMU klaskey papers directory (full-text check)",
+   "web search"
+  ]
+ },
+ {
+  "title": "PR-OWL 2 Case Study: A Maritime Domain Probabilistic Ontology",
+  "authors": [
+   "Kathryn B. Laskey",
+   "Richard Haberlin",
+   "Paulo C. G. Costa",
+   "Rommel N. Carvalho"
+  ],
+  "year": 2011,
+  "venue": "Semantic Technologies for Intelligence, Defense, and Security (STIDS 2011), CEUR-WS Vol-808",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-808/STIDS2011_CR_T10_LaskeyEtAl.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "defense / maritime domain awareness",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "high",
+  "found_via": [
+   "web search",
+   "GMU klaskey papers directory (full-text check)"
+  ]
+ },
+ {
+  "title": "Probabilistic Ontologies for Knowledge Fusion",
+  "authors": [
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa",
+   "Terry Janssen"
+  ],
+  "year": 2008,
+  "venue": "11th International Conference on Information Fusion (FUSION 2008)",
+  "type": "conference",
+  "url_or_doi": "http://seor.vse.gmu.edu/~klaskey/papers/Fusion08_Laskey_etal.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "defense / intelligence",
+  "country_or_institution": "George Mason University (GMU C4I), USA; Lockheed Martin",
+  "confidence": "high",
+  "found_via": [
+   "unbbayes.sourceforge.net/around_the_world.html",
+   "GMU klaskey papers directory (full-text check)",
+   "web search"
+  ]
+ },
+ {
+  "title": "Envisioning uncertainty in geospatial information",
+  "authors": [
+   "Kathryn B. Laskey",
+   "Edward J. Wright",
+   "Paulo C. G. da Costa"
+  ],
+  "year": 2010,
+  "venue": "International Journal of Approximate Reasoning 51(2)",
+  "type": "journal",
+  "url_or_doi": "10.1016/j.ijar.2009.05.011",
+  "citations": {
+   "count": 13,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "geospatial",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "medium",
+  "found_via": [
+   "GMU klaskey papers directory (full-text check)",
+   "Crossref"
+  ]
+ },
+ {
+  "title": "An Ontology for Hypothesis Management in the Maritime Domain",
+  "authors": [
+   "Richard Haberlin",
+   "Paulo C. G. Costa",
+   "Kathryn B. Laskey"
+  ],
+  "year": 2011,
+  "venue": "16th International Command and Control Research and Technology Symposium (ICCRTS)",
+  "type": "conference",
+  "url_or_doi": "http://seor.vse.gmu.edu/~klaskey/papers/An%20Ontology%20for%20Hypothesis%20Management%20in%20the%20Maritime%20Domain_110131.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "defense / maritime",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "low",
+  "found_via": [
+   "GMU klaskey papers directory (full-text check)"
+  ]
+ },
+ {
+  "title": "A Model Based Systems Engineering Approach to Hypothesis Management",
+  "authors": [
+   "Richard Haberlin",
+   "Paulo C. G. Costa",
+   "Kathryn B. Laskey"
+  ],
+  "year": 2010,
+  "venue": "3rd International Conference on Model-Based Systems Engineering (ICMBSE)",
+  "type": "conference",
+  "url_or_doi": "http://seor.vse.gmu.edu/~klaskey/papers/ICMBSE_2010_Haberlin_etal.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "defense / maritime",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "low",
+  "found_via": [
+   "GMU klaskey papers directory (full-text check)"
+  ]
+ },
+ {
+  "title": "Bayesian Semantics for the Semantic Web (PR-OWL)",
+  "authors": [
+   "Paulo C. G. Costa"
+  ],
+  "year": 2005,
+  "venue": "PhD dissertation, George Mason University",
+  "type": "thesis",
+  "url_or_doi": "http://hdl.handle.net/1920/455",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "medium",
+  "found_via": [
+   "pr-owl.org",
+   "web search"
+  ]
+ },
+ {
+  "title": "PR-OWL: A Bayesian Ontology Language for the Semantic Web",
+  "authors": [
+   "Paulo C. G. da Costa",
+   "Kathryn B. Laskey",
+   "Kenneth J. Laskey"
+  ],
+  "year": 2008,
+  "venue": "Uncertainty Reasoning for the Semantic Web I, LNCS 5327 (Springer)",
+  "type": "chapter",
+  "url_or_doi": "10.1007/978-3-540-89765-1_6",
+  "citations": {
+   "count": 33,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "low",
+  "found_via": [
+   "Crossref",
+   "OpenAIRE"
+  ]
+ },
+ {
+  "title": "MEBN: A language for first-order Bayesian knowledge bases",
+  "authors": [
+   "Kathryn B. Laskey"
+  ],
+  "year": 2008,
+  "venue": "Artificial Intelligence 172(2-3)",
+  "type": "journal",
+  "url_or_doi": "10.1016/j.artint.2007.09.006",
+  "citations": {
+   "count": 159,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "low",
+  "found_via": [
+   "Crossref",
+   "pr-owl.org"
+  ]
+ },
+ {
+  "title": "Multi-Entity Bayesian Networks learning for hybrid variables in situation awareness",
+  "authors": [
+   "Cheol Young Park",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa",
+   "Shou Matsumoto"
+  ],
+  "year": 2013,
+  "venue": "16th International Conference on Information Fusion (FUSION 2013)",
+  "type": "conference",
+  "url_or_doi": "https://www.researchgate.net/publication/261132451",
+  "citations": null,
+  "relation": "core",
+  "topic": "learning-datamining",
+  "application_domain": "defense / situation awareness",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "medium",
+  "found_via": [
+   "web search"
+  ]
+ },
+ {
+  "title": "Human-aided Multi-Entity Bayesian Networks Learning from Relational Data (HML; implemented as the HML-UnBBayes plugin)",
+  "authors": [
+   "Cheol Young Park",
+   "Kathryn B. Laskey"
+  ],
+  "year": 2018,
+  "venue": "arXiv:1806.02421",
+  "type": "report",
+  "url_or_doi": "https://arxiv.org/abs/1806.02421",
+  "citations": null,
+  "relation": "core",
+  "topic": "learning-datamining",
+  "application_domain": null,
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "medium",
+  "found_via": [
+   "web search",
+   "hml-unbbayes.github.io"
+  ]
+ },
+ {
+  "title": "Human-aided Multi-Entity Bayesian Networks Learning (cited by the HML-UnBBayes plugin site)",
+  "authors": [
+   "Cheol Young Park",
+   "et al."
+  ],
+  "year": 2016,
+  "venue": "IEEE conference (FUSION 2016, IEEE Xplore doc 7528144)",
+  "type": "conference",
+  "url_or_doi": "https://ieeexplore.ieee.org/document/7528144/",
+  "citations": null,
+  "relation": "core",
+  "topic": "learning-datamining",
+  "application_domain": null,
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "low",
+  "found_via": [
+   "hml-unbbayes.github.io"
+  ]
+ },
+ {
+  "title": "An Extended Maritime Domain Awareness Probabilistic Ontology Derived from Human-aided Multi-Entity Bayesian Networks Learning",
+  "authors": [
+   "Cheol Young Park",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2016,
+  "venue": "STIDS 2016 (CEUR-WS Vol-1788)",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-1788/STIDS_2016_T04_Park_etal.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "defense / maritime domain awareness",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "medium",
+  "found_via": [
+   "web search"
+  ]
+ },
+ {
+  "title": "MEBN-RM: A Mapping between Multi-Entity Bayesian Network and Relational Model",
+  "authors": [
+   "Cheol Young Park",
+   "Kathryn B. Laskey"
+  ],
+  "year": 2019,
+  "venue": "Applied Sciences 9(9):1743",
+  "type": "journal",
+  "url_or_doi": "10.3390/app9091743",
+  "citations": {
+   "count": 5,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "low",
+  "found_via": [
+   "Crossref"
+  ]
+ },
+ {
+  "title": "A Domain Engineering Framework Based on Probabilistic Ontologies for Automated Selection of Features to Reuse",
+  "authors": [
+   "Shou Matsumoto",
+   "James D. Lee",
+   "Muhammad Imran",
+   "Edward Huang",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2018,
+  "venue": "Conference on Systems Engineering Research (CSER 2018); in Systems Engineering in Context (Springer, 2019)",
+  "type": "conference",
+  "url_or_doi": "10.1007/978-3-030-00114-8_50",
+  "citations": {
+   "count": 0,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "core",
+  "topic": "decision",
+  "application_domain": "systems engineering",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "high",
+  "found_via": [
+   "GMU klaskey papers directory (full-text check)",
+   "Crossref"
+  ]
+ },
+ {
+  "title": "Probability and Asset Updating using Bayesian Networks for Combinatorial Prediction Markets",
+  "authors": [
+   "Wei Sun",
+   "Robin Hanson",
+   "Kathryn B. Laskey",
+   "Charles Twardy"
+  ],
+  "year": 2012,
+  "venue": "28th Conference on Uncertainty in Artificial Intelligence (UAI 2012); arXiv:1210.4900",
+  "type": "conference",
+  "url_or_doi": "https://arxiv.org/abs/1210.4900",
+  "citations": null,
+  "relation": "core",
+  "topic": "prediction-markets",
+  "application_domain": "forecasting (SciCast/DAGGRE)",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "medium",
+  "found_via": [
+   "web search",
+   "arXiv full text"
+  ]
+ },
+ {
+  "title": "Graphical Model Market Maker for Combinatorial Prediction Markets",
+  "authors": [
+   "Kathryn B. Laskey",
+   "Wei Sun",
+   "Robin Hanson",
+   "Charles Twardy",
+   "Shou Matsumoto",
+   "Brandon Goldfedder"
+  ],
+  "year": 2018,
+  "venue": "Journal of Artificial Intelligence Research 63",
+  "type": "journal",
+  "url_or_doi": "10.1613/jair.1.11249",
+  "citations": {
+   "count": 2,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "core",
+  "topic": "prediction-markets",
+  "application_domain": "forecasting (SciCast)",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "low",
+  "found_via": [
+   "web search",
+   "Crossref"
+  ]
+ },
+ {
+  "title": "Combinatorial Prediction Markets for Fusing Information from Distributed Experts and Models",
+  "authors": [
+   "Kathryn B. Laskey",
+   "Robin Hanson",
+   "Charles Twardy"
+  ],
+  "year": 2015,
+  "venue": "18th International Conference on Information Fusion (FUSION 2015)",
+  "type": "conference",
+  "url_or_doi": "https://c4i.gmu.edu/~pcosta/F15/data/fileserver/file/472076/filename/Paper_1570114025.pdf",
+  "citations": null,
+  "relation": "core",
+  "topic": "prediction-markets",
+  "application_domain": "forecasting (SciCast)",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "low",
+  "found_via": [
+   "web search"
+  ]
+ },
+ {
+  "title": "Aplicacao de tecnicas de mineracao de texto para categorizacao de eventos de seguranca no CTIR Gov",
+  "authors": [
+   "Albert Frederico de Menezes Il Pak"
+  ],
+  "year": 2010,
+  "venue": "M.Sc. dissertation, University of Brasilia (advisor C. G. Ralha)",
+  "type": "thesis",
+  "url_or_doi": "http://repositorio.unb.br/handle/10482/7138",
+  "citations": null,
+  "relation": "uses",
+  "topic": "learning-datamining",
+  "application_domain": "cybersecurity (incident categorization)",
+  "country_or_institution": "University of Brasilia (UnB), Brazil",
+  "confidence": "medium",
+  "found_via": [
+   "RIUnB repository search"
+  ]
+ },
+ {
+  "title": "Lupa Digital: Agilizacao da Busca Decadactilar na Identificacao Criminal Atraves de Mineracao de Dados",
+  "authors": [],
+  "year": null,
+  "venue": "SBC digital library",
+  "type": "conference",
+  "url_or_doi": "https://www.sbc.org.br/bibliotecadigital/?module=Public&action=PublicationObject&subject=0&publicationobjectid=23",
+  "citations": null,
+  "relation": "uses",
+  "topic": "applications",
+  "application_domain": "forensics / criminal identification (fingerprints)",
+  "country_or_institution": "Brazilian Federal Police (DPF/INI) + academia, Brazil",
+  "confidence": "medium",
+  "found_via": [
+   "unbbayes.sourceforge.net/around_the_world.html"
+  ]
+ },
+ {
+  "title": "Ambiente de Aprendizagem Supervisionada para Mineracao de Dados em Redes Bayesianas na Area de Endocrinologia",
+  "authors": [],
+  "year": null,
+  "venue": "Congresso Brasileiro de Informatica em Saude (CBIS)",
+  "type": "conference",
+  "url_or_doi": "http://www.sbis.org.br/cbis/arquivos/919.doc",
+  "citations": null,
+  "relation": "uses",
+  "topic": "learning-datamining",
+  "application_domain": "medicine (endocrinology)",
+  "country_or_institution": "Brazil",
+  "confidence": "medium",
+  "found_via": [
+   "unbbayes.sourceforge.net/around_the_world.html"
+  ]
+ },
+ {
+  "title": "A Self-Learning Driving Behavior Model for Microscopic Online Simulation based on Remote Sensing and Equipped Vehicle Data",
+  "authors": [],
+  "year": null,
+  "venue": "EURO Working Group on Transportation, 16th conference (paper ID88)",
+  "type": "conference",
+  "url_or_doi": "http://www.iasi.cnr.it/ewgt/16conference/ID88.pdf",
+  "citations": null,
+  "relation": "uses",
+  "topic": "learning-datamining",
+  "application_domain": "transportation",
+  "country_or_institution": "Europe (TU Delft group, per related paper)",
+  "confidence": "medium",
+  "found_via": [
+   "unbbayes.sourceforge.net/around_the_world.html"
+  ]
+ },
+ {
+  "title": "Calibrating Driving Behavior with Microscopic Measurement Data",
+  "authors": [
+   "M. Ph. Miska",
+   "T. H. J. Muller",
+   "H. J. van Zuylen"
+  ],
+  "year": 2006,
+  "venue": "2006 IEEE Intelligent Transportation Systems Conference",
+  "type": "conference",
+  "url_or_doi": "10.1109/ITSC.2006.1707454",
+  "citations": {
+   "count": 3,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "uses",
+  "topic": "learning-datamining",
+  "application_domain": "transportation",
+  "country_or_institution": "Delft University of Technology, Netherlands",
+  "confidence": "medium",
+  "found_via": [
+   "unbbayes.sourceforge.net/around_the_world.html",
+   "Crossref"
+  ]
+ },
+ {
+  "title": "Self Learning Tool for Travel Time Estimation in Signalized Urban Networks Based on Probe Data",
+  "authors": [],
+  "year": 2007,
+  "venue": "Univ. of Tokyo transport lab publication 2007-31",
+  "type": "conference",
+  "url_or_doi": "http://www.transport.iis.u-tokyo.ac.jp/publications/2007-31.pdf",
+  "citations": null,
+  "relation": "uses",
+  "topic": "learning-datamining",
+  "application_domain": "transportation",
+  "country_or_institution": "University of Tokyo, Japan",
+  "confidence": "medium",
+  "found_via": [
+   "unbbayes.sourceforge.net/around_the_world.html"
+  ]
+ },
+ {
+  "title": "Aplicabilidade de Memoria Logica como Ferramenta Coadjuvante no Diagnostico das Doencas Geneticas",
+  "authors": [],
+  "year": null,
+  "venue": "Thesis/dissertation, Universidade Catolica de Goias (TEDE)",
+  "type": "thesis",
+  "url_or_doi": "http://tede.biblioteca.ucg.br/tde_busca/arquivo.php?codArquivo=425",
+  "citations": null,
+  "relation": "uses",
+  "topic": "learning-datamining",
+  "application_domain": "medicine (genetic diseases)",
+  "country_or_institution": "Universidade Catolica de Goias, Brazil",
+  "confidence": "medium",
+  "found_via": [
+   "unbbayes.sourceforge.net/around_the_world.html"
+  ]
+ },
+ {
+  "title": "Algoritmos EM para Aprendizagem de Redes Bayesianas a partir de Dados Incompletos",
+  "authors": [],
+  "year": null,
+  "venue": "UFMS (Dept. of Computing and Statistics) report/dissertation",
+  "type": "thesis",
+  "url_or_doi": "http://www.dct.ufms.br/~mzanusso/producao/EM_BayeNetwork.pdf",
+  "citations": null,
+  "relation": "uses",
+  "topic": "learning-datamining",
+  "application_domain": null,
+  "country_or_institution": "Universidade Federal de Mato Grosso do Sul, Brazil",
+  "confidence": "medium",
+  "found_via": [
+   "unbbayes.sourceforge.net/around_the_world.html"
+  ]
+ },
+ {
+  "title": "Simulacao de Sistemas Complexos para Fins de Entretenimento. Usando Redes Bayesianas: O Caso do FutSim",
+  "authors": [],
+  "year": 2007,
+  "venue": "Dissertation, Universidade Federal de Pernambuco",
+  "type": "thesis",
+  "url_or_doi": "http://www.bdtd.ufpe.br/tedeSimplificado//tde_arquivos/22/TDE-2007-09-12T091200Z-2709/Publico/jlfv.pdf",
+  "citations": null,
+  "relation": "uses",
+  "topic": "applications",
+  "application_domain": "entertainment / sports simulation (football)",
+  "country_or_institution": "Universidade Federal de Pernambuco, Brazil",
+  "confidence": "medium",
+  "found_via": [
+   "unbbayes.sourceforge.net/around_the_world.html"
+  ]
+ },
+ {
+  "title": "Uncertainty Reasoning for the World Wide Web - W3C Incubator Group Report",
+  "authors": [
+   "W3C URW3-XG"
+  ],
+  "year": 2008,
+  "venue": "W3C Incubator Group Report (XGR-urw3-20080331)",
+  "type": "report",
+  "url_or_doi": "http://www.w3.org/2005/Incubator/urw3/XGR-urw3-20080331/",
+  "citations": null,
+  "relation": "uses",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "W3C (international)",
+  "confidence": "medium",
+  "found_via": [
+   "unbbayes.sourceforge.net/around_the_world.html"
+  ]
+ },
+ {
+  "title": "Context Reasoning in Underwater Robots Using MEBN",
+  "authors": [
+   "Xin Li",
+   "Jose-Fernan Martinez",
+   "Gregorio Rubio",
+   "David Gomez"
+  ],
+  "year": 2016,
+  "venue": "3rd International Conference on Cloud and Robotics (ICCR 2016); arXiv:1706.07204",
+  "type": "conference",
+  "url_or_doi": "https://arxiv.org/abs/1706.07204",
+  "citations": null,
+  "relation": "uses",
+  "topic": "mebn-prowl",
+  "application_domain": "robotics (underwater)",
+  "country_or_institution": "Universidad Politecnica de Madrid, Spain",
+  "confidence": "high",
+  "found_via": [
+   "web search",
+   "arXiv full text"
+  ]
+ },
+ {
+  "title": "SWARMs Ontology: A Common Information Model for the Cooperation of Underwater Robots",
+  "authors": [
+   "Xin Li",
+   "Sonia Bilbao",
+   "Tamara Martin-Wanton",
+   "Joaquim Bastos",
+   "Jonathan Rodriguez"
+  ],
+  "year": 2017,
+  "venue": "Sensors 17(3):569",
+  "type": "journal",
+  "url_or_doi": "10.3390/s17030569",
+  "citations": {
+   "count": 5,
+   "source": "Europe PMC citedByCount (2026-12)"
+  },
+  "relation": "uses",
+  "topic": "mebn-prowl",
+  "application_domain": "robotics (underwater)",
+  "country_or_institution": "Spain / Portugal (SWARMs EU project)",
+  "confidence": "high",
+  "found_via": [
+   "Europe PMC full-text search",
+   "MDPI full text"
+  ]
+ },
+ {
+  "title": "Multi-Entity Bayesian Networks for Knowledge-Driven Analysis of ICH Content",
+  "authors": [
+   "Giannis Chantas",
+   "Alexandros Kitsikidis",
+   "Spiros Nikolopoulos",
+   "Kosmas Dimitropoulos"
+  ],
+  "year": 2015,
+  "venue": "ECCV 2014 Workshops, LNCS (Springer)",
+  "type": "chapter",
+  "url_or_doi": "10.1007/978-3-319-16181-5_25",
+  "citations": {
+   "count": 4,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "uses",
+  "topic": "mebn-prowl",
+  "application_domain": "cultural heritage (traditional dance)",
+  "country_or_institution": "CERTH-ITI, Greece",
+  "confidence": "low",
+  "found_via": [
+   "web search",
+   "Crossref"
+  ]
+ },
+ {
+  "title": "Chantas et al. 2018 - MEBN/EM training for intangible cultural heritage (ACM Journal on Computing and Cultural Heritage; code built on UnBBayes libraries)",
+  "authors": [
+   "Giannis Chantas",
+   "et al."
+  ],
+  "year": 2018,
+  "venue": "ACM Journal on Computing and Cultural Heritage",
+  "type": "journal",
+  "url_or_doi": "https://dl.acm.org/citation.cfm?id=3131610",
+  "citations": null,
+  "relation": "uses",
+  "topic": "learning-datamining",
+  "application_domain": "cultural heritage",
+  "country_or_institution": "CERTH-ITI, Greece",
+  "confidence": "medium",
+  "found_via": [
+   "sourceforge.net/p/unbbayes/wiki"
+  ]
+ },
+ {
+  "title": "An ontology-based methodology for hazard identification and causation analysis",
+  "authors": [
+   "Abdul Aziz",
+   "Salim Ahmed",
+   "Faisal I. Khan"
+  ],
+  "year": 2019,
+  "venue": "Process Safety and Environmental Protection",
+  "type": "journal",
+  "url_or_doi": "10.1016/j.psep.2018.12.008",
+  "citations": null,
+  "relation": "uses",
+  "topic": "mebn-prowl",
+  "application_domain": "process safety (hazard identification)",
+  "country_or_institution": "Memorial University of Newfoundland, Canada",
+  "confidence": "medium",
+  "found_via": [
+   "OpenAIRE"
+  ]
+ },
+ {
+  "title": "Information Fusion and Performance Modeling with Distributed Sensor Networks",
+  "authors": [
+   "Kuo-Chu Chang"
+  ],
+  "year": 2010,
+  "venue": "Defense Technical Information Center (DTIC) report ADA550431",
+  "type": "report",
+  "url_or_doi": "10.21236/ADA550431",
+  "citations": null,
+  "relation": "core",
+  "topic": "bayesian-networks",
+  "application_domain": "defense / sensor fusion",
+  "country_or_institution": "George Mason University (GMU C4I), USA",
+  "confidence": "medium",
+  "found_via": [
+   "OpenAIRE"
+  ]
+ },
+ {
+  "title": "Bayes aglar ve Markov aglari kullanan kumeleme yonteminin incelenmesi ve bir uygulama",
+  "authors": [
+   "Semra Erbas"
+  ],
+  "year": 2007,
+  "venue": "Thesis, Fen Bilimleri Enstitusu (Turkey); advisor listed as Hulya Olmus",
+  "type": "thesis",
+  "url_or_doi": null,
+  "citations": null,
+  "relation": "uses",
+  "topic": "learning-datamining",
+  "application_domain": null,
+  "country_or_institution": "Turkey (Gazi University, likely)",
+  "confidence": "low",
+  "found_via": [
+   "OpenAIRE"
+  ]
+ },
+ {
+  "title": "Software Comparison Dealing with Bayesian Networks",
+  "authors": [
+   "Mohamed Ali Mahjoub",
+   "Karim Kalti"
+  ],
+  "year": 2011,
+  "venue": "ISNN 2011, LNCS 6677 (Springer)",
+  "type": "conference",
+  "url_or_doi": "10.1007/978-3-642-21111-9_19",
+  "citations": {
+   "count": 10,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "uses",
+  "topic": "bayesian-networks",
+  "application_domain": null,
+  "country_or_institution": "University of Sousse, Tunisia",
+  "confidence": "medium",
+  "found_via": [
+   "web search",
+   "Crossref"
+  ]
+ },
+ {
+  "title": "A survey on Bayesian network structure learning from data",
+  "authors": [
+   "Mauro Scanagatta",
+   "Antonio Salmeron",
+   "Fabio Stella"
+  ],
+  "year": 2019,
+  "venue": "Progress in Artificial Intelligence",
+  "type": "journal",
+  "url_or_doi": "10.1007/s13748-019-00194-y",
+  "citations": {
+   "count": 246,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "uses",
+  "topic": "learning-datamining",
+  "application_domain": null,
+  "country_or_institution": "Italy / Spain",
+  "confidence": "medium",
+  "found_via": [
+   "web search",
+   "Crossref"
+  ]
+ },
+ {
+  "title": "Harnessing Entropy via Predictive Analytics to Optimize Outcomes in the Pedagogical System: An Artificial Intelligence-Based Bayesian Networks Approach",
+  "authors": [
+   "Meng-Leong How",
+   "Wei Loong David Hung"
+  ],
+  "year": 2019,
+  "venue": "Education Sciences 9(2):158",
+  "type": "journal",
+  "url_or_doi": "10.3390/educsci9020158",
+  "citations": {
+   "count": 11,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "uses",
+  "topic": "applications",
+  "application_domain": "education",
+  "country_or_institution": "Nanyang Technological University, Singapore",
+  "confidence": "low",
+  "found_via": [
+   "web search",
+   "Crossref"
+  ]
+ },
+ {
+  "title": "Learner Modeling Based on Bayesian Networks",
+  "authors": [
+   "Mouenis Anouar Tadlaoui",
+   "Souhaib Aammou",
+   "Mohamed Khaldi"
+  ],
+  "year": 2015,
+  "venue": "E-Learning - Instructional Design, Organizational Strategy and Management (InTech)",
+  "type": "chapter",
+  "url_or_doi": "10.5772/61021",
+  "citations": {
+   "count": 2,
+   "source": "Crossref is-referenced-by-count (2026-12)"
+  },
+  "relation": "uses",
+  "topic": "applications",
+  "application_domain": "education (learner modeling)",
+  "country_or_institution": "Abdelmalek Essaadi University, Morocco",
+  "confidence": "medium",
+  "found_via": [
+   "web search",
+   "Crossref"
+  ]
+ },
+ {
+  "title": "Modulo de redes bayesianas integrado ao projeto AMPLIA (TCC)",
+  "authors": [
+   "Felipe Scuciatto dos Santos"
+  ],
+  "year": null,
+  "venue": "Undergraduate thesis, Centro Universitario Feevale",
+  "type": "thesis",
+  "url_or_doi": "https://tconline.feevale.br/tc/files/0001_1948.pdf",
+  "citations": null,
+  "relation": "uses",
+  "topic": "applications",
+  "application_domain": "education / medicine (AMPLIA learning environment)",
+  "country_or_institution": "Feevale, Brazil",
+  "confidence": "medium",
+  "found_via": [
+   "web search"
+  ]
+ },
+ {
+  "title": "Survey of Multi Entity Bayesian Networks (MEBN) and its applications in probabilistic reasoning",
+  "authors": [
+   "Shrinivasan Patnaikuni",
+   "Sachin Gengaje"
+  ],
+  "year": 2017,
+  "venue": "International Journal of Advanced Research in Computer Science",
+  "type": "journal",
+  "url_or_doi": "https://www.researchgate.net/publication/318011497",
+  "citations": null,
+  "relation": "uses",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "country_or_institution": "India",
+  "confidence": "low",
+  "found_via": [
+   "web search"
+  ]
+ }
+]

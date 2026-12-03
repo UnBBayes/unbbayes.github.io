@@ -1,0 +1,53 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <strong class="brand">UnBBayes</strong>
+      <p class="muted">Open-source probabilistic reasoning since 2001. Created at the University of Brasília, with George Mason University.</p>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="/capabilities">Capabilities</a></li>
+        <li><a href="/research">Research</a></li>
+        <li><a href="/download">Download</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="/learn">Getting started</a></li>
+        <li><a href="/learn/poker">Poker tutorial</a></li>
+        <li><a href="/learn/pr-owl">PR-OWL modeling</a></li>
+        <li><a href="/learn/faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Community</h4>
+      <ul>
+        <li><a href="https://sourceforge.net/projects/unbbayes/">SourceForge</a></li>
+        <li><a href="https://sourceforge.net/p/unbbayes/feature-requests/">Feature requests</a></li>
+        <li><a href="https://sourceforge.net/p/unbbayes/bugs/">Report a bug</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__legal muted">
+    © 2001–{year} UnBBayes contributors · Released under the <a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0</a>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--border); padding-block: 3rem 2rem; background: var(--bg-soft); font-size: 0.95rem; }
+  .footer__grid { display: grid; gap: 2rem; grid-template-columns: 2fr repeat(3, 1fr); }
+  .brand { font: 700 1.1rem var(--font-display); display: block; margin-bottom: 0.5rem; }
+  h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  a { color: var(--text); text-decoration: none; }
+  a:hover { color: var(--accent); }
+  .footer__legal { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.85rem; }
+  .footer__legal a { color: inherit; text-decoration: underline; }
+  @media (max-width: 720px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+</style>

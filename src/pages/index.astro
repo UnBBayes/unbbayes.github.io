@@ -1,16 +1,110 @@
 ---
+import Base from "../layouts/Base.astro";
+import LiveNetwork from "../components/LiveNetwork.astro";
+import asia from "../data/models/asia.net?raw";
+
+const pillars = [
+  { title: "Bayesian networks", text: "Exact junction-tree inference, influence diagrams, object-oriented and multiply sectioned BNs, Noisy-MAX, hybrid models.", href: "/capabilities#bn" },
+  { title: "First-order reasoning", text: "Multi-Entity Bayesian Networks and PR-OWL probabilistic ontologies: reason about unknown numbers of entities and relations.", href: "/capabilities#first-order" },
+  { title: "Learning from data", text: "Structure and parameter learning (K2, B, CBL), incremental learning, and the UnBMiner data-mining toolkit.", href: "/capabilities#learning" },
+  { title: "Built to integrate", text: "Java API, plug-in architecture, REST server in progress, and the Hugin, Netica, XMLBIF and PR-OWL formats.", href: "/capabilities#integration" },
+];
+const numbers = [
+  { value: "2001", label: "first release" },
+  { value: "35+", label: "modules" },
+  { value: "40+", label: "example models" },
+  { value: "LGPL", label: "open source" },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Open-source probabilistic reasoning</p>
+        <h1>Reason under uncertainty — <span class="gradient-text">visually, rigorously, in the open.</span></h1>
+        <p class="lead">
+          UnBBayes is a Java toolkit for Bayesian networks, probabilistic ontologies and decision models: build them, learn them from data, and ask them questions.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="/download">Get UnBBayes</a>
+          <a class="btn" href="/capabilities">See what it can do →</a>
+        </div>
+      </div>
+      <div class="hero__demo card">
+        <div class="demo__head">
+          <span class="eyebrow">Try it · the Asia network</span>
+          <p class="muted">Click a state to set it as evidence. Start with <strong>Positive X-ray? = yes</strong>, then <strong>Smoker? = no</strong>. The posteriors are computed live in your browser and match UnBBayes.</p>
+        </div>
+        <LiveNetwork source={asia} id="asia-hero" />
+      </div>
+    </div>
+  </section>
+
+  <section class="numbers">
+    <div class="container numbers__row">
+      {numbers.map((n) => (
+        <div><strong>{n.value}</strong><span>{n.label}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">One toolkit</p>
+      <h2>From classic networks to first-order models</h2>
+      <p class="lead">Two decades of research at the University of Brasília and George Mason University, turned into working software.</p>
+      <div class="grid pillars">
+        {pillars.map((p) => (
+          <a class="card pillar" href={p.href}>
+            <h3>{p.title}</h3>
+            <p class="muted">{p.text}</p>
+            <span class="more">Learn more →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container why">
+      <div>
+        <p class="eyebrow">Why it matters now</p>
+        <h2>Fluent is not the same as calibrated</h2>
+        <p class="lead">
+          Language models write convincing answers but can't tell you how likely they are to be right. A Bayesian network can: every number is traceable to a model and its evidence. UnBBayes is exploring how agents can call a probabilistic model the way they call a calculator.
+        </p>
+      </div>
+      <a class="btn" href="/research">Explore the research →</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+    background:
+      radial-gradient(60% 50% at 85% 10%, color-mix(in srgb, var(--p-high) 14%, transparent), transparent),
+      radial-gradient(50% 50% at 10% 90%, color-mix(in srgb, var(--p-low) 14%, transparent), transparent);
+  }
+  .hero__grid { display: grid; gap: clamp(2rem, 4vw, 3.5rem); grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .hero__demo { padding: 1.25rem; }
+  .demo__head p { font-size: 0.92rem; margin-bottom: 1rem; }
+  .demo__head .eyebrow { margin-bottom: 0.5rem; display: block; }
+  @media (max-width: 960px) { .hero__grid { grid-template-columns: 1fr; } }
+
+  .numbers { border-block: 1px solid var(--border); }
+  .numbers__row { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; padding-block: 1.75rem; }
+  .numbers strong { display: block; font: 700 2rem var(--font-display); }
+  .numbers span { color: var(--text-muted); font-size: 0.9rem; }
+  @media (max-width: 600px) { .numbers__row { grid-template-columns: repeat(2, 1fr); row-gap: 1.25rem; } }
+
+  .pillars { margin-top: 2.5rem; }
+  .pillar { text-decoration: none; color: inherit; transition: transform 0.15s, border-color 0.15s; }
+  .pillar:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .more { color: var(--accent); font-weight: 600; font-size: 0.95rem; }
+
+  .why { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2rem; }
+  .why > div { max-width: 720px; }
+</style>

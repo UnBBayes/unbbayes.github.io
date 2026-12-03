@@ -1,0 +1,171 @@
+---
+/**
+ * An interactive Bayesian network: click a state to set it as evidence and every
+ * posterior updates in the browser. The graph is laid out at build time from the
+ * model's .net positions (plain HTML, works without JS); the small script at the
+ * bottom is the only JavaScript shipped — an Astro "island".
+ */
+import { parseNet } from "../lib/bn/parseNet";
+import { allPosteriors } from "../lib/bn/infer";
+
+interface Props {
+  source: string; // contents of a Hugin .net file
+  id: string;
+}
+const { source, id } = Astro.props;
+const net = parseNet(source);
+const prior = allPosteriors(net);
+
+// Layout in model units; the SVG viewBox and the CSS percentages share this frame.
+const W = 190, H = 92, PAD = 12;
+const xs = net.nodes.map((n) => n.position[0]);
+const ys = net.nodes.map((n) => n.position[1]);
+const minX = Math.min(...xs) - PAD, minY = Math.min(...ys) - PAD;
+const VW = Math.max(...xs) + W + PAD - minX;
+const VH = Math.max(...ys) + H + PAD - minY;
+const box = Object.fromEntries(net.nodes.map((n) => [n.id, { x: n.position[0] - minX, y: n.position[1] - minY }]));
+
+// Edge from parent centre to the point where it meets the child's box, so the arrowhead shows.
+function edge(from: string, to: string) {
+  const a = box[from], b = box[to];
+  const x1 = a.x + W / 2, y1 = a.y + H / 2, x2 = b.x + W / 2, y2 = b.y + H / 2;
+  const dx = x2 - x1, dy = y2 - y1;
+  const t = 1 - Math.min(Math.abs((W / 2 + 4) / (dx || 1e-9)), Math.abs((H / 2 + 4) / (dy || 1e-9)));
+  return { x1, y1, x2: x1 + dx * t, y2: y1 + dy * t };
+}
+const edges = net.cpts.flatMap((c) => c.parents.map((p) => edge(p, c.child)));
+const pct = (p: number) => `${(p * 100).toFixed(1)}%`;
+---
+
+<div class="bn" id={id} data-net={JSON.stringify(net)} style={`--vw:${VW};--vh:${VH}`}>
+  <svg class="bn__edges" viewBox={`0 0 ${VW} ${VH}`} aria-hidden="true">
+    <defs>
+      <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor" />
+      </marker>
+    </defs>
+    {edges.map((e) => <line {...e} marker-end={`url(#${id}-arrow)`} />)}
+  </svg>
+  {net.nodes.map((n) => (
+    <div
+      class="bn__node"
+      data-node={n.id}
+      style={`left:${(box[n.id].x / VW) * 100}%;top:${(box[n.id].y / VH) * 100}%;width:${(W / VW) * 100}%;height:${(H / VH) * 100}%`}
+    >
+      <div class="bn__label">{n.label}</div>
+      {n.states.map((s, i) => (
+        <button type="button" class="bn__state" data-state={i} aria-pressed="false" title={`Set ${n.label} = ${s}`}>
+          <span class="bn__name">{s}</span>
+          <span class="bn__bar"><span style={`width:${pct(prior[n.id][i])}`} /></span>
+          <span class="bn__pct">{pct(prior[n.id][i])}</span>
+        </button>
+      ))}
+    </div>
+  ))}
+</div>
+<div class="bn__toolbar">
+  <span class="bn__status muted" data-status-for={id}>No evidence: these are the prior probabilities.</span>
+  <button type="button" class="btn bn__reset" data-reset-for={id} hidden>Reset</button>
+</div>
+
+<script>
+  import { allPosteriors, type Evidence } from "../lib/bn/infer";
+  import type { BayesNet } from "../lib/bn/parseNet";
+
+  for (const root of document.querySelectorAll<HTMLElement>(".bn[data-net]")) {
+    const net: BayesNet = JSON.parse(root.dataset.net!);
+    const status = document.querySelector<HTMLElement>(`[data-status-for="${root.id}"]`)!;
+    const reset = document.querySelector<HTMLButtonElement>(`[data-reset-for="${root.id}"]`)!;
+    let evidence: Evidence = {};
+
+    const render = () => {
+      let post: Record<string, number[]>;
+      try {
+        post = allPosteriors(net, evidence);
+      } catch {
+        status.textContent = "That combination is impossible under this model — try another.";
+        return false;
+      }
+      for (const nodeEl of root.querySelectorAll<HTMLElement>(".bn__node")) {
+        const id = nodeEl.dataset.node!;
+        nodeEl.classList.toggle("is-evidence", id in evidence);
+        nodeEl.querySelectorAll<HTMLElement>(".bn__state").forEach((btn, i) => {
+          const p = post[id][i];
+          const bar = btn.querySelector<HTMLElement>(".bn__bar > span")!;
+          const old = parseFloat(bar.style.width) / 100;
+          bar.style.width = `${(p * 100).toFixed(1)}%`;
+          btn.querySelector(".bn__pct")!.textContent = `${(p * 100).toFixed(1)}%`;
+          btn.setAttribute("aria-pressed", String(evidence[id] === i));
+          if (Math.abs(old - p) > 0.005) {
+            btn.classList.remove("flash");
+            void btn.offsetWidth; // restart the CSS animation
+            btn.classList.add("flash");
+          }
+        });
+      }
+      const names = Object.entries(evidence).map(([id, s]) => {
+        const n = net.nodes.find((x) => x.id === id)!;
+        return `${n.label} = ${n.states[s]}`;
+      });
+      status.textContent = names.length ? `Evidence: ${names.join(" · ")}` : "No evidence: these are the prior probabilities.";
+      reset.hidden = !names.length;
+      return true;
+    };
+
+    root.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>(".bn__state");
+      if (!btn) return;
+      const id = btn.closest<HTMLElement>(".bn__node")!.dataset.node!;
+      const s = Number(btn.dataset.state);
+      const before = { ...evidence };
+      if (evidence[id] === s) delete evidence[id];
+      else evidence[id] = s;
+      if (!render()) evidence = before; // keep the last valid state
+    });
+    reset.addEventListener("click", () => { evidence = {}; render(); });
+  }
+</script>
+
+<style>
+  .bn {
+    position: relative;
+    aspect-ratio: var(--vw) / var(--vh);
+    container-type: inline-size;
+    color: var(--text-muted);
+  }
+  .bn__edges { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bn__edges line { stroke: currentColor; stroke-width: 1.6; opacity: 0.55; }
+  .bn__node {
+    position: absolute;
+    display: flex; flex-direction: column; justify-content: center; gap: 0.15em;
+    padding: 0.5em 0.65em;
+    font-size: clamp(0.5rem, 1.45cqw, 0.82rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.8em;
+    box-shadow: var(--shadow);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .bn__node.is-evidence { border-color: var(--evidence); box-shadow: 0 0 0 2px color-mix(in srgb, var(--evidence) 35%, transparent), var(--shadow); }
+  .bn__label { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 0.15em; }
+  .bn__state {
+    all: unset; cursor: pointer;
+    display: grid; grid-template-columns: 2.6em 1fr 3.4em; align-items: center; gap: 0.5em;
+    padding: 0.1em 0.25em; border-radius: 0.4em;
+    font-variant-numeric: tabular-nums;
+  }
+  .bn__state:hover { background: var(--bg-soft); }
+  .bn__state:focus-visible { outline: 2px solid var(--accent); }
+  .bn__state[aria-pressed="true"] { background: color-mix(in srgb, var(--evidence) 18%, transparent); font-weight: 600; }
+  .bn__name { color: var(--text-muted); }
+  .bn__pct { text-align: right; font-family: var(--font-mono); font-size: 0.92em; }
+  .bn__bar { height: 0.55em; border-radius: 99px; background: var(--bg-soft); overflow: hidden; }
+  .bn__bar > span { display: block; height: 100%; border-radius: inherit; background: var(--gradient); transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .bn__state[aria-pressed="true"] .bn__bar > span { background: var(--evidence); }
+  .bn__state.flash .bn__pct { animation: flash 0.9s ease-out; }
+  @keyframes flash { from { color: var(--p-high); } to { color: inherit; } }
+  .bn__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; min-height: 2.75rem; font-size: 0.95rem; }
+  .bn__reset[hidden] { display: none; }
+  .bn__reset { padding: 0.45rem 1rem; cursor: pointer; font: inherit; font-weight: 600; }
+</style>

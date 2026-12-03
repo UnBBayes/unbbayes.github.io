@@ -1,0 +1,62 @@
+---
+const links = [
+  { href: "/capabilities", label: "Capabilities" },
+  { href: "/research", label: "Research" },
+  { href: "/learn", label: "Learn" },
+  { href: "/around-the-world", label: "Community" },
+  { href: "/download", label: "Download" },
+];
+const path = Astro.url.pathname.replace(/\/$/, "");
+---
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="/" aria-label="UnBBayes home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#38bdf8" /><stop offset="1" stop-color="#f472b6" /></linearGradient>
+        </defs>
+        <path d="M7 7 L21 7 M7 7 L14 21 M21 7 L14 21" stroke="url(#g)" stroke-width="2" />
+        <circle cx="7" cy="7" r="4" fill="#38bdf8" /><circle cx="21" cy="7" r="4" fill="#818cf8" /><circle cx="14" cy="21" r="4" fill="#f472b6" />
+      </svg>
+      <span>UnBBayes</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={path === l.href ? "page" : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <button class="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  document.querySelector(".theme")?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
+  });
+</script>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(1.4) blur(12px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav__inner { display: flex; align-items: center; gap: 1.5rem; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; font: 700 1.15rem var(--font-display); color: var(--text); text-decoration: none; }
+  nav { margin-left: auto; overflow-x: auto; }
+  ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+  nav a { display: block; padding: 0.4rem 0.75rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
+  nav a:hover, nav a[aria-current="page"] { color: var(--text); background: var(--bg-soft); }
+  .theme { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; flex: none; }
+  @media (max-width: 720px) { .brand span { display: none; } nav a { padding: 0.4rem 0.5rem; font-size: 0.875rem; } }
+</style>
