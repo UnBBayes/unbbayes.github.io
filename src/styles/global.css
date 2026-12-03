@@ -8,14 +8,19 @@
 
 :root {
   /* Brand */
-  --navy-950: #070d1f;
-  --navy-900: #0b1530;
-  --navy-800: #13214a;
-  --navy-700: #1d2f63;
-  /* Probability gradient: low → high, like a posterior bar */
-  --p-low: #38bdf8;
-  --p-mid: #818cf8;
-  --p-high: #f472b6;
+  /* Brazil's flag, as in the original UnBBayes logo: verde, amarelo, azul */
+  --verde: #009c3b;
+  --verde-escuro: #007a2f; /* passes AA for text on white */
+  --amarelo: #fedf00;
+  --azul: #002776;
+  --navy-950: #061433;  /* "azul noite": dark background */
+  --navy-900: #0a1c45;
+  --navy-800: #12285c;
+  --navy-700: #1a3670;
+  /* Probability gradient: azul → verde, like a posterior bar */
+  --p-low: #1f5fd1;
+  --p-mid: #0a8f7a;
+  --p-high: #00b847;
   --gradient: linear-gradient(90deg, var(--p-low), var(--p-mid) 55%, var(--p-high));
 
   /* Light theme (default) */
@@ -23,11 +28,11 @@
   --bg-soft: #f4f6fb;
   --surface: #ffffff;
   --border: #e3e7f0;
-  --text: #0b1530;
+  --text: #061433;
   --text-muted: #4a5674;
-  --accent: #4f46e5;
+  --accent: var(--verde-escuro);
   --accent-contrast: #ffffff;
-  --evidence: #f59e0b;
+  --evidence: #e6c200; /* amarelo, darkened slightly so it shows on white */
   --shadow: 0 1px 2px rgb(11 21 48 / 6%), 0 8px 24px rgb(11 21 48 / 8%);
 
   /* Type */
@@ -47,10 +52,11 @@
   --bg: var(--navy-950);
   --bg-soft: var(--navy-900);
   --surface: var(--navy-900);
-  --border: #1f2c55;
+  --border: #1c2f63;
   --text: #e8ecf7;
   --text-muted: #9aa6c4;
-  --accent: #a5b4fc;
+  --accent: #4ade80;
+  --evidence: var(--amarelo);
   --accent-contrast: var(--navy-950);
   --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 32px rgb(0 0 0 / 35%);
   color-scheme: dark;

@@ -1,0 +1,24 @@
+---
+/**
+ * UnBBayes mark, concept C "pie with wings": the original logo's circle (a probability
+ * pie) in Brazil's green and blue, cut by Brasília's Plano Piloto — a straight
+ * monumental axis and a curved "wings" axis — with a yellow node where they cross.
+ */
+interface Props { size?: number; }
+const { size = 28 } = Astro.props;
+const clip = `unb-clip-${size}`;
+---
+
+<svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="UnBBayes logo">
+  <defs><clipPath id={clip}><circle cx="32" cy="32" r="30" /></clipPath></defs>
+  <g clip-path={`url(#${clip})`}>
+    <rect width="64" height="64" fill="#002776" class="logo-azul" />
+    <path d="M0 0 H64 V18 Q32 42 0 18 Z" fill="#009C3B" />
+    <path d="M-2 18 Q32 42 66 18 M32 0 V64" fill="none" stroke="var(--bg, #fff)" stroke-width="3.5" />
+  </g>
+  <circle cx="32" cy="30" r="5.5" fill="#FEDF00" stroke="var(--bg, #fff)" stroke-width="2" />
+</svg>
+
+<style>
+  :global([data-theme="dark"]) .logo-azul { fill: #1f4fbf; }
+</style>
