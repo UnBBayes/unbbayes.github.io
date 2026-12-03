@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import YouTube from "../../components/YouTube.astro";
+import { talks } from "../../data/talks";
 
 const guides = [
   { href: "/download", title: "Get started", text: "Download UnBBayes, run it on Java 21, or build it from source." },
@@ -8,12 +9,9 @@ const guides = [
   { href: "/learn/pr-owl", title: "Modeling probabilistic ontologies", text: "An 11-step process for MEBN and PR-OWL models." },
   { href: "/learn/faq", title: "FAQ", text: "Running, building, the API, and what the algorithms support." },
 ];
-const videos = [
-  { id: "FZa1Obn9qI0", title: "UnBBayes overview", text: "A tour of the basic features." },
-  { id: "ExlfjBQfvMk", title: "Create and compile a Bayesian network", text: "Build a network step by step and run inference." },
-  { id: "ypQblbrN3Yo", title: "Performance evaluation for multi-sensor classification", text: "Evaluate a classification system built from several sensors." },
-];
-const talks = [
+const videos = talks.filter((t) => t.kind === "tutorial");
+const research = talks.filter((t) => t.kind === "talk").sort((a, b) => a.year - b.year);
+const decks = [
   { href: "https://www.slideshare.net/rommelnc/unbbayes-overview", title: "UnBBayes overview", text: "Slides from the AI Group (GIA) at UnB since 1999: BN, ID, MSBN, UnBBayes Server and MEBN. Presented by Rommel Carvalho at GMU's Krypton seminar." },
   { href: "https://www.slideshare.net/rommelnc/unbbayes-plugin-framework", title: "UnBBayes plug-in framework", text: "The plug-in architecture introduced in version 4.0.0. Presented by Shou Matsumoto (UnB) to GMU's Krypton seminar." },
 ];
@@ -44,18 +42,33 @@ const talks = [
         {videos.map((v) => (
           <figure class="video">
             <YouTube id={v.id} title={v.title} />
-            <figcaption><strong>{v.title}</strong><span class="muted">{v.text}</span></figcaption>
+            <figcaption><strong>{v.title}</strong><span class="muted">{v.minutes} min · {v.event}</span></figcaption>
           </figure>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section id="talks" class="section">
+    <div class="container">
+      <h2>Research talks</h2>
+      <p class="lead">Conference talks on the research built with UnBBayes, from fraud detection in Brazil to maritime awareness.</p>
+      <div class="grid">
+        {research.map((v) => (
+          <figure class="video">
+            <YouTube id={v.id} title={v.title} />
+            <figcaption><strong>{v.title}</strong><span class="muted">{v.event} · {v.minutes} min</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
     <div class="container">
       <h2>Presentations</h2>
       <div class="grid">
-        {talks.map((t) => (
+        {decks.map((t) => (
           <a class="card guide" href={t.href} rel="noopener">
             <h3>{t.title} ↗</h3>
             <p class="muted">{t.text}</p>

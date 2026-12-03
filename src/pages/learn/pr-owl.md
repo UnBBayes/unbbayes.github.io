@@ -26,7 +26,8 @@ Multi-Entity Bayesian Networks (MEBN) model situations with a **varying number o
 
 ## Next
 
-- Watch the [video tutorials](/learn#videos).
+- Watch the 97-minute [probabilistic ontology modeling session](/learn#videos), recorded with PhD students at IBA (Pakistan).
+- Watch the [research talks](/learn#talks), including the PhD defense on this methodology.
 - See the [MEBN and PR-OWL research](/research) behind this process.
 - Read more at [pr-owl.org](http://www.pr-owl.org/).
 
