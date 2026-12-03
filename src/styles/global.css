@@ -84,6 +84,7 @@ img { max-width: 100%; height: auto; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 .container { width: min(100% - 2 * var(--gap), var(--max)); margin-inline: auto; }
+.container--wide { width: min(100% - 2 * var(--gap), 1360px); }
 .section { padding-block: clamp(3rem, 8vw, 6rem); }
 .section--soft { background: var(--bg-soft); }
 .eyebrow { font: 600 0.8rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 1rem; }
