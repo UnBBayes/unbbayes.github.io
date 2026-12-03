@@ -1,0 +1,76 @@
+---
+import Base from "../../layouts/Base.astro";
+import YouTube from "../../components/YouTube.astro";
+
+const guides = [
+  { href: "/download", title: "Get started", text: "Download UnBBayes, run it on Java 21, or build it from source." },
+  { href: "/learn/poker", title: "Poker game (Java API)", text: "A small game whose moves come from a Bayesian network, with source code." },
+  { href: "/learn/pr-owl", title: "Modeling probabilistic ontologies", text: "An 11-step process for MEBN and PR-OWL models." },
+  { href: "/learn/faq", title: "FAQ", text: "Running, building, the API, and what the algorithms support." },
+];
+const videos = [
+  { id: "FZa1Obn9qI0", title: "UnBBayes overview", text: "A tour of the basic features." },
+  { id: "ExlfjBQfvMk", title: "Create and compile a Bayesian network", text: "Build a network step by step and run inference." },
+  { id: "ypQblbrN3Yo", title: "Performance evaluation for multi-sensor classification", text: "Evaluate a classification system built from several sensors." },
+];
+const talks = [
+  { href: "https://www.slideshare.net/rommelnc/unbbayes-overview", title: "UnBBayes overview", text: "Slides from the AI Group (GIA) at UnB since 1999: BN, ID, MSBN, UnBBayes Server and MEBN. Presented by Rommel Carvalho at GMU's Krypton seminar." },
+  { href: "https://www.slideshare.net/rommelnc/unbbayes-plugin-framework", title: "UnBBayes plug-in framework", text: "The plug-in architecture introduced in version 4.0.0. Presented by Shou Matsumoto (UnB) to GMU's Krypton seminar." },
+];
+---
+
+<Base title="Learn" description="Tutorials, videos, presentations and FAQ for UnBBayes.">
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Learn</p>
+      <h1>Learn UnBBayes</h1>
+      <p class="lead">Start with the live demo on the home page, then pick a guide. Much of the original documentation is in Portuguese; these are the English materials.</p>
+
+      <div class="grid guides">
+        {guides.map((g) => (
+          <a class="card guide" href={g.href}>
+            <h3>{g.title}</h3>
+            <p class="muted">{g.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="videos" class="section section--soft">
+    <div class="container">
+      <h2>Video tutorials</h2>
+      <div class="grid">
+        {videos.map((v) => (
+          <figure class="video">
+            <YouTube id={v.id} title={v.title} />
+            <figcaption><strong>{v.title}</strong><span class="muted">{v.text}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Presentations</h2>
+      <div class="grid">
+        {talks.map((t) => (
+          <a class="card guide" href={t.href} rel="noopener">
+            <h3>{t.title} ↗</h3>
+            <p class="muted">{t.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .guides { margin-top: 2rem; }
+  .guide { text-decoration: none; color: inherit; transition: transform 0.15s, border-color 0.15s; }
+  .guide:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .video { margin: 0; }
+  .video figcaption { display: grid; gap: 0.2rem; margin-top: 0.75rem; font-size: 0.95rem; }
+  #videos { scroll-margin-top: 64px; }
+</style>

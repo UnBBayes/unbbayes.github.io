@@ -1,0 +1,36 @@
+---
+/**
+ * Click-to-play YouTube video. Shows only a thumbnail until the visitor clicks, so the
+ * page loads fast and YouTube's player (and its cookies) loads only on request.
+ */
+interface Props { id: string; title: string; }
+const { id, title } = Astro.props;
+---
+
+<button type="button" class="yt" data-yt={id} aria-label={`Play video: ${title}`}>
+  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+  <span class="yt__play" aria-hidden="true">▶</span>
+</button>
+
+<script>
+  document.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("button.yt");
+    if (!btn) return;
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1`;
+    iframe.title = btn.getAttribute("aria-label") ?? "Video";
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+    iframe.allowFullscreen = true;
+    iframe.className = "yt yt--playing";
+    btn.replaceWith(iframe);
+  });
+</script>
+
+<style>
+  .yt { all: unset; cursor: pointer; position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
+  .yt:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .yt img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.2s; }
+  .yt:hover img { opacity: 1; }
+  .yt__play { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: rgb(0 0 0 / 65%); color: #fff; font-size: 1.5rem; }
+  :global(iframe.yt--playing) { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
+</style>

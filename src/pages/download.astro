@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Download" description="Download UnBBayes, or build it from source.">
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Download</p>
+      <h1>Get UnBBayes</h1>
+      <p class="lead">UnBBayes is free and open source under the LGPL-3.0. It runs anywhere Java runs: macOS, Windows and Linux.</p>
+
+      <div class="grid options">
+        <div class="card">
+          <h3>Desktop app</h3>
+          <p class="muted">Download a release, unzip it, and run the jar.</p>
+          <pre><code>java -jar unbbayes-&lt;version&gt;.jar</code></pre>
+          <a class="btn btn--primary" href="https://sourceforge.net/projects/unbbayes/files/">Releases on SourceForge</a>
+        </div>
+        <div class="card">
+          <h3>From source</h3>
+          <p class="muted">Check out the code and build it with Maven on Java 21.</p>
+          <pre><code>svn checkout https://svn.code.sf.net/p/unbbayes/code/trunk/UnBBayes
+cd UnBBayes && mvn package</code></pre>
+          <a class="btn" href="https://sourceforge.net/p/unbbayes/code/">Browse the code</a>
+        </div>
+      </div>
+
+      <h2>Use it from Java</h2>
+      <p>Every model and algorithm is available as a library. Start with <code>unbbayes.example.TextMode</code>: it loads a network, adds findings, propagates them and reads posteriors. The <a href="/learn/poker">poker game</a> is a complete small application.</p>
+
+      <h2>Contribute</h2>
+      <p>Bug reports, feature requests and patches are welcome on <a href="https://sourceforge.net/p/unbbayes/bugs/">SourceForge</a>. Good first issues include the macOS keyboard shortcuts and undo/redo in the network editor.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 900px; }
+  .options { margin: 2rem 0 3rem; }
+  .options .card { display: flex; flex-direction: column; }
+  .options .btn { margin-top: auto; align-self: flex-start; }
+  pre { font-size: 0.85rem; white-space: pre-wrap; word-break: break-all; }
+</style>
