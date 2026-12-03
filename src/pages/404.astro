@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found" description="This page doesn't exist on the UnBBayes site.">
+  <section class="section nf">
+    <div class="container nf__inner">
+      <p class="eyebrow">Error 404</p>
+      <h1>P(page&nbsp;|&nbsp;this&nbsp;URL) = 0</h1>
+      <p class="lead">Given the evidence, this page doesn't exist. It may have moved when the site was rebuilt in 2026.</p>
+      <div class="nf__links">
+        <a class="btn btn--primary" href="/">Home</a>
+        <a class="btn" href="/capabilities">Capabilities</a>
+        <a class="btn" href="/research">Research</a>
+        <a class="btn" href="/learn">Learn</a>
+        <a class="btn" href="/download">Download</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 60vh; display: grid; align-items: center; }
+  .nf__inner { text-align: center; }
+  .nf h1 { font-family: var(--font-mono); font-size: clamp(1.6rem, 5vw, 3rem); }
+  .nf .lead { margin-inline: auto; }
+  .nf__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 2rem; }
+</style>

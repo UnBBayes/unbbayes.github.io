@@ -12,6 +12,9 @@ const {
   description = "UnBBayes: open-source probabilistic reasoning — Bayesian networks, probabilistic ontologies (PR-OWL/MEBN), learning and inference, since 2001.",
 } = Astro.props;
 const fullTitle = title ? `${title} · UnBBayes` : "UnBBayes — Reason under uncertainty";
+// Absolute URLs (social sites need them), built from `site` in astro.config.mjs.
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL("/og.png", Astro.site).href;
 ---
 
 <!doctype html>
@@ -21,8 +24,18 @@ const fullTitle = title ? `${title} · UnBBayes` : "UnBBayes — Reason under un
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <!-- Social preview: the card is rendered from scripts/og/og.html (npm run og). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="UnBBayes" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="UnBBayes: reason under uncertainty, in the open." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Set the theme before first paint so there is no light/dark flash. -->
     <script is:inline>
