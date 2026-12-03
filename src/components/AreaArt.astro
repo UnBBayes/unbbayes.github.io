@@ -5,6 +5,29 @@
  */
 interface Props { area: string; }
 const { area } = Astro.props;
+
+// Arrow from the edge of one shape to the edge of another (r = distance from the
+// centre to the edge along the line), so arrowheads touch the target instead of
+// starting or ending inside it.
+function edge(x1: number, y1: number, r1: number, x2: number, y2: number, r2: number) {
+  const dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy);
+  const ux = dx / d, uy = dy / d;
+  return { x1: x1 + ux * (r1 + 2), y1: y1 + uy * (r1 + 2), x2: x2 - ux * (r2 + 3), y2: y2 - uy * (r2 + 3) };
+}
+
+// BN illustration: evidence A and parent B → query C → child D; B informs decision Q;
+// C and Q → utility U. Positions are centres.
+const N = { A: [50, 40], B: [140, 40], C: [95, 112], D: [40, 158], Q: [225, 40], U: [225, 140] } as const;
+const R = { A: 15, B: 15, C: 18, D: 15, Q: 15, U: 18 } as const;
+type K = keyof typeof N;
+const bnEdges = ([["A", "C"], ["B", "C"], ["C", "D"], ["B", "Q"], ["C", "U"], ["Q", "U"]] as [K, K][]).map(([a, b]) =>
+  edge(N[a][0], N[a][1], R[a], N[b][0], N[b][1], R[b]),
+);
+// Posterior of C as a pie: 70% (green) vs 30% (blue).
+const pie = (() => {
+  const [cx, cy] = N.C, r = R.C, a = (-90 + 0.7 * 360) * (Math.PI / 180);
+  return `M${cx} ${cy} L${cx} ${cy - r} A${r} ${r} 0 1 1 ${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)} Z`;
+})();
 ---
 
 <svg class="art" viewBox="0 0 280 180" role="img" aria-hidden="true">
@@ -17,21 +40,18 @@ const { area } = Astro.props;
 
   {area === "bn" && (
     <g>
-      {/* A small network: evidence (yellow) flows to the query, plus a decision and a utility. */}
-      <g stroke="var(--text-muted)" stroke-width="1.6" marker-end={`url(#ah-${area})`}>
-        <line x1="60" y1="40" x2="104" y2="80" /><line x1="160" y1="40" x2="128" y2="78" />
-        <line x1="116" y1="104" x2="78" y2="140" /><line x1="124" y1="104" x2="174" y2="138" />
-        <line x1="215" y1="60" x2="196" y2="134" />
+      {/* Evidence (yellow) and a parent update the query node, whose posterior is the pie;
+          a decision (square) and the query feed a utility (diamond). */}
+      <g stroke="var(--text-muted)" stroke-width="1.8" marker-end={`url(#ah-${area})`}>
+        {bnEdges.map((e) => <line {...e} />)}
       </g>
-      <circle cx="50" cy="30" r="16" fill="var(--evidence)" />
-      <circle cx="170" cy="30" r="16" fill="var(--p-low)" />
-      <circle cx="120" cy="92" r="16" fill="url(#pg-bn)" />
-      <circle cx="68" cy="152" r="16" fill="var(--p-high)" />
-      <rect x="203" y="36" width="26" height="26" rx="4" fill="var(--surface)" stroke="var(--text)" stroke-width="2" />
-      <path d="M190 140 l14 -14 l14 14 l-14 14 z" fill="var(--surface)" stroke="var(--text)" stroke-width="2" />
-      {/* posterior bars */}
-      <rect x="142" y="84" width="60" height="6" rx="3" fill="var(--bg-soft)" /><rect x="142" y="84" width="44" height="6" rx="3" fill="url(#pg-bn)" />
-      <rect x="142" y="95" width="60" height="6" rx="3" fill="var(--bg-soft)" /><rect x="142" y="95" width="16" height="6" rx="3" fill="url(#pg-bn)" />
+      <circle cx={N.A[0]} cy={N.A[1]} r={R.A} fill="var(--evidence)" />
+      <circle cx={N.B[0]} cy={N.B[1]} r={R.B} fill="var(--p-low)" />
+      <circle cx={N.C[0]} cy={N.C[1]} r={R.C} fill="var(--p-low)" />
+      <path d={pie} fill="var(--p-high)" stroke="var(--surface)" stroke-width="1.5" />
+      <circle cx={N.D[0]} cy={N.D[1]} r={R.D} fill="var(--p-high)" />
+      <rect x={N.Q[0] - 14} y={N.Q[1] - 14} width="28" height="28" rx="5" fill="var(--surface)" stroke="var(--text)" stroke-width="2" />
+      <path d={`M${N.U[0]} ${N.U[1] - 18} l18 18 l-18 18 l-18 -18 z`} fill="var(--surface)" stroke="var(--text)" stroke-width="2" />
     </g>
   )}
 
