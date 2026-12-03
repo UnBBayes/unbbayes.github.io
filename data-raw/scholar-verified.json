@@ -1,0 +1,748 @@
+[
+ {
+  "title": "Free Energy Manifold: Score-Based Inference for Hybrid Bayesian Networks",
+  "authors": [
+   "Cheol Young Park",
+   "Shou Matsumoto"
+  ],
+  "year": 2026,
+  "venue": "arXiv:2605.09839",
+  "type": "preprint",
+  "url_or_doi": "10.48550/arXiv.2605.09839",
+  "relation": "none",
+  "topic": "bayesian-networks",
+  "application_domain": null,
+  "evidence": "Full text (arXiv PDF) checked: no mention of UnBBayes.",
+  "confidence": "high"
+ },
+ {
+  "title": "CYBER-MIRA: Cyber Mission Impact Resilience Assessment Framework for Tactical Mission Systems",
+  "authors": [
+   "Ashrith Reddy Thukkaraju",
+   "Han Jun Yoon",
+   "Shou Matsumoto",
+   "Jair Feldens Ferrari",
+   "Donghwan Lee",
+   "Myung Kil Ahn",
+   "Paulo C. G. Costa",
+   "Jin-Hee Cho"
+  ],
+  "year": 2026,
+  "venue": "Autonomous Cyber Resilience (Wiley), pp. 53-90",
+  "type": "chapter",
+  "url_or_doi": "10.1002/9781394215416.ch03",
+  "relation": "unconfirmed",
+  "topic": "applications",
+  "application_domain": "cyber mission impact assessment",
+  "evidence": "Paywalled Wiley chapter; no abstract in Crossref. Not checked.",
+  "confidence": "low"
+ },
+ {
+  "title": "iMIA: Assessing Mission Risk in Uncertain, Interdependent AI Systems",
+  "authors": [
+   "Han Jun Yoon",
+   "Ashrith Reddy Thukkaraju",
+   "Jin-Hee Cho",
+   "Shou Matsumoto",
+   "Jair Feldens Ferrari",
+   "Paulo C. G. Costa",
+   "Donghwan Lee",
+   "Myung Kil Ahn"
+  ],
+  "year": 2026,
+  "venue": "ACM Transactions on Intelligent Systems and Technology 17(2), 1-26",
+  "type": "journal",
+  "url_or_doi": "10.1145/3779065",
+  "relation": "unconfirmed",
+  "topic": "bayesian-networks",
+  "application_domain": "mission risk assessment for AI systems",
+  "evidence": "ACM PDF blocked; Crossref abstract does not mention UnBBayes.",
+  "confidence": "low"
+ },
+ {
+  "title": "Subjective-Bayesian-Network-Based Interdependent Mission Impact Assessment With Game-Theoretic Attack-Defense Interactions",
+  "authors": [
+   "Han Jun Yoon",
+   "Ashrith Reddy Thukkaraju",
+   "Shou Matsumoto",
+   "Jair Feldens Ferrari",
+   "Donghwan Lee",
+   "Myung Kil Ahn",
+   "Paulo C. G. Costa",
+   "Jin-Hee Cho"
+  ],
+  "year": 2024,
+  "venue": "IEEE Internet of Things Journal 12(6), 6548-6562",
+  "type": "journal",
+  "url_or_doi": "10.1109/JIOT.2024.3492710",
+  "relation": "unconfirmed",
+  "topic": "bayesian-networks",
+  "application_domain": "IoT / cyber mission impact assessment",
+  "evidence": "IEEE paywalled; TechRxiv preprint (10.36227/techrxiv.24566917.v2) blocked automated access. Not checked. Crossref issue date 2025-03-15; Scholar lists 2024.",
+  "confidence": "low"
+ },
+ {
+  "title": "Towards an Efficient Simulation-Based Anytime Inference in Subjective Bayesian Networks",
+  "authors": [
+   "Han Jun Yoon",
+   "Shou Matsumoto",
+   "Paulo C. G. Costa",
+   "Jin-Hee Cho"
+  ],
+  "year": 2024,
+  "venue": "27th International Conference on Information Fusion (FUSION 2024)",
+  "type": "conference",
+  "url_or_doi": "10.23919/FUSION59988.2024.10706427",
+  "relation": "unconfirmed",
+  "topic": "bayesian-networks",
+  "application_domain": null,
+  "evidence": "No open full text found; Crossref/OpenAlex abstract has no mention of UnBBayes.",
+  "confidence": "low"
+ },
+ {
+  "title": "iMIA: Interdependent Mission Impact Assessment Using Subjective Bayesian Networks",
+  "authors": [
+   "Han Jun Yoon",
+   "Ashrith Reddy Thukkaraju",
+   "Shou Matsumoto",
+   "Jair Feldens Ferrari",
+   "Donghwan Lee",
+   "Myung Kil Ahn",
+   "Paulo C. G. Costa",
+   "Jin-Hee Cho"
+  ],
+  "year": 2024,
+  "venue": "IEEE/IFIP Network Operations and Management Symposium (NOMS 2024)",
+  "type": "conference",
+  "url_or_doi": "10.1109/NOMS59830.2024.10575273",
+  "relation": "unconfirmed",
+  "topic": "bayesian-networks",
+  "application_domain": "cyber mission impact assessment",
+  "evidence": "No open full text found; Crossref/OpenAlex abstract has no mention of UnBBayes.",
+  "confidence": "low"
+ },
+ {
+  "title": "Interdependent Mission Impact Assessment of an IoT System with Hypergame-Theoretic Attack-Defense Behavior Modeling",
+  "authors": [
+   "Ashrith Reddy Thukkaraju",
+   "Han Jun Yoon",
+   "Shou Matsumoto",
+   "Jair Feldens Ferrari",
+   "Donghwan Lee",
+   "Myung Kil Ahn",
+   "Paulo C. G. Costa",
+   "Jin-Hee Cho"
+  ],
+  "year": 2023,
+  "venue": "31st Int. Symposium on Modeling, Analysis, and Simulation of Computer and Telecommunication Systems (MASCOTS 2023)",
+  "type": "conference",
+  "url_or_doi": "10.1109/MASCOTS59514.2023.10387597",
+  "relation": "unconfirmed",
+  "topic": "bayesian-networks",
+  "application_domain": "IoT / cyber mission impact assessment",
+  "evidence": "Paper itself not open. The same-titled Virginia Tech MS thesis by Thukkaraju (vtechworks) was checked and does not mention UnBBayes.",
+  "confidence": "low"
+ },
+ {
+  "title": "Software-Friendly Subjective Bayesian Networks: Reasoning within a Software-Centric Mission Impact Assessment Framework",
+  "authors": [
+   "Shou Matsumoto",
+   "Jair Feldens Ferrari",
+   "Han Jun Yoon",
+   "Ashrith Reddy Thukkaraju",
+   "Donghwan Lee",
+   "Myung Kil Ahn",
+   "Jin-Hee Cho",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2023,
+  "venue": "26th International Conference on Information Fusion (FUSION 2023)",
+  "type": "conference",
+  "url_or_doi": "10.23919/FUSION52260.2023.10224119",
+  "relation": "unconfirmed",
+  "topic": "bayesian-networks",
+  "application_domain": "cyber mission impact assessment",
+  "evidence": "No open full text found; Crossref/OpenAlex abstract has no mention of UnBBayes.",
+  "confidence": "low"
+ },
+ {
+  "title": "Dynamic Explanation of Bayesian Networks with Abductive Bayes Factor Qualitative Propagation and Entropy-Based Qualitative Explanation",
+  "authors": [
+   "Shou Matsumoto",
+   "Alexandre Barreto",
+   "Paulo C. G. Costa",
+   "Brett Benyo",
+   "Michael Atighetchi",
+   "Daniel Javorsek"
+  ],
+  "year": 2021,
+  "venue": "24th International Conference on Information Fusion (FUSION 2021)",
+  "type": "conference",
+  "url_or_doi": "10.23919/FUSION49465.2021.9626961",
+  "relation": "unconfirmed",
+  "topic": "bayesian-networks",
+  "application_domain": null,
+  "evidence": "No open full text found; Crossref/OpenAlex abstract has no mention of UnBBayes.",
+  "confidence": "low"
+ },
+ {
+  "title": "Design patterns for modeling first-order expressive Bayesian networks",
+  "authors": [
+   "Mark Locher",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2020,
+  "venue": "The Knowledge Engineering Review 35, e28",
+  "type": "journal",
+  "url_or_doi": "10.1017/S026988892000034X",
+  "relation": "unconfirmed",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "evidence": "Cambridge full text not open (Crossref license = Cambridge terms); abstract does not mention UnBBayes.",
+  "confidence": "low"
+ },
+ {
+  "title": "Gaussian Mixture Reduction for Time-Constrained Approximate Inference in Hybrid Bayesian Networks",
+  "authors": [
+   "Cheol Young Park",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa",
+   "Shou Matsumoto"
+  ],
+  "year": 2019,
+  "venue": "Applied Sciences 9(10), 2055",
+  "type": "journal",
+  "url_or_doi": "10.3390/app9102055",
+  "relation": "none",
+  "topic": "bayesian-networks",
+  "application_domain": null,
+  "evidence": "Full text (MDPI PDF) checked: no mention of UnBBayes.",
+  "confidence": "high"
+ },
+ {
+  "title": "Predictive Situation Awareness for Ebola Virus Disease using a Collective Intelligence Multi-Model Integration Platform: Bayes Cloud",
+  "authors": [
+   "Cheol Young Park",
+   "Shou Matsumoto",
+   "Jubyung Ha",
+   "YoungWon Park"
+  ],
+  "year": 2019,
+  "venue": "arXiv:1904.12958",
+  "type": "preprint",
+  "url_or_doi": "10.48550/arXiv.1904.12958",
+  "relation": "none",
+  "topic": "applications",
+  "application_domain": "epidemiology (Ebola)",
+  "evidence": "Full text (arXiv PDF) checked: no mention of UnBBayes.",
+  "confidence": "high"
+ },
+ {
+  "title": "Towards Automating Design and Development of Inference Enterprise Models",
+  "authors": [
+   "James D. Lee",
+   "Shou Matsumoto",
+   "Abbas K. Zaidi",
+   "Kathryn B. Laskey"
+  ],
+  "year": 2019,
+  "venue": "IEEE International Systems Conference (SysCon 2019)",
+  "type": "conference",
+  "url_or_doi": "10.1109/SYSCON.2019.8836882",
+  "relation": "unconfirmed",
+  "topic": "other",
+  "application_domain": null,
+  "evidence": "No open full text found; Crossref/OpenAlex abstract has no mention of UnBBayes.",
+  "confidence": "low"
+ },
+ {
+  "title": "PR-OWL Decision: A Framework for Decision Making with Probabilistic Ontologies",
+  "authors": [
+   "Shou Matsumoto"
+  ],
+  "year": 2019,
+  "venue": "PhD dissertation, George Mason University (per Google Scholar; record not found)",
+  "type": "thesis",
+  "url_or_doi": null,
+  "relation": "unconfirmed",
+  "topic": "decision",
+  "application_domain": null,
+  "evidence": "Could not locate the dissertation record or PDF (MARS, OpenAlex, Crossref, web search). Metadata only from the Scholar listing.",
+  "confidence": "low"
+ },
+ {
+  "title": "Managing the Learner Model With Multi-Entity Bayesian Networks in Adaptive Hypermedia Systems",
+  "authors": [
+   "Mouenis Anouar Tadlaoui",
+   "Rommel N. Carvalho",
+   "Mohamed Khaldi"
+  ],
+  "year": 2019,
+  "venue": "Cognitive Computing in Technology-Enhanced Learning (IGI Global), pp. 89-108",
+  "type": "chapter",
+  "url_or_doi": "10.4018/978-1-5225-9031-6.ch005",
+  "relation": "unconfirmed",
+  "topic": "applications",
+  "application_domain": "education (adaptive hypermedia)",
+  "evidence": "IGI chapter paywalled; Crossref abstract does not mention UnBBayes.",
+  "confidence": "low"
+ },
+ {
+  "title": "A learner model based on multi-entity Bayesian networks and artificial intelligence in adaptive hypermedia educational systems",
+  "authors": [
+   "Mouenis Anouar Tadlaoui",
+   "Rommel N. Carvalho",
+   "Mohamed Khaldi"
+  ],
+  "year": 2018,
+  "venue": "International Journal of Advanced Computer Research 8(37), 148-160",
+  "type": "journal",
+  "url_or_doi": "10.19101/IJACR.2018.836020",
+  "relation": "unconfirmed",
+  "topic": "applications",
+  "application_domain": "education (adaptive hypermedia)",
+  "evidence": "Open-access PDF exists but publisher (accentsjournals.org) returned 403/Cloudflare to automated access. Not checked.",
+  "confidence": "low"
+ },
+ {
+  "title": "Bayesian Networks for Managing Learner Models in Adaptive Hypermedia Systems: Emerging Research and Opportunities",
+  "authors": [
+   "Mouenis Anouar Tadlaoui",
+   "Mohamed Khaldi",
+   "Rommel N. Carvalho"
+  ],
+  "year": 2018,
+  "venue": "IGI Global book (Advances in Educational Technologies and Instructional Design series)",
+  "type": "chapter",
+  "url_or_doi": "10.4018/978-1-5225-7413-2",
+  "relation": "unconfirmed",
+  "topic": "applications",
+  "application_domain": "education (adaptive hypermedia)",
+  "evidence": "Whole book, not a chapter (type list has no 'book'). Paywalled; not checked. Year per Crossref/OpenAlex: 2018 (some catalogs say 2019).",
+  "confidence": "low"
+ },
+ {
+  "title": "Modeling Inference Enterprises Using Multiple Interoperating Models",
+  "authors": [
+   "Kathryn B. Laskey",
+   "Abbas K. Zaidi",
+   "Dennis M. Buede",
+   "Muhammad Imran",
+   "Edward Huang",
+   "David Brown",
+   "Bahram Yousefi",
+   "Shou Matsumoto"
+  ],
+  "year": 2018,
+  "venue": "INCOSE International Symposium 28(1), 1764-1777",
+  "type": "conference",
+  "url_or_doi": "10.1002/j.2334-5837.2018.00582.x",
+  "relation": "unconfirmed",
+  "topic": "other",
+  "application_domain": null,
+  "evidence": "No open full text found; Crossref/OpenAlex abstract has no mention of UnBBayes.",
+  "confidence": "low"
+ },
+ {
+  "title": "Multi-Entity Bayesian Networks Learning for Predictive Situation Awareness",
+  "authors": [
+   "Cheol Young Park"
+  ],
+  "year": 2017,
+  "venue": "PhD dissertation, George Mason University (MARS handle 1920/11328)",
+  "type": "thesis",
+  "url_or_doi": "10.13021/MARS/4872",
+  "relation": "unconfirmed",
+  "topic": "learning-datamining",
+  "application_domain": "predictive situation awareness",
+  "evidence": "MARS PDF not reachable (404/202). MARS dates it 2017; DBLP and Scholar say 2018.",
+  "confidence": "low"
+ },
+ {
+  "title": "Reference Model of Multi-Entity Bayesian Networks for Predictive Situation Awareness",
+  "authors": [
+   "Cheol Young Park",
+   "Kathryn B. Laskey"
+  ],
+  "year": 2018,
+  "venue": "arXiv:1806.02457",
+  "type": "preprint",
+  "url_or_doi": "10.48550/arXiv.1806.02457",
+  "relation": "none",
+  "topic": "mebn-prowl",
+  "application_domain": "predictive situation awareness",
+  "evidence": "Full text (arXiv PDF) checked: no mention of UnBBayes.",
+  "confidence": "high"
+ },
+ {
+  "title": "The multi-entity decision graph decision ontology: A decision ontology for fusion support",
+  "authors": [
+   "Mark Locher",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2017,
+  "venue": "20th International Conference on Information Fusion (FUSION 2017)",
+  "type": "conference",
+  "url_or_doi": "10.23919/ICIF.2017.8009877",
+  "relation": "unconfirmed",
+  "topic": "decision",
+  "application_domain": null,
+  "evidence": "No open full text found; Crossref/OpenAlex abstract has no mention of UnBBayes.",
+  "confidence": "low"
+ },
+ {
+  "title": "Predictive situation awareness model for smart manufacturing",
+  "authors": [
+   "Cheol Young Park",
+   "Kathryn B. Laskey",
+   "Shelly Salim",
+   "Joong Yoon Lee"
+  ],
+  "year": 2017,
+  "venue": "20th International Conference on Information Fusion (FUSION 2017)",
+  "type": "conference",
+  "url_or_doi": "10.23919/ICIF.2017.8009849",
+  "relation": "unconfirmed",
+  "topic": "applications",
+  "application_domain": "smart manufacturing",
+  "evidence": "No open full text found; Crossref/OpenAlex abstract has no mention of UnBBayes.",
+  "confidence": "low"
+ },
+ {
+  "title": "The initialization of the learner model combining the Bayesian networks and the stereotypes methods",
+  "authors": [
+   "Mouenis Anouar Tadlaoui",
+   "Rommel N. Carvalho",
+   "Mohamed Khaldi"
+  ],
+  "year": 2017,
+  "venue": "International Journal of Advanced Computer Research 7(33), 200-212",
+  "type": "journal",
+  "url_or_doi": "10.19101/IJACR.2017.733024",
+  "relation": "unconfirmed",
+  "topic": "applications",
+  "application_domain": "education (adaptive hypermedia)",
+  "evidence": "Open-access PDF exists but publisher returned 403/Cloudflare to automated access. Not checked.",
+  "confidence": "low"
+ },
+ {
+  "title": "PR-OWL Decision: Toward Reusable Ontology Language for Decision Making under Uncertainty",
+  "authors": [
+   "Shou Matsumoto",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2016,
+  "venue": "STIDS 2016, CEUR-WS Vol-1788, pp. 37-45",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-1788/STIDS_2016_T05_Matsumoto_etal.pdf",
+  "relation": "uses",
+  "topic": "decision",
+  "application_domain": null,
+  "evidence": "Only mention is the acknowledgment: \"We thank UnBBayes development team of Universidade de Brasília...\" No implementation claim in the text.",
+  "confidence": "low"
+ },
+ {
+  "title": "A process for human-aided Multi-Entity Bayesian Networks learning in Predictive Situation Awareness",
+  "authors": [
+   "Cheol Young Park",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa",
+   "Shou Matsumoto"
+  ],
+  "year": 2016,
+  "venue": "19th International Conference on Information Fusion (FUSION 2016), pp. 2116-2124",
+  "type": "conference",
+  "url_or_doi": "https://ieeexplore.ieee.org/document/7528144",
+  "relation": "unconfirmed",
+  "topic": "learning-datamining",
+  "application_domain": "predictive situation awareness",
+  "evidence": "Paywalled, no DOI. Same paper as IEEE Xplore 7528144 (OpenAlex). Duplicates inventory entry 'Human-aided MEBN Learning (cited by the HML-UnBBayes plugin site)'. hml-unbbayes.github.io says HML is 'now incorporated into UnBBayes as a brand new plugin' but does not cite this paper.",
+  "confidence": "medium"
+ },
+ {
+  "title": "Bayesian Models to Assess Risk of Corruption of Federal Management Units",
+  "authors": [
+   "Ricardo S. Carvalho",
+   "Rommel N. Carvalho"
+  ],
+  "year": 2016,
+  "venue": "BMAW 2016, CEUR-WS Vol-1663, pp. 28-35",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-1663/bmaw2016_paper_5.pdf",
+  "relation": "none",
+  "topic": "applications",
+  "application_domain": "corruption risk (Brazilian federal government)",
+  "evidence": "Full text (CEUR PDF) checked: no mention of UnBBayes.",
+  "confidence": "high"
+ },
+ {
+  "title": "Measuring the Risk of Public Contracts Using Bayesian Classifiers",
+  "authors": [
+   "Leonardo J. Sales",
+   "Rommel N. Carvalho"
+  ],
+  "year": 2016,
+  "venue": "BMAW 2016, CEUR-WS Vol-1663, pp. 7-13",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-1663/bmaw2016_paper_2.pdf",
+  "relation": "none",
+  "topic": "applications",
+  "application_domain": "public procurement risk",
+  "evidence": "Full text (CEUR PDF) checked: no mention of UnBBayes.",
+  "confidence": "high"
+ },
+ {
+  "title": "Bayesian Networks on Income Tax Audit Selection - A Case Study of Brazilian Tax Administration",
+  "authors": [
+   "Leon Sólon da Silva",
+   "Henrique de C. Rigitano",
+   "Rommel N. Carvalho",
+   "João Carlos F. Souza"
+  ],
+  "year": 2016,
+  "venue": "BMAW 2016, CEUR-WS Vol-1663, pp. 14-20",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-1663/bmaw2016_paper_3.pdf",
+  "relation": "none",
+  "topic": "applications",
+  "application_domain": "tax audit selection",
+  "evidence": "Full text (CEUR PDF) checked: no mention of UnBBayes.",
+  "confidence": "high"
+ },
+ {
+  "title": "PR-OWL 2 RL - A Language for Scalable Uncertainty Reasoning on the Semantic Web",
+  "authors": [
+   "Laécio L. dos Santos",
+   "Rommel N. Carvalho",
+   "Marcelo Ladeira",
+   "Li Weigang",
+   "Gilson L. Mendes"
+  ],
+  "year": 2015,
+  "venue": "URSW 2015 (CEUR-WS Vol-1479), pp. 14-25",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-1479/paper2.pdf",
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "evidence": "\"A future work that is already under way is the implementation of a plug-in for PR-OWL 2 RL in UnBBayes.\"",
+  "confidence": "high"
+ },
+ {
+  "title": "Message passing for Hybrid Bayesian Networks using Gaussian mixture reduction",
+  "authors": [
+   "Cheol Young Park",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa",
+   "Shou Matsumoto"
+  ],
+  "year": 2015,
+  "venue": "10th International Conference on Digital Information Management (ICDIM 2015), pp. 210-216",
+  "type": "conference",
+  "url_or_doi": "10.1109/ICDIM.2015.7381871",
+  "relation": "unconfirmed",
+  "topic": "bayesian-networks",
+  "application_domain": null,
+  "evidence": "No open full text found; Crossref/OpenAlex abstract has no mention of UnBBayes.",
+  "confidence": "low"
+ },
+ {
+  "title": "A Probabilistic Ontology for Large-Scale IP Geolocation",
+  "authors": [
+   "Kathryn B. Laskey",
+   "Sudhanshu Chandekar",
+   "Bernd-Peter Paris"
+  ],
+  "year": 2015,
+  "venue": "STIDS 2015, CEUR-WS Vol-1523, pp. 18-25",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-1523/STIDS_2015_T03_Laskey_etal.pdf",
+  "relation": "uses",
+  "topic": "applications",
+  "application_domain": "IP geolocation (network security)",
+  "evidence": "\"implemented in the UnBBayes-MEBN open-source PR-OWL reasoning tool\"",
+  "confidence": "high"
+ },
+ {
+  "title": "Accuracy of simulated flat, combinatorial, and penalized prediction markets",
+  "authors": [
+   "Kenneth C. Olson",
+   "Charles R. Twardy",
+   "Kathryn B. Laskey"
+  ],
+  "year": 2015,
+  "venue": "Collective Intelligence 2015 (presentation)",
+  "type": "conference",
+  "url_or_doi": null,
+  "relation": "unconfirmed",
+  "topic": "prediction-markets",
+  "application_domain": null,
+  "evidence": "No copy found. Authors/venue from a citing paper's bibliography (arXiv:1702.07810, ref [12]).",
+  "confidence": "medium"
+ },
+ {
+  "title": "Trade-Based Asset Models for Combinatorial Prediction Markets",
+  "authors": [
+   "Wei Sun",
+   "Shou Matsumoto",
+   "Robin Hanson",
+   "Kathryn B. Laskey",
+   "Charles Twardy",
+   "Brandon Goldfedder"
+  ],
+  "year": 2014,
+  "venue": "BMAW 2014 (CEUR-WS Vol-1218), pp. 99-100 (abstract)",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-1218/bmaw2014_abstract_1.pdf",
+  "relation": "none",
+  "topic": "prediction-markets",
+  "application_domain": null,
+  "evidence": "Full text (2-page extended abstract) checked: no mention of UnBBayes.",
+  "confidence": "high"
+ },
+ {
+  "title": "Predictive situation awareness reference model using Multi-Entity Bayesian Networks",
+  "authors": [
+   "Cheol Young Park",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa",
+   "Shou Matsumoto"
+  ],
+  "year": 2014,
+  "venue": "17th International Conference on Information Fusion (FUSION 2014), pp. 1-8",
+  "type": "conference",
+  "url_or_doi": null,
+  "relation": "unconfirmed",
+  "topic": "mebn-prowl",
+  "application_domain": "predictive situation awareness",
+  "evidence": "No DOI found (FUSION 2014 papers in IEEE Xplore lack DOIs); paywalled, not checked.",
+  "confidence": "low"
+ },
+ {
+  "title": "High-Level Information Fusion with Bayesian Semantics",
+  "authors": [
+   "Paulo C. G. Costa",
+   "Kathryn B. Laskey",
+   "Kuo-Chu Chang",
+   "Wei Sun",
+   "Cheol Young Park",
+   "Shou Matsumoto"
+  ],
+  "year": 2012,
+  "venue": "BMAW 2012 (CEUR-WS Vol-962), pp. 8-17",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-962/paper02.pdf",
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "high-level information fusion",
+  "evidence": "\"a capability for hybrid MTheories was added to the UnBBayes MEBN/PR-OWL plugin\"",
+  "confidence": "high"
+ },
+ {
+  "title": "Study of MEBN Learning for Relational Model",
+  "authors": [
+   "Cheol Young Park",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa",
+   "Shou Matsumoto"
+  ],
+  "year": 2012,
+  "venue": "STIDS 2012 (CEUR-WS Vol-966), pp. 121-124",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-966/STIDS2012_P01_ParkEtAl_MEBNLearning.pdf",
+  "relation": "none",
+  "topic": "learning-datamining",
+  "application_domain": null,
+  "evidence": "Full text (CEUR PDF, 4 pages) checked: no mention of UnBBayes. PDF title reads 'A Study of MEBN Learning for Relational Model'.",
+  "confidence": "high"
+ },
+ {
+  "title": "There's No More Need to be a Night OWL: on the PR-OWL for a MEBN Tool Before Nightfall",
+  "authors": [
+   "Shou Matsumoto",
+   "Rommel N. Carvalho",
+   "Paulo C. G. Costa",
+   "Kathryn B. Laskey",
+   "Laécio L. dos Santos",
+   "Marcelo Ladeira"
+  ],
+  "year": 2011,
+  "venue": null,
+  "type": "chapter",
+  "url_or_doi": null,
+  "relation": "unconfirmed",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "evidence": "Authors from OpenAlex/CiteSeerX record; venue unverified (Scholar hint: chapter in an intro Semantic Web book). CiteSeerX PDF not retrievable.",
+  "confidence": "low"
+ },
+ {
+  "title": "A new research tool for hybrid Bayesian networks using script language",
+  "authors": [
+   "Wei Sun",
+   "Cheol Young Park",
+   "Rommel N. Carvalho"
+  ],
+  "year": 2011,
+  "venue": "Proc. SPIE 8050, Signal Processing, Sensor Fusion, and Target Recognition XX, 80501Q",
+  "type": "conference",
+  "url_or_doi": "10.1117/12.884056",
+  "relation": "unconfirmed",
+  "topic": "bayesian-networks",
+  "application_domain": null,
+  "evidence": "SPIE paywalled; no abstract in Crossref. Not checked.",
+  "confidence": "low"
+ },
+ {
+  "title": "Compatibility Formalization Between PR-OWL and OWL",
+  "authors": [
+   "Rommel N. Carvalho",
+   "Kathryn B. Laskey",
+   "Paulo C. G. Costa"
+  ],
+  "year": 2010,
+  "venue": "Uncertainty in Description Logics (UniDL 2010), CEUR-WS Vol-613",
+  "type": "conference",
+  "url_or_doi": "https://ceur-ws.org/Vol-613/paper3.pdf",
+  "relation": "uses",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "evidence": "\"this probabilistic relation defined using PR-OWL in an open-source tool for probabilistic reasoning, UnBBayes\" (figure illustration)",
+  "confidence": "medium"
+ },
+ {
+  "title": "High Level Fusion and Predictive Situational Awareness with Probabilistic Ontologies",
+  "authors": [
+   "Paulo C. G. Costa",
+   "Kuo-Chu Chang",
+   "Kathryn B. Laskey",
+   "Rommel N. Carvalho"
+  ],
+  "year": 2010,
+  "venue": "George Mason University C4I Center paper (hosted at c4i.gmu.edu/eventsInfo/reviews/2010); exact event not stated in PDF",
+  "type": "report",
+  "url_or_doi": "http://c4i.gmu.edu/eventsInfo/reviews/2010/papers/Costa_High_Level_Fusion.pdf",
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": "predictive situational awareness",
+  "evidence": "\"a series of additions and improvements to the Bayesian package UnBBayes-MEBN\"",
+  "confidence": "high"
+ },
+ {
+  "title": "Plausible reasoning in the semantic web using Multi-Entity Bayesian networks - MEBN",
+  "authors": [
+   "Rommel N. Carvalho"
+  ],
+  "year": 2008,
+  "venue": "MSc dissertation, Universidade de Brasília (Portuguese title: Raciocínio plausível na web semântica através de redes bayesianas multi-entidades - MEBN)",
+  "type": "thesis",
+  "url_or_doi": "http://repositorio.unb.br/handle/10482/5691",
+  "relation": "core",
+  "topic": "mebn-prowl",
+  "application_domain": null,
+  "evidence": "\"Essa implementação foi feita no UnBBayes\" (This implementation was done in UnBBayes); UnBBayes-MEBN used for Star Trek example.",
+  "confidence": "high"
+ }
+]

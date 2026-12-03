@@ -5,8 +5,8 @@ import { publications } from "../src/data/publications";
 import { talks } from "../src/data/talks";
 
 describe("publications data", () => {
-  it("has the 79 inventory records minus 2 excluded, plus 1 addition", () => {
-    expect(publications).toHaveLength(78);
+  it("has the 79 inventory records minus 1 excluded, plus 1 addition and 6 confirmed from Scholar", () => {
+    expect(publications).toHaveLength(85);
   });
 
   it("attaches every research talk to a paper", () => {
@@ -23,5 +23,17 @@ describe("publications data", () => {
 
   it("uses https links for DOIs", () => {
     for (const p of publications) if (p.href?.includes("doi.org")) expect(p.href).toMatch(/^https:\/\/doi\.org\/10\./);
+  });
+});
+
+describe("no near-duplicate titles", () => {
+  it("has each paper once", () => {
+    const key = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const seen = new Map<string, string>();
+    for (const p of publications) {
+      const k = key(p.title);
+      expect(seen.has(k), `duplicate: ${p.title}`).toBe(false);
+      seen.set(k, p.title);
+    }
   });
 });

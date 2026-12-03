@@ -6,6 +6,9 @@
  * This file applies reviewed corrections on top, so the raw inventory stays as compiled.
  */
 import raw from "../../data-raw/unbbayes-papers.json";
+// Candidates from the Google Scholar profiles of Carvalho, Laskey, Matsumoto and Costa,
+// checked for "UnBBayes" in the full text (2026-12-02); see data-raw/scholar-verified.json.
+import scholar from "../../data-raw/scholar-verified.json";
 import { talks } from "./talks";
 
 export type Topic =
@@ -42,7 +45,6 @@ type Raw = (typeof raw)[number];
 // Records left out until someone can check them (sources blocked automated access).
 const excluded = new Set([
   "Probabilistic Ontologies Incremental Modeling Using UnBBayes", // academia.edu: no year, venue or authors
-  "Human-aided Multi-Entity Bayesian Networks Learning (cited by the HML-UnBBayes plugin site)", // IEEE 7528144: title unconfirmed
 ]);
 
 // Corrections confirmed against Crossref (2026-12-02).
@@ -53,6 +55,15 @@ const fixes: Record<string, Partial<Publication>> = {
     venue: "ACM Journal on Computing and Cultural Heritage",
     href: "https://doi.org/10.1145/3131610",
   },
+};
+
+// Replaces the inventory's placeholder for IEEE Xplore 7528144 (resolved via OpenAlex).
+const hml = "Human-aided Multi-Entity Bayesian Networks Learning (cited by the HML-UnBBayes plugin site)";
+fixes[hml] = {
+  title: "A Process for Human-Aided Multi-Entity Bayesian Networks Learning in Predictive Situation Awareness",
+  authors: ["Cheol Young Park", "Kathryn B. Laskey", "Paulo C. G. Costa", "Shou Matsumoto"],
+  venue: "19th International Conference on Information Fusion (FUSION 2016), pp. 2116–2124",
+  href: "https://ieeexplore.ieee.org/document/7528144",
 };
 
 // Found after the inventory was compiled (from Rommel's YouTube talks), checked on CEUR-WS.
@@ -93,6 +104,14 @@ function fromRaw(r: Raw): Publication {
   return { ...p, ...fixes[r.title] };
 }
 
-export const publications: Publication[] = [...(raw as Raw[]).filter((r) => !excluded.has(r.title)).map(fromRaw), ...additions]
+// Scholar candidates whose full text confirms the UnBBayes connection. Low-confidence ones
+// (e.g. an acknowledgment only) and unconfirmed ones stay out; see docs/research-to-review.md.
+type Verified = (typeof scholar)[number];
+const inventoryTitles = new Set((raw as Raw[]).map((r) => norm(r.title)));
+const fromScholar = (scholar as Verified[])
+  .filter((r) => (r.relation === "core" || r.relation === "uses") && r.confidence !== "low" && !inventoryTitles.has(norm(r.title)))
+  .map((r) => fromRaw({ ...r, citations: null, country_or_institution: null, found_via: ["Google Scholar"] } as unknown as Raw));
+
+export const publications: Publication[] = [...(raw as Raw[]).filter((r) => !excluded.has(r.title)).map(fromRaw), ...additions, ...fromScholar]
   .map((p) => ({ ...p, talk: talkByPaper.get(norm(p.title)) }))
   .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title));
