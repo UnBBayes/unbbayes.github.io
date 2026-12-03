@@ -5,8 +5,8 @@ import { publications } from "../src/data/publications";
 import { talks } from "../src/data/talks";
 
 describe("publications data", () => {
-  it("has the 79 inventory records minus 1 excluded, plus 1 addition and 15 confirmed from Scholar", () => {
-    expect(publications).toHaveLength(94);
+  it("has the 79 inventory records minus 1 excluded, plus 1 addition, 15 confirmed from Scholar and 14 from full-text search", () => {
+    expect(publications).toHaveLength(108);
   });
 
   it("attaches every research talk to a paper", () => {
@@ -27,6 +27,10 @@ describe("publications data", () => {
 });
 
 describe("co-author confirmations", () => {
+  it("includes papers from after 2019", () => {
+    expect(publications.filter((p) => (p.year ?? 0) >= 2020).length).toBeGreaterThanOrEqual(14);
+  });
+
   it("includes all nine papers Rommel confirmed", () => {
     expect(publications.filter((p) => p.authors.some((a) => a.includes("Carvalho")) && /learner|Night OWL|script language|Corruption|Public Contracts|Income Tax/i.test(p.title))).toHaveLength(9);
   });

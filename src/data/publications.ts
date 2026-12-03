@@ -9,6 +9,9 @@ import raw from "../../data-raw/unbbayes-papers.json";
 // Candidates from the Google Scholar profiles of Carvalho, Laskey, Matsumoto and Costa,
 // checked for "UnBBayes" in the full text (2026-12-02); see data-raw/scholar-verified.json.
 import scholar from "../../data-raw/scholar-verified.json";
+// Papers from 2020–2026 by other groups, found by full-text search (OpenAlex, publisher PDFs)
+// on 2026-12-02 and checked for "UnBBayes" in the text; see data-raw/post2019-candidates.json.
+import post2019 from "../../data-raw/post2019-candidates.json";
 import { talks } from "./talks";
 
 export type Topic =
@@ -127,6 +130,9 @@ const confirmedVenue: Record<string, string> = {
     "Introduction to the Semantic Web: Concepts, Technologies and Applications (book chapter)",
 };
 const inventoryTitles = new Set((raw as Raw[]).map((r) => norm(r.title)));
+const fromFullText = (post2019 as Verified[])
+  .filter((r) => (r.relation === "core" || r.relation === "uses") && r.confidence !== "low" && !inventoryTitles.has(norm(r.title)))
+  .map((r) => fromRaw({ ...r, citations: null, country_or_institution: null, found_via: ["Full-text search"] } as unknown as Raw));
 const fromScholar = (scholar as Verified[])
   .map((r) => (confirmedByCoauthor.has(norm(r.title))
     ? { ...r, relation: "uses", confidence: "high", venue: r.venue ?? confirmedVenue[norm(r.title)] ?? null }
@@ -134,6 +140,6 @@ const fromScholar = (scholar as Verified[])
   .filter((r) => (r.relation === "core" || r.relation === "uses") && r.confidence !== "low" && !inventoryTitles.has(norm(r.title)))
   .map((r) => fromRaw({ ...r, citations: null, country_or_institution: null, found_via: ["Google Scholar"] } as unknown as Raw));
 
-export const publications: Publication[] = [...(raw as Raw[]).filter((r) => !excluded.has(r.title)).map(fromRaw), ...additions, ...fromScholar]
+export const publications: Publication[] = [...(raw as Raw[]).filter((r) => !excluded.has(r.title)).map(fromRaw), ...additions, ...fromScholar, ...fromFullText]
   .map((p) => ({ ...p, talk: talkByPaper.get(norm(p.title)) }))
   .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title));

@@ -1,0 +1,1022 @@
+[
+  {
+    "title": "Reasoning about location of robot-operated object based on probabilistic ontologies",
+    "authors": [
+      "Yueguang Ge",
+      "Shaolin Zhang",
+      "Yinghao Cai",
+      "Tao Lu",
+      "Dayong Wen",
+      "Haitao Wang",
+      "Zekai Zheng",
+      "Shuo Wang"
+    ],
+    "year": 2022,
+    "venue": "Cobot 1:6",
+    "type": "journal",
+    "url_or_doi": "10.12688/cobot.17432.1",
+    "relation": "uses",
+    "topic": "mebn-prowl",
+    "application_domain": "robotics (object location reasoning)",
+    "evidence": "\"The MEBN model of the robot-operated object locating, shown in Figure 3, is built using the open source UnBBayes (4.22.18) tool\" (also uses the PR-OWL 2 plug-in; data availability says importing location.owl in UnBBayes reproduces the work). Source: https://collaborative-robot.org/articles/1-6/v1/xml",
+    "confidence": "high"
+  },
+  {
+    "title": "A Theoretical Foundation for Syntactico-Semantic Pattern Recognition",
+    "authors": [
+      "Shrinivasan Patnaikuni",
+      "Sachin R. Gengaje"
+    ],
+    "year": 2021,
+    "venue": "IEEE Access",
+    "type": "journal",
+    "url_or_doi": "10.1109/access.2021.3115445",
+    "relation": "uses",
+    "topic": "mebn-prowl",
+    "application_domain": "natural language processing (PP-attachment disambiguation)",
+    "evidence": "\"The defined MEBN has three MFrags ... the MFrags defined using a tool UnBBayes [24]\". Source: https://ieeexplore.ieee.org/document/9547263 (full text HTML)",
+    "confidence": "high"
+  },
+  {
+    "title": "Probabilistic reasoning for diagnosis prediction of Coronavirus disease based on probabilistic ontology",
+    "authors": [
+      "Messaouda Fareh",
+      "Ishak Riali",
+      "Hafsa Kherbache",
+      "Marwa Guemmouz"
+    ],
+    "year": 2023,
+    "venue": "Computer Science and Information Systems",
+    "type": "journal",
+    "url_or_doi": "10.2298/csis220829035f",
+    "relation": "uses",
+    "topic": "mebn-prowl",
+    "application_domain": "medical diagnosis (COVID-19)",
+    "evidence": "\"...it is represented by PR-OWL language using the tool UnbBayes. UnBBayes is a probabilistic network framework written in Java, it has a graphical interface.\" PR-OWL listing uses file:/unbbayes-4.22.18/COVID.owl. Source: http://www.comsis.org/pdf.php?id=862-2208",
+    "confidence": "high"
+  },
+  {
+    "title": "Uncertainty-Driven Ontology for Decision Support System in Air Transport",
+    "authors": [
+      "Carlos C. Insaurralde",
+      "Erik Blasch",
+      "Paulo Costa",
+      "Krishna Sampigethaya"
+    ],
+    "year": 2022,
+    "venue": "Electronics",
+    "type": "journal",
+    "url_or_doi": "10.3390/electronics11030362",
+    "relation": "uses",
+    "topic": "mebn-prowl",
+    "application_domain": "air transport / aviation decision support",
+    "evidence": "\"The model was built using UnBBayes, an open source, Java-based probabilistic graphical framework that can build probabilistic ontologies [66].\" Source: https://www.mdpi.com/2079-9292/11/3/362/pdf. Note: co-author Paulo Costa (GMU).",
+    "confidence": "high"
+  },
+  {
+    "title": "A Unified Framework for Intelligent Product Configuration Using Knowledge Graphs and Bayesian Networks",
+    "authors": [
+      "Stefan Berlik",
+      "Mohammad Seidpisheh"
+    ],
+    "year": 2026,
+    "venue": "Lecture Notes in Mechanical Engineering (Springer)",
+    "type": "chapter",
+    "url_or_doi": "10.1007/978-3-032-16889-4_13",
+    "relation": "uses",
+    "topic": "mebn-prowl",
+    "application_domain": "manufacturing (product configuration)",
+    "evidence": "\"Implementation of probabilistic reasoning using UnBBayes API: [9] Reasoning is implemented using the UnBBayes API, facilitating probabilistic inference over the defined ontology.\" Source: https://link.springer.com/chapter/10.1007/978-3-032-16889-4_13",
+    "confidence": "high"
+  },
+  {
+    "title": "Inference and reasoning in a Bayesian knowledge-intensive CBR system",
+    "authors": [
+      "Hoda Nikpour",
+      "Agnar Aamodt"
+    ],
+    "year": 2021,
+    "venue": "Progress in Artificial Intelligence",
+    "type": "journal",
+    "url_or_doi": "10.1007/s13748-020-00223-1",
+    "relation": "uses",
+    "topic": "bayesian-networks",
+    "application_domain": "case-based reasoning",
+    "evidence": "\"In order to implement the Bayesian inference methods, UnBBayes framework is employed. The UnBBayes utilizes the Junction tree algorithm for inferencing in a Bayesian network.\" Source: https://link.springer.com/article/10.1007/s13748-020-00223-1",
+    "confidence": "high"
+  },
+  {
+    "title": "Forecasting software indicators: an industry-academia collaboration",
+    "authors": [
+      "Claudia P. Ayala",
+      "Cristina Gómez",
+      "Martí Manzano",
+      "Antonin Abhervé",
+      "Xavier Franch"
+    ],
+    "year": 2024,
+    "venue": "Empirical Software Engineering",
+    "type": "journal",
+    "url_or_doi": "10.1007/s10664-024-10508-x",
+    "relation": "uses",
+    "topic": "applications",
+    "application_domain": "software engineering (software quality indicators)",
+    "evidence": "\"the Indicator Estimation Model and its corresponding data collectors were operationalized using Netica software and the APIs provided by the unBBayes BN framework (Matsumoto et al. 2011), respectively.\" Source: https://link.springer.com/article/10.1007/s10664-024-10508-x",
+    "confidence": "high"
+  },
+  {
+    "title": "Prediction for Manufacturing Factors in a Steel Plate Rolling Smart Factory Using Data Clustering-Based Machine Learning",
+    "authors": [
+      "Cheol Young Park",
+      "Jin Woog Kim",
+      "Bosung Kim",
+      "Joongyoon Lee"
+    ],
+    "year": 2020,
+    "venue": "IEEE Access",
+    "type": "journal",
+    "url_or_doi": "10.1109/access.2020.2983188",
+    "relation": "uses",
+    "topic": "learning-datamining",
+    "application_domain": "manufacturing (steel plate rolling smart factory)",
+    "evidence": "\"In this paper, we used a probabilistic graphical modeling package, called UnBBayes [51], which contains a CLG-BN machine learning algorithm [52].\" Source: https://ieeexplore.ieee.org/ielx7/6287639/8948470/09046761.pdf. Note: first author Cheol Young Park (GMU-linked).",
+    "confidence": "high"
+  },
+  {
+    "title": "SR-BayeS: um framework para criação de Sistemas de Apoio à Decisão Clínica baseados em redes Bayesianas",
+    "authors": [
+      "Cecília Dias Flores",
+      "Fabrício Edler Macagnan",
+      "Sheila Tamanini de Almeida",
+      "Renata De Matos Galante",
+      "Ana Paula Martins Bykowski",
+      "Elkin Eduardo Archila Alonso",
+      "André Santaló Oliveira"
+    ],
+    "year": 2023,
+    "venue": "Anais Estendidos do SBCAS 2023 (Simpósio Brasileiro de Computação Aplicada à Saúde)",
+    "type": "conference",
+    "url_or_doi": "10.5753/sbcas_estendido.2023.231157",
+    "relation": "uses",
+    "topic": "applications",
+    "application_domain": "healthcare (clinical decision support)",
+    "evidence": "\"O cálculo dessas recomendações acontece utilizando as bibliotecas de código do UnBBayes [Matsumoto, 2012].\" Source: https://sol.sbc.org.br/index.php/sbcas_estendido/article/download/25353/25174",
+    "confidence": "high"
+  },
+  {
+    "title": "University–Industry Collaboration: A Sustainable Technology Transfer Model",
+    "authors": [
+      "Antonia Terán-Bustamante",
+      "Antonieta Martínez-Velasco",
+      "Andrée Marie López-Fernández"
+    ],
+    "year": 2021,
+    "venue": "Administrative Sciences",
+    "type": "journal",
+    "url_or_doi": "10.3390/admsci11040142",
+    "relation": "uses",
+    "topic": "bayesian-networks",
+    "application_domain": "innovation / university-industry technology transfer",
+    "evidence": "\"the open-access software UnBBayes version 4.22.18 was used to generate a thousand instances (records) containing randomly created node values from the joint distribution modeled by the network.\" Source: https://www.mdpi.com/2076-3387/11/4/142/pdf",
+    "confidence": "high"
+  },
+  {
+    "title": "Toward situation-adaptive CGF Red Force agents in BVR air combat training experimental validation of machine-based situation assessment",
+    "authors": [
+      "Philippe Ruther",
+      "Peter Stütz",
+      "Peter Chudý",
+      "Deutschland"
+    ],
+    "year": 2026,
+    "venue": "Dr.-Ing. dissertation, Universität der Bundeswehr München",
+    "type": "thesis",
+    "url_or_doi": null,
+    "relation": "uses",
+    "topic": "mebn-prowl",
+    "application_domain": "defense (BVR air-combat training, tactic recognition)",
+    "evidence": "\"The possible tactics are modeled by the SME in Groot [182] prior to the simulation, stored as XML, and imported into the UnBBayes [184] library via a Python module. The model created in UnBBayes is loaded using the Python-Java converter jpype [185] ... via the UnBBayes-API [186]\" (17 mentions). Source: https://d-nb.info/1424159946/34",
+    "confidence": "high"
+  },
+  {
+    "title": "Fast Parallel Exact Inference on Bayesian Networks",
+    "authors": [
+      "Jiantong Jiang",
+      "Zeyi Wen",
+      "Atif Bin Mansoor",
+      "Ajmal Saeed Mian"
+    ],
+    "year": 2023,
+    "venue": "PPoPP 2023 (ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming), poster",
+    "type": "conference",
+    "url_or_doi": "10.1145/3572848.3577476",
+    "relation": "uses",
+    "topic": "bayesian-networks",
+    "application_domain": "parallel computing (exact inference benchmark)",
+    "evidence": "\"we compared the sequential version of Fast-BNI (i.e., Fast-BNI-seq) with the JT implementation in the UnBBayes library ... the sequential implementation of Fast-BNI can be 1.2 to 13.1 times faster than UnBBayes.\" UnBBayes used as baseline. Source: arXiv version https://arxiv.org/pdf/2212.04241 (ACM page blocked)",
+    "confidence": "high"
+  },
+  {
+    "title": "Feedback op de werkplek: De potentie van e-portfolio’s met learning analytics",
+    "authors": [
+      "Marieke F. van der Schaaf",
+      "Bert Slof"
+    ],
+    "year": 2023,
+    "venue": "Tijdschrift voor Hoger Onderwijs",
+    "type": "journal",
+    "url_or_doi": "10.59532/tvho.v41i1.13951",
+    "relation": "uses",
+    "topic": "applications",
+    "application_domain": "education (e-portfolios / learning analytics)",
+    "evidence": "\"Zo werden de UnBBayes-library en de OpenNER Natural Language Processing toolkit gebruikt bij de ontwikkeling van de gepersonaliseerde Studentmodellen.\" (describes a system the authors discuss; whether they built it themselves is not explicit). Source: https://tvho.nl/article/download/13951/15471",
+    "confidence": "medium"
+  },
+  {
+    "title": "Intelligent Spatial Anomaly Activity Recognition Method Based on Ontology Matching",
+    "authors": [
+      "Longgang Zhao",
+      "Seok Won Lee"
+    ],
+    "year": 2025,
+    "venue": "Computers, Materials & Continua",
+    "type": "journal",
+    "url_or_doi": "10.32604/cmc.2025.063691",
+    "relation": "uses",
+    "topic": "mebn-prowl",
+    "application_domain": "activity recognition (smart environments)",
+    "evidence": "\"UnBBayes and the proposed ontology approach were also compared [22] and the results are shown in Fig. 9 ... the proposed approach outperformed UnBBayes\" (Figure 9: Comparison with UnBBayes). Used as comparison baseline; unclear whether they ran it or reused published results. Source: https://cdn.techscience.press/files/cmc/2025/TSP_CMC-83-3/TSP_CMC_63691/TSP_CMC_63691.pdf",
+    "confidence": "medium"
+  },
+  {
+    "title": "A Method to Estimate Software Strategic Indicators in Software Development: An Industrial Application",
+    "authors": [
+      "Martí Manzano",
+      "Claudia P. Ayala",
+      "Cristina Gómez",
+      "Antonin Abhervé",
+      "Xavier Franch",
+      "Emília Mendes"
+    ],
+    "year": 2020,
+    "venue": "Information and Software Technology",
+    "type": "journal",
+    "url_or_doi": "10.1016/j.infsof.2020.106433",
+    "relation": "unconfirmed",
+    "topic": "applications",
+    "application_domain": "software engineering (strategic indicators, Q-Rapids)",
+    "evidence": "OpenAlex full-text index matches \"unbbayes\" (https://api.openalex.org/works?filter=fulltext.search:unbbayes); full text not accessible here (ScienceDirect 403). Crossref reference list cites \"S. Matsumoto, R. Carvalho, M. Ladeira, UnBBayes: a java framework for probabilistic models in AI\" (accessed 2020). Same group as the 2024 EMSE paper that uses the unBBayes API, so \"uses\" is likely.",
+    "confidence": "medium"
+  },
+  {
+    "title": "QaSD: A Quality-aware Strategic Dashboard for supporting decision makers in Agile Software Development",
+    "authors": [
+      "Lidia López",
+      "Martí Manzano",
+      "Cristina Gómez",
+      "Marc Oriol",
+      "Carles Farré",
+      "Xavier Franch",
+      "Silverio Martínez‐Fernández",
+      "Anna Maria Vollmer"
+    ],
+    "year": 2020,
+    "venue": "Science of Computer Programming",
+    "type": "journal",
+    "url_or_doi": "10.1016/j.scico.2020.102568",
+    "relation": "unconfirmed",
+    "topic": "applications",
+    "application_domain": "software engineering (strategic dashboard, Q-Rapids)",
+    "evidence": "OpenAlex full-text index matches \"unbbayes\" (https://api.openalex.org/works?filter=fulltext.search:unbbayes); full text not accessible here (ScienceDirect 403). Same research group/tooling as the EMSE 2024 paper; likely uses.",
+    "confidence": "medium"
+  },
+  {
+    "title": "Specification, estimation and monitoring of quality-related software strategic indicators in agile software development",
+    "authors": [
+      "Martí Manzano Aguilar"
+    ],
+    "year": 2023,
+    "venue": "PhD thesis, Universitat Politècnica de Catalunya",
+    "type": "thesis",
+    "url_or_doi": "10.5821/dissertation-2117-402144",
+    "relation": "unconfirmed",
+    "topic": "applications",
+    "application_domain": "software engineering (strategic indicators)",
+    "evidence": "OpenAlex full-text index matches \"unbbayes\" (https://api.openalex.org/works?filter=fulltext.search:unbbayes); full text not accessible here (UPCommons PDF blocked by anti-bot 418). PhD thesis of the Q-Rapids author; likely uses UnBBayes API.",
+    "confidence": "medium"
+  },
+  {
+    "title": "Dynamic Bayesian Networks for Reduced Uncertainty in Underwater Operations",
+    "authors": [
+      "Martin Breivik Skaldebø",
+      "Ingrid Schjølberg"
+    ],
+    "year": 2022,
+    "venue": "IFAC-PapersOnLine",
+    "type": "conference",
+    "url_or_doi": "10.1016/j.ifacol.2022.10.462",
+    "relation": "unconfirmed",
+    "topic": "bayesian-networks",
+    "application_domain": "underwater robotics",
+    "evidence": "OpenAlex full-text index matches \"unbbayes\" (https://api.openalex.org/works?filter=fulltext.search:unbbayes); full text not accessible here (ScienceDirect 403). Crossref references include \"UnBBayes Overview. University of Brasilia, 2019.\"",
+    "confidence": "medium"
+  },
+  {
+    "title": "Remote intervention assistance system for a person in difficulty based on probabilistic ontologies",
+    "authors": [
+      "Abdelweheb Gueddes",
+      "Mohamed Ali Mahjoub"
+    ],
+    "year": 2023,
+    "venue": "Expert Systems with Applications",
+    "type": "journal",
+    "url_or_doi": "10.1016/j.eswa.2023.121840",
+    "relation": "unconfirmed",
+    "topic": "mebn-prowl",
+    "application_domain": "assistive / home care",
+    "evidence": "Probabilistic-ontology (PR-OWL/MEBN) system; Crossref reference list cites \"UnBBayes: Modeling uncertainty for plausible reasoning in the semantic web\". Full text (ScienceDirect, SSRN preprint) blocked.",
+    "confidence": "medium"
+  },
+  {
+    "title": "Proactive and reactive context reasoning architecture for smart web services",
+    "authors": [
+      "Nawel Sekkal",
+      "Sidi Mohamed Benslimane",
+      "Michaël Mrissa",
+      "Cheol Young Park",
+      "Boudjemaa Boudaa"
+    ],
+    "year": 2020,
+    "venue": "International Journal of Data Mining Modelling and Management",
+    "type": "journal",
+    "url_or_doi": "10.1504/ijdmmm.2020.105609",
+    "relation": "unconfirmed",
+    "topic": "mebn-prowl",
+    "application_domain": "context-aware smart web services",
+    "evidence": "OpenAlex full-text index matches \"unbbayes\" (https://api.openalex.org/works?filter=fulltext.search:unbbayes); full text not accessible here; also matches \"unbbayes-mebn\". Inderscience page behind Cloudflare challenge.",
+    "confidence": "medium"
+  },
+  {
+    "title": "Bayesian Network–Based Fault Diagnostic System for Nuclear Power Plant Assets",
+    "authors": [
+      "Xingang Zhao",
+      "Xinyan Wang",
+      "M.W. Golay"
+    ],
+    "year": 2023,
+    "venue": "Nuclear Technology",
+    "type": "journal",
+    "url_or_doi": "10.1080/00295450.2022.2142445",
+    "relation": "unconfirmed",
+    "topic": "bayesian-networks",
+    "application_domain": "nuclear power plant fault diagnosis",
+    "evidence": "OpenAlex full-text index matches \"unbbayes\" (https://api.openalex.org/works?filter=fulltext.search:unbbayes); full text not accessible here. Crossref reference list does not cite UnBBayes, so it may be a tool mention in the body. T&F and OSTI full text not accessible.",
+    "confidence": "low"
+  },
+  {
+    "title": "Global risk management in a product development project",
+    "authors": [
+      "Jelena Petronijević"
+    ],
+    "year": 2020,
+    "venue": "PhD thesis (theses.fr / HAL tel-03004400)",
+    "type": "thesis",
+    "url_or_doi": "https://theses.hal.science/tel-03004400",
+    "relation": "unconfirmed",
+    "topic": "applications",
+    "application_domain": "product development risk management",
+    "evidence": "HAL full-text search (api.archives-ouvertes.fr, fulltext_t:unbbayes) and OpenAlex full-text both match; PDF on theses.hal.science is behind a bot check, not read.",
+    "confidence": "medium"
+  },
+  {
+    "title": "PROCOP : probabilistic rules compilation and optimisation",
+    "authors": [
+      "Gaspard Ducamp"
+    ],
+    "year": 2021,
+    "venue": "PhD thesis (theses.fr / HAL tel-03467528)",
+    "type": "thesis",
+    "url_or_doi": "https://theses.hal.science/tel-03467528",
+    "relation": "unconfirmed",
+    "topic": "other",
+    "application_domain": "probabilistic business rules compilation",
+    "evidence": "HAL full-text search (fulltext_t:unbbayes) and OpenAlex full-text both match; PDF behind a bot check, not read.",
+    "confidence": "medium"
+  },
+  {
+    "title": "Expert modelling",
+    "authors": [
+      "Stuart James Kininmonth",
+      "Steven Gray",
+      "Kasper I. Kok"
+    ],
+    "year": 2021,
+    "venue": "Routledge eBooks",
+    "type": "chapter",
+    "url_or_doi": "10.4324/9781003021339-20",
+    "relation": "unconfirmed",
+    "topic": "bayesian-networks",
+    "application_domain": "participatory / social-ecological modelling",
+    "evidence": "OpenAlex full-text index matches \"unbbayes\" (https://api.openalex.org/works?filter=fulltext.search:unbbayes); full text not accessible here; probably a software list mention.",
+    "confidence": "low"
+  },
+  {
+    "title": "Bayesian Belief Networks",
+    "authors": [
+      "Pete Barbrook-Johnson",
+      "Alexandra S. Penn"
+    ],
+    "year": 2022,
+    "venue": "Springer eBooks",
+    "type": "chapter",
+    "url_or_doi": "10.1007/978-3-031-01919-7_7",
+    "relation": "unconfirmed",
+    "topic": "bayesian-networks",
+    "application_domain": "systems mapping methods (textbook)",
+    "evidence": "OpenAlex full-text index matches \"unbbayes\" (https://api.openalex.org/works?filter=fulltext.search:unbbayes); full text not accessible here. Springer HTML full text has no \"UnBBayes\" string, so the match is probably in a PDF-only table or box; likely a software-list mention (\"none\").",
+    "confidence": "low"
+  },
+  {
+    "title": "Faster-BNI: Fast Parallel Exact Inference on Bayesian Networks",
+    "authors": [
+      "Jiantong Jiang",
+      "Zeyi Wen",
+      "Atif Bin Mansoor",
+      "Ajmal Saeed Mian"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Parallel and Distributed Systems",
+    "type": "journal",
+    "url_or_doi": "10.1109/tpds.2024.3414177",
+    "relation": "unconfirmed",
+    "topic": "bayesian-networks",
+    "application_domain": "parallel computing (exact inference)",
+    "evidence": "OpenAlex lists it as citing the UnBBayes tool papers; journal extension of the PPoPP poster, which benchmarked against UnBBayes. Full text (IEEE) not accessible.",
+    "confidence": "medium"
+  },
+  {
+    "title": "Ontology Modeling for Probabilistic Knowledge Graphs",
+    "authors": [
+      "Hayden Freedman",
+      "Neda Abolhassani",
+      "Jacob Metzger",
+      "Sanjoy Paul"
+    ],
+    "year": 2023,
+    "venue": "IEEE International Conference on Semantic Computing (ICSC)",
+    "type": "conference",
+    "url_or_doi": "10.1109/icsc56153.2023.00049",
+    "relation": "unconfirmed",
+    "topic": "mebn-prowl",
+    "application_domain": "probabilistic knowledge graphs",
+    "evidence": "OpenAlex reference data says it cites an UnBBayes tool paper (filter cites:W2151337390|W2154714231|W59612797|W33597454); full text not checked (no OA copy or blocked).",
+    "confidence": "low"
+  },
+  {
+    "title": "DISEL: A Language for Specifying DIS-Based Ontologies",
+    "authors": [
+      "Yijie Wang",
+      "Yihai Chen",
+      "Deemah Alomair",
+      "Ridha Khédri"
+    ],
+    "year": 2022,
+    "venue": "Lecture notes in computer science",
+    "type": "conference",
+    "url_or_doi": "10.1007/978-3-031-10986-7_13",
+    "relation": "unconfirmed",
+    "topic": "mebn-prowl",
+    "application_domain": "ontology languages (DIS)",
+    "evidence": "OpenAlex reference data says it cites an UnBBayes tool paper (filter cites:W2151337390|W2154714231|W59612797|W33597454); full text not checked (no OA copy or blocked).",
+    "confidence": "low"
+  },
+  {
+    "title": "Bayesian Rule Ontologies For XAI Classification and Regression",
+    "authors": [
+      "Akash Kumar Panda",
+      "Bart Kosko"
+    ],
+    "year": 2022,
+    "venue": "International Conference on Machine Learning and Applications",
+    "type": "conference",
+    "url_or_doi": "10.1109/icmla55696.2022.00031",
+    "relation": "unconfirmed",
+    "topic": "bayesian-networks",
+    "application_domain": "explainable AI / rule ontologies",
+    "evidence": "OpenAlex reference data says it cites an UnBBayes tool paper (filter cites:W2151337390|W2154714231|W59612797|W33597454); full text not checked (no OA copy or blocked).",
+    "confidence": "low"
+  },
+  {
+    "title": "Formal Approach to Information Uncertainty Modelling and Domain Adequacy in DIS Ontologies",
+    "authors": [
+      "Deemah Alomair"
+    ],
+    "year": 2025,
+    "venue": "MacSphere (McMaster University)",
+    "type": "thesis",
+    "url_or_doi": "10.71548/8404",
+    "relation": "unconfirmed",
+    "topic": "mebn-prowl",
+    "application_domain": "ontology uncertainty modelling (thesis)",
+    "evidence": "OpenAlex reference data says it cites an UnBBayes tool paper (filter cites:W2151337390|W2154714231|W59612797|W33597454); full text not checked (no OA copy or blocked).",
+    "confidence": "low"
+  },
+  {
+    "title": "Traitement de l’imperfection des données temporelles saisies par l’utilisateur : application aux logiciels destinés à des patients malades d’Alzheimer",
+    "authors": [
+      "Nassira Achich"
+    ],
+    "year": 2021,
+    "venue": "theses.fr (ABES)",
+    "type": "thesis",
+    "url_or_doi": "10.70675/80b0f6c8z9f4az4ca2z898bzb4d480ff883e",
+    "relation": "unconfirmed",
+    "topic": "mebn-prowl",
+    "application_domain": "temporal data imperfection in ontologies (thesis)",
+    "evidence": "OpenAlex reference data says it cites an UnBBayes tool paper (filter cites:W2151337390|W2154714231|W59612797|W33597454); full text not checked (no OA copy or blocked).",
+    "confidence": "low"
+  },
+  {
+    "title": "Fast-PGM: Fast Probabilistic Graphical Model Learning and Inference",
+    "authors": [
+      "Jiantong Jiang",
+      "Zeyi Wen",
+      "Peiyu Yang",
+      "Atif Bin Mansoor",
+      "Ajmal Saeed Mian"
+    ],
+    "year": 2024,
+    "venue": "arXiv",
+    "type": "preprint",
+    "url_or_doi": "10.48550/arxiv.2405.15605",
+    "relation": "none",
+    "topic": "bayesian-networks",
+    "application_domain": null,
+    "evidence": "Related-work comparison table only: \"UnBBayes ✓ ✓ ✗ ✓ ✓ ✗ ✓ Java\" and \"Existing libraries ... include ... UnBBayes (Carvalho et al., 2010)\". Source: https://arxiv.org/pdf/2405.15605",
+    "confidence": "high"
+  },
+  {
+    "title": "A tool for semantic data interoperability",
+    "authors": [
+      "Allan Patrick F. Santana",
+      "Maximilian Harrisson C.",
+      "Bruno Lopes"
+    ],
+    "year": 2023,
+    "venue": "Workshop Brasileiro de Lógica (WBL 2023), SBC",
+    "type": "conference",
+    "url_or_doi": "10.5753/wbl.2023.230027",
+    "relation": "none",
+    "topic": "other",
+    "application_domain": "semantic data interoperability",
+    "evidence": "Only in references: \"Carvalho ... (2008). Unbbayes-mebn: comments on implementing a probabilistic ontology tool.\" Source: https://sol.sbc.org.br/index.php/wbl/article/download/25170/24991",
+    "confidence": "high"
+  },
+  {
+    "title": "Knowledge Graph Representation of Open-Source Homicide Information",
+    "authors": [
+      "Swikar Bhandari",
+      "Enrique Ramos",
+      "Ruud Rupert",
+      "Moamen Elkayal",
+      "Adham Elhabashy",
+      "V. Salazar",
+      "Christopher Nase",
+      "Justas Gvažiauskas",
+      "Stef Wokke"
+    ],
+    "year": 2025,
+    "venue": "CEUR Workshop Proceedings",
+    "type": "conference",
+    "url_or_doi": null,
+    "relation": "none",
+    "topic": "other",
+    "application_domain": "criminology (knowledge graphs)",
+    "evidence": "Only in references (UMP-ST Plug-in ... Using UnBBayes Framework). Source: https://ceur-ws.org/Vol-4129/paper3.pdf",
+    "confidence": "high"
+  },
+  {
+    "title": "A Review of Ontology-Based Safety Management in Construction",
+    "authors": [
+      "Wei Tong Chen",
+      "Theresia Avila Bria"
+    ],
+    "year": 2022,
+    "venue": "Sustainability",
+    "type": "journal",
+    "url_or_doi": "10.3390/su15010413",
+    "relation": "none",
+    "topic": "other",
+    "application_domain": "construction safety (review)",
+    "evidence": "Review mention: \"The tool in question is most known as Protégé [33] and UnBBAYES [17]\". Source: https://www.mdpi.com/2071-1050/15/1/413/pdf",
+    "confidence": "high"
+  },
+  {
+    "title": "A model for selecting the most suitable renewable source of energy on vessels using Bayesian networks",
+    "authors": [
+      "Tomislav Peša",
+      "Maja Krčum",
+      "Grgo Kero"
+    ],
+    "year": 2025,
+    "venue": "Environmental engineering",
+    "type": "journal",
+    "url_or_doi": "10.37023/ee.11.1-2.6",
+    "relation": "none",
+    "topic": "bayesian-networks",
+    "application_domain": "maritime energy",
+    "evidence": "Lists BN software \"JavaBayes, jBNC, UnBBayes, Banjo\"; the study itself uses Netica. Source: https://hrcak.srce.hr/file/476042",
+    "confidence": "high"
+  },
+  {
+    "title": "A Semantic-Based Belief Network Construction Approach in IoT",
+    "authors": [
+      "Yuji Dong",
+      "Kaiyu Wan",
+      "Yong Yue"
+    ],
+    "year": 2020,
+    "venue": "Sensors",
+    "type": "journal",
+    "url_or_doi": "10.3390/s20205747",
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": "IoT",
+    "evidence": "Only in references (UnBBayes 2010 chapter). Source: https://www.mdpi.com/1424-8220/20/20/5747/pdf",
+    "confidence": "high"
+  },
+  {
+    "title": "Predição de desempenho em ambientes computacionais para turmas de programação: um Mapeamento Sistemático da Literatura",
+    "authors": [
+      "Filipe Dwan Pereira",
+      "Linnik Maciel de Souza",
+      "Elaine Oliveira",
+      "David Braga Fernandes de Oliveira",
+      "Leandro Silva Galvão de Carvalho"
+    ],
+    "year": 2020,
+    "venue": "Anais do ... Simpósio Brasileiro de Informática na Educação/Anais do Simpósio Brasileiro de Informática na Educação",
+    "type": "conference",
+    "url_or_doi": "10.5753/cbie.sbie.2020.1673",
+    "relation": "none",
+    "topic": "other",
+    "application_domain": "education (systematic mapping)",
+    "evidence": "Mapping study notes tools used in only one study \"(Tableau, WizRule, ..., UnBBayes e gcov)\". Source: https://sol.sbc.org.br/index.php/sbie/article/download/12923/12777",
+    "confidence": "high"
+  },
+  {
+    "title": "A Review on Probabilistic Graphical Models and Tools",
+    "authors": [
+      "Md. Samiullah",
+      "David W. Albrecht",
+      "Ann E. Nicholson",
+      "Chowdhury Farhan Ahmed"
+    ],
+    "year": 2022,
+    "venue": "Dhaka University Journal of Applied Science and Engineering",
+    "type": "journal",
+    "url_or_doi": "10.3329/dujase.v6i2.59223",
+    "relation": "none",
+    "topic": "bayesian-networks",
+    "application_domain": "PGM tools review",
+    "evidence": "Tool review table rows for UnBBayes (\"Open source GUI ... Java Mostly in Portuguese supports MSBN and HBN\"; \"Supports MEBN\"). Source: https://www.banglajol.info/index.php/DUJASE/article/download/59223/41351",
+    "confidence": "high"
+  },
+  {
+    "title": "WiseR: An end-to-end structure learning and deployment framework for causal graphical models",
+    "authors": [
+      "Shubham Maheshwari",
+      "Khushbu Pahwa",
+      "Tavpritesh Sethi"
+    ],
+    "year": 2021,
+    "venue": "arXiv",
+    "type": "preprint",
+    "url_or_doi": "10.48550/arxiv.2108.07046",
+    "relation": "none",
+    "topic": "bayesian-networks",
+    "application_domain": "healthcare causal modelling",
+    "evidence": "Software comparison table row \"UnBBayes Yes (Java) End User ...\". Source: https://arxiv.org/pdf/2108.07046",
+    "confidence": "high"
+  },
+  {
+    "title": "Contribution Overview to the Evaluation and Development of SpareParts Management Models: Meta-Heuristic and Probabilistic Methods",
+    "authors": [
+      "Oumaima Bounou",
+      "Abdellah El Barkany",
+      "Ahmed El Biyaali"
+    ],
+    "year": 2021,
+    "venue": "Management and Production Engineering Review",
+    "type": "journal",
+    "url_or_doi": "10.24425/mper.2021.136869",
+    "relation": "none",
+    "topic": "decision",
+    "application_domain": "spare-parts management (review)",
+    "evidence": "Review describing another study: \"The application is made on a graphical interface called Unbbayes.\" Source: https://journals.pan.pl/Content/119518/PDF/art03.pdf",
+    "confidence": "high"
+  },
+  {
+    "title": "Teaching Probabilistic Graphical Models with OpenMarkov",
+    "authors": [
+      "Francisco Javier Díez",
+      "Manuel Arias",
+      "Jorge Pérez‐Martín",
+      "Manuel Luque"
+    ],
+    "year": 2022,
+    "venue": "Mathematics",
+    "type": "journal",
+    "url_or_doi": "10.3390/math10193577",
+    "relation": "none",
+    "topic": "bayesian-networks",
+    "application_domain": "PGM education (OpenMarkov)",
+    "evidence": "Mention only: \"open-source (OpenMarkov, UnBBayes, Weka...)\". Source: https://www.mdpi.com/2227-7390/10/19/3577/pdf",
+    "confidence": "high"
+  },
+  {
+    "title": "Cognitive and computational tools to improve reasoning and decision making in the intelligence community",
+    "authors": [
+      "Matthew Martin"
+    ],
+    "year": 2026,
+    "venue": "Archipel (Université du Québec à Montréal)",
+    "type": "thesis",
+    "url_or_doi": null,
+    "relation": "none",
+    "topic": "other",
+    "application_domain": "intelligence analysis (thesis)",
+    "evidence": "Mention only: Excel calculator \"for filling in the conditional probability tables of Bayes Net software packages like UNBBayes\". Source: https://archipel.uqam.ca/20294/1/D5145.pdf",
+    "confidence": "high"
+  },
+  {
+    "title": "Languages for Probabilistic Modeling Over Structured and Relational Domains",
+    "authors": [
+      "Fábio Gagliardi Cozman"
+    ],
+    "year": 2020,
+    "venue": "Springer eBooks",
+    "type": "chapter",
+    "url_or_doi": "10.1007/978-3-030-06167-8_9",
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": "probabilistic modelling languages (survey)",
+    "evidence": "Survey; Crossref reference list cites the UnBBayes 2010 chapter. Full text not read; survey context suggests a related-work mention.",
+    "confidence": "medium"
+  },
+  {
+    "title": "A Guide to Bayesian Networks Software Packages for Structure and Parameter Learning -- 2025 Edition",
+    "authors": [
+      "Joverlyn Gaudillo",
+      "Nicole Astrologo",
+      "Fabio Stella",
+      "Enzo Acerbi",
+      "Francesco Canonaco"
+    ],
+    "year": 2025,
+    "venue": "arXiv:2503.17025 (published version DOI 10.3389/fsysb.2025.1631901 per arXiv metadata)",
+    "type": "preprint",
+    "url_or_doi": "10.48550/arXiv.2503.17025",
+    "relation": "none",
+    "topic": "bayesian-networks",
+    "application_domain": "BN software guide",
+    "evidence": "Software table row: \"UnBBayes Static Continuous Discrete - - B CBL-A CBL-B K2 - Java Free OSX Windows Linux 2020 Homepage\". Source: https://arxiv.org/pdf/2503.17025",
+    "confidence": "high"
+  },
+  {
+    "title": "ProbFuzzOnto: A Fuzzy Ontology-Driven Uncertainty Approach Using Fuzzy Bayesian Networks",
+    "authors": [
+      "Ishak Riali",
+      "Messaouda Fareh",
+      "Fernando Bobillo"
+    ],
+    "year": 2024,
+    "venue": "International Journal of Fuzzy Systems",
+    "type": "journal",
+    "url_or_doi": "10.1007/s40815-024-01796-y",
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": null,
+    "evidence": "Full text checked (Springer HTML full text); probabilistic-ontology/PR-OWL related, but no mention of UnBBayes.",
+    "confidence": "high"
+  },
+  {
+    "title": "Bayesian-knowledge driven ontologies: A framework for fusion of semantic knowledge under uncertainty and incompleteness",
+    "authors": [
+      "Eugene Santos",
+      "Jacob C. Jurmain",
+      "Anthony Ragazzi"
+    ],
+    "year": 2024,
+    "venue": "PLoS ONE",
+    "type": "journal",
+    "url_or_doi": "10.1371/journal.pone.0296864",
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": null,
+    "evidence": "Full text checked (PLOS HTML full text); probabilistic-ontology/PR-OWL related, but no mention of UnBBayes.",
+    "confidence": "high"
+  },
+  {
+    "title": "A survey of ontology-enabled processes for dependable robot autonomy",
+    "authors": [
+      "Esther Aguado",
+      "Virgilio Gómez",
+      "Miguel Hernando",
+      "Cláudio Rossi",
+      "Ricardo Sanz"
+    ],
+    "year": 2024,
+    "venue": "Frontiers in Robotics and AI",
+    "type": "journal",
+    "url_or_doi": "10.3389/frobt.2024.1377897",
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": null,
+    "evidence": "Full text checked (Frontiers HTML full text); probabilistic-ontology/PR-OWL related, but no mention of UnBBayes.",
+    "confidence": "high"
+  },
+  {
+    "title": "A Domain Ontology for Cooperative Perception in the Internet of Mobile Things",
+    "authors": [
+      "Kamran Ismayilzada",
+      "Mathieu Bourgais"
+    ],
+    "year": 2026,
+    "venue": "Communications in computer and information science",
+    "type": "conference",
+    "url_or_doi": "10.1007/978-3-032-31319-5_3",
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": null,
+    "evidence": "Full text checked (Springer HTML full text); probabilistic-ontology/PR-OWL related, but no mention of UnBBayes.",
+    "confidence": "high"
+  },
+  {
+    "title": "Towards a knowledge graph framework for ad hoc analysis in manufacturing",
+    "authors": [
+      "Bart Meyers",
+      "Hans L. Vangheluwe",
+      "Pieter Lietaert",
+      "Geert Vanderhulst",
+      "Johan Van Noten",
+      "Michel Schaffers",
+      "Davy Maes",
+      "Klaas Gadeyne"
+    ],
+    "year": 2024,
+    "venue": "Journal of Intelligent Manufacturing",
+    "type": "journal",
+    "url_or_doi": "10.1007/s10845-023-02319-6",
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": null,
+    "evidence": "Full text checked (Springer HTML full text); probabilistic-ontology/PR-OWL related, but no mention of UnBBayes.",
+    "confidence": "high"
+  },
+  {
+    "title": "ProCAVIAR: Hybrid Data-Driven and Probabilistic Knowledge-Based Activity Recognition",
+    "authors": [
+      "Cláudio Bettini",
+      "Gabriele Civitarese",
+      "Davide Giancane",
+      "Riccardo Presotto"
+    ],
+    "year": 2020,
+    "venue": "IEEE Access",
+    "type": "journal",
+    "url_or_doi": "10.1109/access.2020.3015091",
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": null,
+    "evidence": "Full text checked (PDF); probabilistic-ontology/PR-OWL related, but no mention of UnBBayes.",
+    "confidence": "high"
+  },
+  {
+    "title": "ONTOLOGICAL, FULLY PROBABILISTIC KNOWLEDGE MODEL FOR HUMAN ACTIVITY RECOGNITION",
+    "authors": [
+      "Pouya Foudeh",
+      "Naomie Binti Salim"
+    ],
+    "year": 2023,
+    "venue": "Jurnal Teknologi",
+    "type": "journal",
+    "url_or_doi": "10.11113/jurnalteknologi.v85.18942",
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": null,
+    "evidence": "Full text checked (PDF); probabilistic-ontology/PR-OWL related, but no mention of UnBBayes.",
+    "confidence": "high"
+  },
+  {
+    "title": "Role-Based Bayesian Decision Framework for Autonomous Unmanned Systems",
+    "authors": [
+      "Weijian Pang",
+      "Xinyi Ma",
+      "Xueming Liang",
+      "Xiaogang Liu",
+      "Erwa Dong"
+    ],
+    "year": 2023,
+    "venue": "Journal of Systems Engineering and Electronics",
+    "type": "journal",
+    "url_or_doi": "10.23919/jsee.2023.000114",
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": null,
+    "evidence": "Full text checked (PDF); probabilistic-ontology/PR-OWL related, but no mention of UnBBayes.",
+    "confidence": "high"
+  },
+  {
+    "title": "Semantic knowledge models of non-crisp knowledge",
+    "authors": [
+      "Tatyana Ivanova",
+      "Petya Petkova"
+    ],
+    "year": 2025,
+    "venue": "International Journal on Information Technologies and Security",
+    "type": "journal",
+    "url_or_doi": "10.59035/ismv6176",
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": null,
+    "evidence": "Full text checked (PDF); probabilistic-ontology/PR-OWL related, but no mention of UnBBayes.",
+    "confidence": "high"
+  },
+  {
+    "title": "Ontology-Based Layered Hybrid AI-Driven Knowledge Model for Personalized E-Learning",
+    "authors": [
+      "Tatyana Ivanova"
+    ],
+    "year": 2026,
+    "venue": "Mathematics",
+    "type": "journal",
+    "url_or_doi": "10.3390/math14050808",
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": null,
+    "evidence": "Full text checked (PDF); probabilistic-ontology/PR-OWL related, but no mention of UnBBayes.",
+    "confidence": "high"
+  },
+  {
+    "title": "Uncertainty Representation and Reasoning Within the Threat Intelligence Domain",
+    "authors": [
+      "Ritten Roothaert"
+    ],
+    "year": 2025,
+    "venue": "CEUR Workshop Proceedings",
+    "type": "conference",
+    "url_or_doi": null,
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": null,
+    "evidence": "Full text checked (PDF); probabilistic-ontology/PR-OWL related, but no mention of UnBBayes.",
+    "confidence": "high"
+  },
+  {
+    "title": "Managing Web-based Information Resources Under Uncertainty: A Probabilistic Approach",
+    "authors": [
+      "Asma Omri",
+      "Mohamed Nazih Omri"
+    ],
+    "year": 2024,
+    "venue": "Journal of Web Engineering",
+    "type": "journal",
+    "url_or_doi": "10.13052/jwe1540-9589.2283",
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": null,
+    "evidence": "Full text checked (PDF); probabilistic-ontology/PR-OWL related, but no mention of UnBBayes.",
+    "confidence": "high"
+  },
+  {
+    "title": "Information transformation and representation model for situational projections support",
+    "authors": [
+      "Valdir Amâncio Pereira"
+    ],
+    "year": 2020,
+    "venue": "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas)",
+    "type": "thesis",
+    "url_or_doi": null,
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": null,
+    "evidence": "Full text checked (PDF); probabilistic-ontology/PR-OWL related, but no mention of UnBBayes.",
+    "confidence": "high"
+  },
+  {
+    "title": "Semantic Bayesian World Models",
+    "authors": [
+      "Tommaso Soru"
+    ],
+    "year": 2026,
+    "venue": "arXiv",
+    "type": "preprint",
+    "url_or_doi": "10.48550/arxiv.2609.03834",
+    "relation": "none",
+    "topic": "mebn-prowl",
+    "application_domain": null,
+    "evidence": "Full text checked (PDF); probabilistic-ontology/PR-OWL related, but no mention of UnBBayes.",
+    "confidence": "high"
+  }
+]
