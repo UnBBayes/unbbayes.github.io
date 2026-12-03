@@ -1,0 +1,124 @@
+---
+/**
+ * One small illustration per capability area, drawn in SVG with the site's tokens
+ * (blue → green for probability, yellow for evidence), so it follows light/dark themes.
+ */
+interface Props { area: string; }
+const { area } = Astro.props;
+---
+
+<svg class="art" viewBox="0 0 280 180" role="img" aria-hidden="true">
+  <defs>
+    <marker id={`ah-${area}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--text-muted)" />
+    </marker>
+    <linearGradient id={`pg-${area}`} x1="0" x2="1"><stop offset="0" stop-color="var(--p-low)" /><stop offset="1" stop-color="var(--p-high)" /></linearGradient>
+  </defs>
+
+  {area === "bn" && (
+    <g>
+      {/* A small network: evidence (yellow) flows to the query, plus a decision and a utility. */}
+      <g stroke="var(--text-muted)" stroke-width="1.6" marker-end={`url(#ah-${area})`}>
+        <line x1="60" y1="40" x2="104" y2="80" /><line x1="160" y1="40" x2="128" y2="78" />
+        <line x1="116" y1="104" x2="78" y2="140" /><line x1="124" y1="104" x2="174" y2="138" />
+        <line x1="215" y1="60" x2="196" y2="134" />
+      </g>
+      <circle cx="50" cy="30" r="16" fill="var(--evidence)" />
+      <circle cx="170" cy="30" r="16" fill="var(--p-low)" />
+      <circle cx="120" cy="92" r="16" fill="url(#pg-bn)" />
+      <circle cx="68" cy="152" r="16" fill="var(--p-high)" />
+      <rect x="203" y="36" width="26" height="26" rx="4" fill="var(--surface)" stroke="var(--text)" stroke-width="2" />
+      <path d="M190 140 l14 -14 l14 14 l-14 14 z" fill="var(--surface)" stroke="var(--text)" stroke-width="2" />
+      {/* posterior bars */}
+      <rect x="142" y="84" width="60" height="6" rx="3" fill="var(--bg-soft)" /><rect x="142" y="84" width="44" height="6" rx="3" fill="url(#pg-bn)" />
+      <rect x="142" y="95" width="60" height="6" rx="3" fill="var(--bg-soft)" /><rect x="142" y="95" width="16" height="6" rx="3" fill="url(#pg-bn)" />
+    </g>
+  )}
+
+  {area === "first-order" && (
+    <g>
+      {/* A template (MFrag) instantiated for several entities. */}
+      {[2, 1, 0].map((i) => (
+        <g transform={`translate(${i * 14} ${i * 12})`} opacity={i === 0 ? 1 : 0.35 + 0.15 * (2 - i)}>
+          <rect x="30" y="20" width="200" height="120" rx="12" fill="var(--surface)" stroke="var(--p-low)" stroke-width="1.6" stroke-dasharray={i === 0 ? "0" : "5 4"} />
+        </g>
+      ))}
+      <rect x="44" y="34" width="84" height="22" rx="11" fill="none" stroke="var(--text-muted)" stroke-dasharray="4 3" />
+      <text x="86" y="49" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)">isA(x, Ship)</text>
+      <g stroke="var(--text-muted)" stroke-width="1.6" marker-end={`url(#ah-${area})`}>
+        <line x1="92" y1="96" x2="150" y2="96" />
+      </g>
+      <rect x="44" y="84" width="48" height="24" rx="12" fill="var(--p-low)" />
+      <text x="68" y="100" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">Ship(x)</text>
+      <rect x="152" y="84" width="64" height="24" rx="12" fill="var(--p-high)" />
+      <text x="184" y="100" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">Threat(x)</text>
+    </g>
+  )}
+
+  {area === "learning" && (
+    <g>
+      {/* Data table → learned network */}
+      {[0, 1, 2, 3, 4, 5].map((r) => [0, 1, 2].map((c) => (
+        <rect x={20 + c * 26} y={28 + r * 20} width="22" height="14" rx="3" fill={(r + c) % 3 === 0 ? "var(--p-low)" : (r * c) % 4 === 1 ? "var(--p-high)" : "var(--bg-soft)"} opacity="0.85" />
+      )))}
+      <path d="M112 90 H150" stroke="var(--text-muted)" stroke-width="2" marker-end={`url(#ah-${area})`} />
+      <g stroke="var(--text-muted)" stroke-width="1.6" marker-end={`url(#ah-${area})`}>
+        <line x1="196" y1="44" x2="180" y2="84" /><line x1="226" y1="44" x2="244" y2="84" /><line x1="186" y1="110" x2="208" y2="140" /><line x1="244" y1="110" x2="222" y2="140" />
+      </g>
+      <circle cx="204" cy="34" r="12" fill="var(--p-low)" /><circle cx="176" cy="96" r="12" fill="url(#pg-learning)" />
+      <circle cx="248" cy="96" r="12" fill="var(--p-high)" /><circle cx="214" cy="152" r="12" fill="var(--evidence)" />
+    </g>
+  )}
+
+  {area === "approximate" && (
+    <g>
+      {/* Samples converging into a histogram; a subjective-logic opinion triangle. */}
+      {Array.from({ length: 46 }, (_, i) => {
+        const x = 24 + ((i * 37) % 120), y = 30 + ((i * 53) % 70);
+        return <circle cx={x} cy={y} r="3" fill={i % 3 ? "var(--p-low)" : "var(--p-high)"} opacity="0.7" />;
+      })}
+      {[34, 62, 90, 70, 40, 20].map((h, i) => (
+        <rect x={24 + i * 20} y={160 - h * 0.5} width="14" height={h * 0.5} rx="2" fill="url(#pg-approximate)" />
+      ))}
+      <path d="M200 150 L260 150 L230 98 Z" fill="none" stroke="var(--text-muted)" stroke-width="1.6" />
+      <circle cx="236" cy="132" r="5" fill="var(--evidence)" />
+      <text x="230" y="172" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)">opinion</text>
+    </g>
+  )}
+
+  {area === "integration" && (
+    <g>
+      <rect x="14" y="30" width="162" height="86" rx="10" fill="var(--surface)" stroke="var(--border)" />
+      <text x="26" y="56" font-size="11" fill="var(--p-low)" font-family="var(--font-mono)">algorithm.run();</text>
+      <text x="26" y="76" font-size="11" fill="var(--text-muted)" font-family="var(--font-mono)">node.addFinding(0);</text>
+      <text x="26" y="96" font-size="11" fill="var(--p-high)" font-family="var(--font-mono)">algorithm.propagate();</text>
+      <path d="M176 73 H202" stroke="var(--text-muted)" stroke-width="2" marker-end={`url(#ah-${area})`} />
+      <circle cx="236" cy="73" r="30" fill="none" stroke="url(#pg-integration)" stroke-width="5" />
+      <text x="236" y="78" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)" font-family="var(--font-mono)">JVM</text>
+      {[".net", ".dne", "xmlbif", ".owl"].map((t, i) => (
+        <g transform={`translate(${20 + i * 64} 136)`}>
+          <rect width="56" height="24" rx="12" fill="var(--bg-soft)" stroke="var(--border)" />
+          <text x="28" y="16" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)">{t}</text>
+        </g>
+      ))}
+    </g>
+  )}
+
+  {area === "applications" && (
+    <g>
+      {/* A globe with pins for the applications below. */}
+      <circle cx="140" cy="90" r="70" fill="none" stroke="var(--border)" stroke-width="2" />
+      <ellipse cx="140" cy="90" rx="30" ry="70" fill="none" stroke="var(--border)" />
+      <ellipse cx="140" cy="90" rx="58" ry="70" fill="none" stroke="var(--border)" />
+      <line x1="70" y1="90" x2="210" y2="90" stroke="var(--border)" />
+      <path d="M78 60 H202 M78 120 H202" stroke="var(--border)" />
+      {[[120, 120, "var(--p-high)"], [108, 64, "var(--p-low)"], [182, 70, "var(--evidence)"], [160, 112, "var(--p-low)"], [196, 50, "var(--p-high)"]].map(([x, y, c]) => (
+        <g><circle cx={x} cy={y} r="9" fill={c} opacity="0.25" /><circle cx={x} cy={y} r="4.5" fill={c} /></g>
+      ))}
+    </g>
+  )}
+</svg>
+
+<style>
+  .art { width: 100%; max-width: 320px; height: auto; }
+</style>

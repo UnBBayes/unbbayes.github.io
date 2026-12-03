@@ -1,6 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
 import { areas } from "../data/capabilities";
+import AreaArt from "../components/AreaArt.astro";
+import { talks } from "../data/talks";
+const talkById = new Map(talks.map((t) => [t.id, t]));
 ---
 
 <Base title="Capabilities" description="Everything UnBBayes can do: Bayesian networks, influence diagrams, MEBN and PR-OWL, learning, sampling, and integration.">
@@ -18,14 +21,29 @@ import { areas } from "../data/capabilities";
   {areas.map((a, i) => (
     <section id={a.id} class:list={["section", "area", { "section--soft": i % 2 === 1 }]}>
       <div class="container">
-        <h2>{a.title}</h2>
-        <p class="lead">{a.blurb}</p>
+        <div class="area__head">
+          <div>
+            <h2>{a.title}</h2>
+            <p class="lead">{a.blurb}</p>
+          </div>
+          <AreaArt area={a.id} />
+        </div>
         <div class="grid cards">
           {a.items.map((c) => (
             <article class="card cap">
               <h3>{c.name}</h3>
               <p>{c.what}</p>
               <p class="when"><span>Use it when</span> {c.when}</p>
+              {(c.links || c.talk) && (
+                <div class="links">
+                  {c.links?.map((l) => <a href={l.href} rel="noopener">{l.label} ↗</a>)}
+                  {c.talk && (
+                    <a class="talk" href={`https://www.youtube.com/watch?v=${c.talk}`} rel="noopener">
+                      ▶ Watch the talk{talkById.get(c.talk) ? ` (${talkById.get(c.talk)!.minutes} min)` : ""}
+                    </a>
+                  )}
+                </div>
+              )}
               {c.module && <code class="module">{c.module}</code>}
             </article>
           ))}
@@ -41,6 +59,12 @@ import { areas } from "../data/capabilities";
   .jump a { padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; color: var(--text); font-size: 0.9rem; }
   .jump a:hover { border-color: var(--accent); color: var(--accent); }
   .area { scroll-margin-top: 64px; }
+  .area__head { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 2rem; align-items: center; }
+  @media (max-width: 760px) { .area__head { grid-template-columns: 1fr; } .area__head :global(.art) { max-width: 240px; } }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: auto 0 0.25rem; padding-top: 0.5rem; }
+  .links a { font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); color: var(--text); }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+  .links .talk { background: color-mix(in srgb, var(--evidence) 22%, transparent); border-color: transparent; }
   .cards { margin-top: 2rem; }
   .cap { display: flex; flex-direction: column; border-top: 3px solid transparent; border-image: var(--gradient) 1; border-image-slice: 1 0 0 0; }
   .cap p { font-size: 0.97rem; margin-bottom: 0.75rem; }

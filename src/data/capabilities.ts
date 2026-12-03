@@ -8,6 +8,10 @@ export interface Capability {
   what: string;
   when: string; // "use it when…"
   module?: string;
+  /** Where to read more: papers, project pages. Every link was checked on 2026-12-02. */
+  links?: { label: string; href: string }[];
+  /** YouTube id of a recorded talk (see src/data/talks.ts). */
+  talk?: string;
 }
 
 export interface Area {
@@ -77,11 +81,53 @@ export const areas: Area[] = [
   {
     id: "applications",
     title: "Built on UnBBayes",
-    blurb: "Research systems that used it as their reasoning engine.",
+    blurb: "Research systems and studies that used UnBBayes as their reasoning engine. Each links to the paper, and to the recorded talk when there is one.",
     items: [
-      { name: "Prediction markets", what: "Markov engine for combinatorial trades in the SciCast forecasting market.", when: "many people forecast related questions at once." },
-      { name: "Fraud detection", what: "Probabilistic ontologies for flagging procurement fraud in Brazilian public contracts.", when: "evidence is spread across companies, people and contracts." },
-      { name: "Situational awareness", what: "PROGNOS and maritime domain awareness: fusing reports about ships and threats.", when: "you fuse uncertain reports about many entities." },
+      {
+        name: "Procurement fraud detection (Brazil)",
+        what: "A probabilistic ontology that fuses evidence about companies, people and public contracts to flag likely fraud, built with Brazil's Office of the Comptroller General (CGU).",
+        when: "evidence is spread across many related entities.",
+        links: [
+          { label: "Paper (URSW 2009)", href: "http://c4i.gmu.edu/ursw/2009/papers/URSW2009_F2_CarvalhoEtAl.pdf" },
+          { label: "Revised version (LNCS 7123)", href: "https://doi.org/10.1007/978-3-642-35975-0_2" },
+        ],
+        talk: "2D5A2xX9yOU",
+      },
+      {
+        name: "Split-purchase detection (Brazil)",
+        what: "Bayesian networks to identify and prevent purchases split to avoid public bidding rules.",
+        when: "you look for a pattern across many small transactions.",
+        talk: "UVOsztdSQ3A",
+      },
+      {
+        name: "PROGNOS: naval situational awareness",
+        what: "Predictive situation assessment for naval operations, fusing reports with PR-OWL probabilistic ontologies.",
+        when: "you fuse uncertain reports about many entities over time.",
+        links: [{ label: "Paper (FUSION 2010)", href: "https://doi.org/10.1109/ICIF.2010.5711970" }],
+        talk: "aCOBDz2nMx0",
+      },
+      {
+        name: "Maritime domain awareness",
+        what: "A probabilistic ontology for identifying ships of interest at sea, from the PR-OWL 2 research.",
+        when: "you need a documented, reusable model for a whole domain.",
+        links: [{ label: "Paper (FUSION 2011)", href: "http://seor.vse.gmu.edu/~klaskey/papers/CarvalhoEtAlFusion2011.pdf" }],
+        talk: "wcZL0MKR0G4",
+      },
+      {
+        name: "Combinatorial prediction markets (DAGGRE / SciCast)",
+        what: "Probability and asset updating with Bayesian networks, so forecasters can trade on combinations of related questions.",
+        when: "many people forecast related questions at once.",
+        links: [{ label: "Paper (UAI 2012, arXiv)", href: "https://arxiv.org/abs/1210.4900" }],
+      },
+      {
+        name: "Underwater robots (SWARMs project)",
+        what: "Context reasoning with MEBN for cooperating autonomous underwater vehicles, by a European research team.",
+        when: "robots must reason about an uncertain, changing environment.",
+        links: [
+          { label: "Paper (arXiv)", href: "https://arxiv.org/abs/1706.07204" },
+          { label: "SWARMs ontology (Sensors 2017)", href: "https://doi.org/10.3390/s17030569" },
+        ],
+      },
     ],
   },
 ];
