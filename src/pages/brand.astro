@@ -1,0 +1,136 @@
+---
+/**
+ * Brand exploration (draft, not linked from the nav). Three logo directions that keep
+ * the original UnBBayes references: Brazil's colors, the circle "pie" of the old logo,
+ * and Brasília's Plano Piloto (two crossing axes, one curved like wings).
+ */
+import Base from "../layouts/Base.astro";
+
+const palette = [
+  { name: "Verde", hex: "#009C3B", note: "flag green · positive / probability" },
+  { name: "Verde escuro", hex: "#007A2F", note: "links & text on white (AA contrast)" },
+  { name: "Amarelo", hex: "#FEDF00", note: "flag yellow · evidence (like the app's yellow nodes)" },
+  { name: "Azul", hex: "#002776", note: "flag blue · primary / dark-theme base" },
+  { name: "Azul noite", hex: "#061433", note: "dark background" },
+  { name: "Branco", hex: "#FFFFFF", note: "light background" },
+];
+---
+
+<Base title="Brand exploration">
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Draft · for Rommel's review</p>
+      <h1>Brand exploration</h1>
+      <p class="lead">Keep Brasília, Brazil and UnB in the identity: the flag's green, yellow and blue; the circle of the original logo; and the Plano Piloto's crossing axes.</p>
+
+      <h2 style="margin-top:2.5rem">Original</h2>
+      <div class="row">
+        <img src="/images/logo.png" alt="Original UnBBayes logo" width="123" height="100" />
+        <p class="muted">A pie chart (a probability distribution) split by a cross, in flag green and blue. The cross echoes Lúcio Costa's sketch for Brasília: two axes meeting at right angles.</p>
+      </div>
+
+      <h2 style="margin-top:2.5rem">Three directions</h2>
+      <div class="grid concepts">
+        <figure class="card">
+          <div class="marks">
+            <!-- A: Plano Piloto as a network -->
+            {[160, 48, 24].map((s) => (
+              <svg width={s} height={s} viewBox="0 0 64 64" aria-label="Concept A">
+                <path d="M6 26 Q32 46 58 26" fill="none" stroke="#009C3B" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M32 7 V57" stroke="#002776" stroke-width="3.5" stroke-linecap="round" class="ink" />
+                <circle cx="6" cy="26" r="5" fill="#009C3B" /><circle cx="58" cy="26" r="5" fill="#009C3B" />
+                <circle cx="32" cy="7" r="5" fill="#002776" class="fill-ink" /><circle cx="32" cy="57" r="5" fill="#002776" class="fill-ink" />
+                <circle cx="32" cy="36" r="7" fill="#FEDF00" stroke="#002776" stroke-width="2" class="stroke-ink" />
+              </svg>
+            ))}
+          </div>
+          <figcaption><strong>A · Plano Piloto network.</strong> The city's airplane plan drawn as a Bayesian network: the curved wing axis and the straight monumental axis are edges, and the crossing is a yellow evidence node. The most modern of the three, and it reads as "graph" at a glance.</figcaption>
+        </figure>
+
+        <figure class="card">
+          <div class="marks">
+            <!-- B: the original pie, redrawn flat -->
+            {[160, 48, 24].map((s) => (
+              <svg width={s} height={s} viewBox="0 0 64 64" aria-label="Concept B">
+                <defs><clipPath id={`b${s}`}><circle cx="32" cy="32" r="28" /></clipPath></defs>
+                <g clip-path={`url(#b${s})`}>
+                  <rect x="0" y="0" width="64" height="25" fill="#009C3B" />
+                  <rect x="0" y="25" width="64" height="39" fill="#002776" class="fill-ink" />
+                  <path d="M0 25 H64 M32 0 V64" stroke="var(--surface)" stroke-width="3" />
+                </g>
+                <circle cx="32" cy="25" r="5" fill="#FEDF00" stroke="var(--surface)" stroke-width="2" />
+              </svg>
+            ))}
+          </div>
+          <figcaption><strong>B · The original, redrawn.</strong> The same pie and cross, made flat and crisp, with a yellow node where the axes meet. The most continuity: long-time users will recognize it immediately.</figcaption>
+        </figure>
+
+        <figure class="card">
+          <div class="marks">
+            <!-- C: pie + wings -->
+            {[160, 48, 24].map((s) => (
+              <svg width={s} height={s} viewBox="0 0 64 64" aria-label="Concept C">
+                <defs><clipPath id={`c${s}`}><circle cx="32" cy="32" r="28" /></clipPath></defs>
+                <g clip-path={`url(#c${s})`}>
+                  <rect x="0" y="0" width="64" height="64" fill="#002776" class="fill-ink" />
+                  <path d="M0 0 H64 V18 Q32 42 0 18 Z" fill="#009C3B" />
+                  <path d="M-2 18 Q32 42 66 18 M32 0 V64" fill="none" stroke="var(--surface)" stroke-width="3" />
+                </g>
+                <circle cx="32" cy="30" r="5" fill="#FEDF00" stroke="var(--surface)" stroke-width="2" />
+              </svg>
+            ))}
+          </div>
+          <figcaption><strong>C · Pie with wings.</strong> The original circle, but the horizontal cut curves like the Plano Piloto's wings. It keeps the recognizable shape and adds the Brasília reference more explicitly.</figcaption>
+        </figure>
+      </div>
+
+      <h2 style="margin-top:3rem">Palette</h2>
+      <div class="swatches">
+        {palette.map((c) => (
+          <div class="swatch">
+            <span style={`background:${c.hex}`} />
+            <strong>{c.name}</strong> <code>{c.hex}</code>
+            <small class="muted">{c.note}</small>
+          </div>
+        ))}
+      </div>
+
+      <h2 style="margin-top:3rem">How it would look on posterior bars</h2>
+      <div class="grid">
+        {["light", "dark"].map((t) => (
+          <div class={`card bars bars--${t}`}>
+            <strong>Has lung cancer · {t} theme</strong>
+            <div class="bar"><span>yes</span><i style="--w:49%" /><code>48.9%</code></div>
+            <div class="bar"><span>no</span><i style="--w:51%" /><code>51.1%</code></div>
+            <strong style="margin-top:.75rem">Positive X-ray? · evidence</strong>
+            <div class="bar ev"><span>yes</span><i style="--w:100%" /><code>100%</code></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .row { display: flex; gap: 1.5rem; align-items: center; }
+  .row p { max-width: 60ch; margin: 0; }
+  .concepts { margin-top: 1rem; }
+  .marks { display: flex; align-items: end; gap: 1.25rem; padding: 1rem 0 1.5rem; }
+  figure { margin: 0; }
+  figcaption { font-size: 0.95rem; color: var(--text-muted); }
+  figcaption strong { color: var(--text); }
+  :global([data-theme="dark"]) .ink { stroke: #e8ecf7; }
+  :global([data-theme="dark"]) .stroke-ink { stroke: #e8ecf7; }
+  :global([data-theme="dark"]) .fill-ink { fill: #1f4fbf; }
+  .swatches { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .swatch { display: grid; gap: 0.2rem; font-size: 0.9rem; }
+  .swatch span { height: 64px; border-radius: 10px; border: 1px solid var(--border); }
+  .bars { display: grid; gap: 0.4rem; }
+  .bars--light { background: #fff; color: #061433; }
+  .bars--dark { background: #061433; color: #e8ecf7; border-color: #1a2b5c; }
+  .bar { display: grid; grid-template-columns: 2.5rem 1fr 4rem; align-items: center; gap: 0.75rem; }
+  .bar i { height: 10px; border-radius: 99px; background: linear-gradient(90deg, #002776, #009C3B) 0 0 / var(--w) 100% no-repeat, rgb(127 127 127 / 15%); }
+  .bars--dark .bar i { background: linear-gradient(90deg, #1f6fd1, #00b847) 0 0 / var(--w) 100% no-repeat, rgb(255 255 255 / 8%); }
+  .bar.ev i { background: #FEDF00; }
+  .bar code { text-align: right; }
+</style>
