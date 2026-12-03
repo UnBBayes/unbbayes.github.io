@@ -29,6 +29,5 @@ export const talks: Talk[] = [
   { id: "wcZL0MKR0G4", title: "Modeling a Probabilistic Ontology for Maritime Domain Awareness", event: "FUSION 2011", year: 2011, minutes: 24, kind: "talk", paper: "Modeling a Probabilistic Ontology for Maritime Domain Awareness" },
   { id: "r-ygmpf217U", title: "UMP-ST plug-in", event: "URSW 2013", year: 2013, minutes: 33, kind: "talk", paper: "UMP-ST plug-in: a tool for documenting, maintaining, and evolving probabilistic ontologies" },
   { id: "O6WKJIVktac", title: "A GUI for MLN", event: "URSW 2013", year: 2013, minutes: 16, kind: "talk", paper: "A GUI for MLN" },
-  // Not yet in the paper inventory: add the BMAW 2014 paper when it is.
-  { id: "UVOsztdSQ3A", title: "Using Bayesian Networks to Identify and Prevent Split Purchases in Brazil", event: "BMAW 2014", year: 2014, minutes: 20, kind: "talk" },
+  { id: "UVOsztdSQ3A", title: "Using Bayesian Networks to Identify and Prevent Split Purchases in Brazil", event: "BMAW 2014", year: 2014, minutes: 20, kind: "talk", paper: "Using Bayesian Networks to Identify and Prevent Split Purchases in Brazil" },
 ];

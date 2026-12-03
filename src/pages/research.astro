@@ -1,14 +1,281 @@
 ---
+/**
+ * Research explorer: a timeline of publications per year (stacked: about UnBBayes vs.
+ * studies that used it) and a filterable list. Everything is rendered at build time;
+ * the script at the bottom only shows/hides items and drives the chart tooltip.
+ */
 import Base from "../layouts/Base.astro";
+import { publications, topicLabel, type Topic } from "../data/publications";
+import { talks } from "../data/talks";
+
+const dated = publications.filter((p) => p.year);
+const undated = publications.length - dated.length;
+const FIRST = 2001, LAST = 2026;
+const years = Array.from({ length: LAST - FIRST + 1 }, (_, i) => FIRST + i);
+const perYear = years.map((y) => ({
+  year: y,
+  core: dated.filter((p) => p.year === y && p.relation === "core").length,
+  uses: dated.filter((p) => p.year === y && p.relation === "uses").length,
+}));
+const maxCount = Math.max(...perYear.map((d) => d.core + d.uses));
+const firstYear = Math.min(...dated.map((p) => p.year!));
+const lastYear = Math.max(...dated.map((p) => p.year!));
+
+// Chart geometry (viewBox units)
+const W = 1000, H = 240, L = 34, B = 26, T = 10;
+const band = (W - L) / years.length, bar = band * 0.62;
+const y = (n: number) => H - B - (n / maxCount) * (H - B - T);
+const ticks = [0, Math.round(maxCount / 2), maxCount];
+// Rounded top only (data end), flat at the baseline.
+const topRounded = (x: number, y0: number, w: number, h: number, r = 4) => {
+  const rr = Math.min(r, h / 2, w / 2);
+  return `M${x} ${y0 + h} V${y0 + rr} Q${x} ${y0} ${x + rr} ${y0} H${x + w - rr} Q${x + w} ${y0} ${x + w} ${y0 + rr} V${y0 + h} Z`;
+};
+
+const topics = Object.entries(topicLabel).filter(([t]) => publications.some((p) => p.topic === t)) as [Topic, string][];
+const topicCount = (t: Topic) => publications.filter((p) => p.topic === t).length;
+const withTalks = publications.filter((p) => p.talk).length;
+const authorsShort = (a: string[]) => (a.length <= 3 ? a.join(", ") : `${a.slice(0, 3).join(", ")} et al.`);
 ---
 
-<Base title="Research" description="Research behind UnBBayes: Bayesian networks, MEBN, PR-OWL, learning and prediction markets.">
-  <section class="section">
+<Base title="Research" description="Publications about and with UnBBayes since 2001: MEBN, PR-OWL, learning, prediction markets and applications.">
+  <section class="section intro">
     <div class="container">
       <p class="eyebrow">Research</p>
       <h1>Research behind UnBBayes</h1>
-      <p class="lead">A searchable explorer of the papers, theses and applications built on UnBBayes is in progress.</p>
-      <p>Meanwhile, read what others say about it on <a href="/around-the-world">Around the world</a>, or see the original PR-OWL work at <a href="http://www.pr-owl.org/">pr-owl.org</a>.</p>
+      <p class="lead">Papers, theses and studies that built UnBBayes or used it, from Brasília and George Mason to groups in Europe and Asia.</p>
+
+      <div class="stats">
+        <div><strong>{publications.length}</strong><span>publications</span></div>
+        <div><strong>{firstYear}–{lastYear}</strong><span>years covered</span></div>
+        <div><strong>{publications.filter((p) => p.relation === "uses").length}</strong><span>studies by users</span></div>
+        <div><strong>{withTalks}</strong><span>with a recorded talk</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft chart-section">
+    <div class="container">
+      <div class="chart-head">
+        <h2>Publications per year</h2>
+        <ul class="legend" aria-label="Legend">
+          <li><i class="sw sw--core" />About UnBBayes</li>
+          <li><i class="sw sw--uses" />Studies that used it</li>
+        </ul>
+      </div>
+      <div class="chart">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Bar chart of publications per year, ${FIRST} to ${LAST}. Click a year to filter the list below.`}>
+          {ticks.map((t) => (
+            <g class="grid">
+              <line x1={L} x2={W} y1={y(t)} y2={y(t)} />
+              <text x={L - 8} y={y(t) + 4} text-anchor="end">{t}</text>
+            </g>
+          ))}
+          {perYear.map((d, i) => {
+            const x = L + i * band + (band - bar) / 2;
+            const usesTop = y(d.uses);
+            const coreTop = y(d.uses + d.core);
+            const gap = d.uses && d.core ? 2 : 0;
+            return (
+              <g class="year" data-year={d.year} data-core={d.core} data-uses={d.uses} tabindex={d.core + d.uses ? 0 : -1} role="button" aria-label={`${d.year}: ${d.core} about UnBBayes, ${d.uses} by users`}>
+                <rect class="hit" x={L + i * band} y={T} width={band} height={H - B - T} />
+                {d.uses > 0 && <path class="seg seg--uses" d={d.core ? `M${x} ${usesTop} H${x + bar} V${H - B} H${x} Z` : topRounded(x, usesTop, bar, H - B - usesTop)} />}
+                {d.core > 0 && <path class="seg seg--core" d={topRounded(x, coreTop, bar, usesTop - coreTop - gap)} />}
+                {(d.year % 5 === 0 || d.year === FIRST) && <text class="xlabel" x={x + bar / 2} y={H - 8} text-anchor="middle">{d.year}</text>}
+              </g>
+            );
+          })}
+        </svg>
+        <div class="tip" role="status" hidden></div>
+      </div>
+      <p class="note muted">Click a year to filter the list. {undated} publications without a known year are listed below but not charted. Coverage is incomplete after 2017; see the note at the end.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filters" role="search">
+        <input type="search" id="q" placeholder="Search titles, authors, venues…" aria-label="Search publications" />
+        <select id="topic" aria-label="Topic">
+          <option value="">All topics</option>
+          {topics.map(([t, label]) => <option value={t}>{label} ({topicCount(t)})</option>)}
+        </select>
+        <select id="relation" aria-label="Relation to UnBBayes">
+          <option value="">About it or using it</option>
+          <option value="core">About UnBBayes</option>
+          <option value="uses">Studies that used it</option>
+        </select>
+        <label class="check"><input type="checkbox" id="talk" /> With a talk</label>
+      </div>
+      <p class="count muted" aria-live="polite"><span id="shown">{publications.length}</span> of {publications.length} publications <button type="button" id="clear" class="linkish" hidden>Clear filters</button></p>
+
+      <ol class="pubs">
+        {publications.map((p) => (
+          <li
+            class="pub"
+            data-year={p.year ?? ""}
+            data-topic={p.topic}
+            data-relation={p.relation}
+            data-talk={p.talk ? "1" : ""}
+            data-text={`${p.title} ${p.authors.join(" ")} ${p.venue ?? ""} ${p.domain ?? ""}`.toLowerCase()}
+          >
+            <span class="pub__year">{p.year ?? "—"}</span>
+            <div>
+              <h3>{p.href ? <a href={p.href} rel="noopener">{p.title}</a> : p.title}</h3>
+              <p class="muted">{authorsShort(p.authors)}{p.venue && <> · <em>{p.venue}</em></>}</p>
+              <div class="badges">
+                <span class:list={["badge", `badge--${p.relation}`]}>{p.relation === "core" ? "About UnBBayes" : "Used UnBBayes"}</span>
+                <span class="badge">{topicLabel[p.topic]}</span>
+                {p.domain && <span class="badge">{p.domain}</span>}
+                {p.citations != null && <span class="badge" title="Crossref citation count, Dec 2026">{p.citations} citations</span>}
+                {p.confidence === "low" && <span class="badge badge--warn" title="The UnBBayes connection is not confirmed in the paper text">connection unconfirmed</span>}
+                {p.talk && <a class="badge badge--talk" href={`https://www.youtube.com/watch?v=${p.talk}`} rel="noopener">▶ Watch the talk ({talks.find((t) => t.id === p.talk)!.minutes} min)</a>}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="method card">
+        <h3>How this list was made</h3>
+        <p class="muted">
+          Compiled in December 2026 from the previous site's publication list, Crossref, OpenAIRE, Europe PMC, the University of Brasília repository and web search. About 30 papers were checked for the word "UnBBayes" in the full text. DBLP and Semantic Scholar blocked automated access, so citation counts are partial and recent work by other groups is under-counted.
+          Know a paper that's missing? <a href="https://sourceforge.net/p/unbbayes/feature-requests/">Tell us on SourceForge</a>.
+        </p>
+      </div>
     </div>
   </section>
 </Base>
+
+<script>
+  const items = [...document.querySelectorAll<HTMLElement>(".pub")];
+  const q = document.querySelector<HTMLInputElement>("#q")!;
+  const topic = document.querySelector<HTMLSelectElement>("#topic")!;
+  const relation = document.querySelector<HTMLSelectElement>("#relation")!;
+  const talk = document.querySelector<HTMLInputElement>("#talk")!;
+  const shown = document.querySelector<HTMLElement>("#shown")!;
+  const clear = document.querySelector<HTMLButtonElement>("#clear")!;
+  const yearEls = [...document.querySelectorAll<SVGGElement>(".year")];
+  let year = "";
+
+  function apply() {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const el of items) {
+      const d = el.dataset;
+      const ok =
+        words.every((w) => d.text!.includes(w)) &&
+        (!topic.value || d.topic === topic.value) &&
+        (!relation.value || d.relation === relation.value) &&
+        (!talk.checked || d.talk === "1") &&
+        (!year || d.year === year);
+      el.hidden = !ok;
+      if (ok) n++;
+    }
+    shown.textContent = String(n);
+    clear.hidden = !(words.length || topic.value || relation.value || talk.checked || year);
+    yearEls.forEach((g) => g.classList.toggle("is-active", g.dataset.year === year));
+    yearEls.forEach((g) => g.classList.toggle("is-dim", !!year && g.dataset.year !== year));
+  }
+  [q, topic, relation, talk].forEach((el) => el.addEventListener("input", apply));
+  clear.addEventListener("click", () => {
+    q.value = ""; topic.value = ""; relation.value = ""; talk.checked = false; year = "";
+    apply();
+  });
+
+  // Chart: tooltip on hover/focus; click (or Enter) filters the list to that year.
+  const chart = document.querySelector<HTMLElement>(".chart")!;
+  const tip = chart.querySelector<HTMLElement>(".tip")!;
+  const show = (g: SVGGElement) => {
+    const { year: y, core, uses } = g.dataset;
+    if (core === "0" && uses === "0") { tip.hidden = true; return; }
+    tip.innerHTML = `<strong>${y}</strong><span><i class="sw sw--core"></i>About UnBBayes <b>${core}</b></span><span><i class="sw sw--uses"></i>Used it <b>${uses}</b></span>`;
+    const box = g.querySelector(".hit")!.getBoundingClientRect(), host = chart.getBoundingClientRect();
+    tip.hidden = false;
+    const left = Math.min(Math.max(box.left - host.left + box.width / 2 - tip.offsetWidth / 2, 0), host.width - tip.offsetWidth);
+    tip.style.left = `${left}px`;
+  };
+  for (const g of yearEls) {
+    g.addEventListener("mouseenter", () => show(g));
+    g.addEventListener("focus", () => show(g));
+    g.addEventListener("mouseleave", () => (tip.hidden = true));
+    g.addEventListener("blur", () => (tip.hidden = true));
+    const pick = () => {
+      if (g.dataset.core === "0" && g.dataset.uses === "0") return;
+      year = year === g.dataset.year ? "" : g.dataset.year!;
+      apply();
+      if (year) document.querySelector(".filters")!.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    g.addEventListener("click", pick);
+    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+  }
+</script>
+
+<style>
+  /* Series colours, validated with the dataviz palette checker (light on #fff, dark on #0a1c45). */
+  :global(:root) { --series-core: #1f5fd1; --series-uses: #00a443; }
+  :global([data-theme="dark"]) { --series-core: #5b8def; --series-uses: #22b85a; }
+
+  .intro { padding-bottom: 2.5rem; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
+  .stats div { border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; background: var(--surface); }
+  .stats strong { display: block; font: 700 1.8rem var(--font-display); }
+  .stats span { color: var(--text-muted); font-size: 0.9rem; }
+  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  .chart-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .legend { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; font-size: 0.9rem; color: var(--text-muted); }
+  .legend li { display: flex; align-items: center; gap: 0.45rem; }
+  :global(.sw) { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+  :global(.sw--core) { background: var(--series-core); }
+  :global(.sw--uses) { background: var(--series-uses); }
+
+  .chart { position: relative; margin-top: 1rem; }
+  .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .grid line { stroke: var(--border); stroke-width: 1; }
+  .grid text, .xlabel { fill: var(--text-muted); font: 11px var(--font-mono); }
+  .seg--core { fill: var(--series-core); }
+  .seg--uses { fill: var(--series-uses); }
+  .hit { fill: transparent; }
+  .year { cursor: pointer; outline: none; }
+  .year:hover .hit, .year:focus-visible .hit { fill: color-mix(in srgb, var(--text) 6%, transparent); }
+  .year.is-active .hit { fill: color-mix(in srgb, var(--evidence) 22%, transparent); }
+  .year.is-dim .seg { opacity: 0.35; }
+  .tip {
+    position: absolute; top: -0.5rem; transform: translateY(-100%); pointer-events: none;
+    display: grid; gap: 0.2rem; padding: 0.5rem 0.75rem; font-size: 0.85rem;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); white-space: nowrap;
+  }
+  .tip :global(span) { display: flex; align-items: center; gap: 0.4rem; }
+  .tip :global(b) { margin-left: auto; padding-left: 0.75rem; font-variant-numeric: tabular-nums; }
+  .note { font-size: 0.88rem; margin-top: 0.75rem; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; scroll-margin-top: 80px; }
+  .filters input[type="search"], .filters select {
+    font: inherit; font-size: 0.95rem; color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.8rem;
+  }
+  .filters input[type="search"] { flex: 1 1 260px; }
+  .check { display: flex; align-items: center; gap: 0.4rem; font-size: 0.95rem; }
+  .count { margin: 1rem 0 0.5rem; font-size: 0.9rem; }
+  .linkish { all: unset; cursor: pointer; color: var(--accent); margin-left: 0.75rem; text-decoration: underline; }
+
+  .pubs { list-style: none; margin: 0; padding: 0; }
+  .pub { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--border); }
+  .pub[hidden] { display: none; }
+  .pub__year { font: 600 1rem var(--font-mono); color: var(--text-muted); padding-top: 0.15rem; }
+  .pub h3 { font-size: 1.05rem; margin-bottom: 0.3rem; line-height: 1.35; }
+  .pub h3 a { color: var(--text); text-decoration: none; }
+  .pub h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .pub p { font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .badge { font-size: 0.75rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--bg-soft); color: var(--text-muted); border: 1px solid var(--border); text-decoration: none; }
+  .badge--core, .badge--uses { color: var(--text); background: transparent; display: inline-flex; align-items: center; gap: 0.35rem; }
+  .badge--core::before, .badge--uses::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--series-core); }
+  .badge--uses::before { background: var(--series-uses); }
+  .badge--warn { border-style: dashed; }
+  .badge--talk { background: color-mix(in srgb, var(--evidence) 22%, transparent); color: var(--text); border-color: transparent; font-weight: 600; }
+  .method { margin-top: 2.5rem; }
+  .method p { margin: 0; font-size: 0.92rem; }
+  @media (max-width: 600px) { .pub { grid-template-columns: 1fr; gap: 0.25rem; } }
+</style>
