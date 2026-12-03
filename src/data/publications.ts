@@ -107,8 +107,25 @@ function fromRaw(r: Raw): Publication {
 // Scholar candidates whose full text confirms the UnBBayes connection. Low-confidence ones
 // (e.g. an acknowledgment only) and unconfirmed ones stay out; see docs/research-to-review.md.
 type Verified = (typeof scholar)[number];
+// Rommel N. Carvalho (co-author) confirmed on 2026-12-02 that these used UnBBayes;
+// their full text was paywalled or blocked, so the automatic check couldn't.
+const confirmedByCoauthor = new Set([
+  "Managing the Learner Model With Multi-Entity Bayesian Networks in Adaptive Hypermedia Systems",
+  "A learner model based on multi-entity Bayesian networks and artificial intelligence in adaptive hypermedia educational systems",
+  "Bayesian Networks for Managing Learner Models in Adaptive Hypermedia Systems: Emerging Research and Opportunities",
+  "The initialization of the learner model combining the Bayesian networks and the stereotypes methods",
+  "There's No More Need to be a Night OWL: on the PR-OWL for a MEBN Tool Before Nightfall",
+  "A new research tool for hybrid Bayesian networks using script language",
+].map(norm));
+const confirmedVenue: Record<string, string> = {
+  [norm("There's No More Need to be a Night OWL: on the PR-OWL for a MEBN Tool Before Nightfall")]:
+    "Introduction to the Semantic Web: Concepts, Technologies and Applications (book chapter)",
+};
 const inventoryTitles = new Set((raw as Raw[]).map((r) => norm(r.title)));
 const fromScholar = (scholar as Verified[])
+  .map((r) => (confirmedByCoauthor.has(norm(r.title))
+    ? { ...r, relation: "uses", confidence: "high", venue: r.venue ?? confirmedVenue[norm(r.title)] ?? null }
+    : r))
   .filter((r) => (r.relation === "core" || r.relation === "uses") && r.confidence !== "low" && !inventoryTitles.has(norm(r.title)))
   .map((r) => fromRaw({ ...r, citations: null, country_or_institution: null, found_via: ["Google Scholar"] } as unknown as Raw));
 

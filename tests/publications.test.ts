@@ -5,8 +5,8 @@ import { publications } from "../src/data/publications";
 import { talks } from "../src/data/talks";
 
 describe("publications data", () => {
-  it("has the 79 inventory records minus 1 excluded, plus 1 addition and 6 confirmed from Scholar", () => {
-    expect(publications).toHaveLength(85);
+  it("has the 79 inventory records minus 1 excluded, plus 1 addition and 12 confirmed from Scholar", () => {
+    expect(publications).toHaveLength(91);
   });
 
   it("attaches every research talk to a paper", () => {
@@ -23,6 +23,12 @@ describe("publications data", () => {
 
   it("uses https links for DOIs", () => {
     for (const p of publications) if (p.href?.includes("doi.org")) expect(p.href).toMatch(/^https:\/\/doi\.org\/10\./);
+  });
+});
+
+describe("co-author confirmations", () => {
+  it("includes all six papers Rommel confirmed", () => {
+    expect(publications.filter((p) => p.authors.some((a) => a.includes("Carvalho")) && /learner|Night OWL|script language/i.test(p.title))).toHaveLength(6);
   });
 });
 
