@@ -1,0 +1,56 @@
+---
+/**
+ * One weekly post (issue #406). Pages are generated for published posts only, plus
+ * drafts during `astro dev` so they can be previewed.
+ */
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { getPosts, formatDate } from "../../lib/news";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    // posts are newest first: the next item is the older post
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title} description={post.data.summary}>
+  <article class="section">
+    <div class="container prose narrow">
+      <p class="eyebrow"><a href="/news">News</a>{post.data.issue && ` · Issue ${post.data.issue}`}</p>
+      <h1>{post.data.title}</h1>
+      <p class="meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.draft && <span class="draft"> · Draft: not published yet</span>}
+      </p>
+      <p class="lead">{post.data.summary}</p>
+      <Content />
+
+      <nav class="pager" aria-label="More posts">
+        {older ? <a href={`/news/${older.id}`}>← {older.data.title}</a> : <span />}
+        {newer && <a href={`/news/${newer.id}`}>{newer.data.title} →</a>}
+      </nav>
+      <p class="muted subscribe">Get these every week: <a href="/news/rss.xml">RSS feed</a>.</p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .narrow { max-width: 820px; }
+  .meta { font-size: 0.9rem; color: var(--text-muted); }
+  .draft { color: var(--evidence); font-weight: 600; }
+  .prose :global(h2) { font-size: 1.5rem; margin-top: 2.2rem; }
+  .prose :global(img) { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+  .prose :global(figure) { margin: 1.5rem 0; }
+  .prose :global(figcaption) { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.4rem; }
+  .prose :global(.pair) { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  @media (max-width: 640px) { .prose :global(.pair) { grid-template-columns: 1fr; } }
+  .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+  .subscribe { margin-top: 1rem; font-size: 0.95rem; }
+</style>
