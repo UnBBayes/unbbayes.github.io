@@ -12,16 +12,18 @@ import Base from "../layouts/Base.astro";
       <div class="grid options">
         <div class="card">
           <h3>Desktop app</h3>
-          <p class="muted">Download a release, unzip it, and run the jar.</p>
-          <pre><code>java -jar unbbayes-&lt;version&gt;.jar</code></pre>
-          <a class="btn btn--primary" href="https://sourceforge.net/projects/unbbayes/files/">Releases on SourceForge</a>
+          <p class="muted">Install Java 21, download <code>unbbayes-&lt;version&gt;.zip</code>, unzip it, and run the launcher (<code>unbbayes.bat</code> on Windows).</p>
+          <pre><code>cd unbbayes-&lt;version&gt;
+./unbbayes.sh</code></pre>
+          <a class="btn btn--primary" href="https://github.com/UnBBayes/unbbayes/releases/latest">Latest release on GitHub</a>
+          <p class="muted small">Step by step: <a href="https://unbbayes.github.io/unbbayes/get-started/install/">Install and run</a>. Older releases are on <a href="https://sourceforge.net/projects/unbbayes/files/">SourceForge</a>.</p>
         </div>
         <div class="card">
           <h3>From source</h3>
-          <p class="muted">Check out the code and build it with Maven on Java 21.</p>
-          <pre><code>svn checkout https://svn.code.sf.net/p/unbbayes/code/trunk/UnBBayes
-cd UnBBayes && mvn package</code></pre>
-          <a class="btn" href="https://sourceforge.net/p/unbbayes/code/">Browse the code</a>
+          <p class="muted">Clone the code and build it with Maven on Java 21.</p>
+          <pre><code>git clone https://github.com/UnBBayes/unbbayes.git
+cd unbbayes && mvn -DskipTests package</code></pre>
+          <a class="btn" href="https://github.com/UnBBayes/unbbayes">Browse the code</a>
         </div>
       </div>
 
@@ -29,7 +31,7 @@ cd UnBBayes && mvn package</code></pre>
       <p>Every model and algorithm is available as a library. Start with <code>unbbayes.example.TextMode</code>: it loads a network, adds findings, propagates them and reads posteriors. The <a href="/learn/poker">poker game</a> is a complete small application.</p>
 
       <h2>Contribute</h2>
-      <p>Bug reports, feature requests and patches are welcome on <a href="https://sourceforge.net/p/unbbayes/bugs/">SourceForge</a>. Good first issues include the macOS keyboard shortcuts and undo/redo in the network editor.</p>
+      <p>Bug reports, feature requests and pull requests are welcome on <a href="https://github.com/UnBBayes/unbbayes/issues">GitHub</a>. Issues labelled <a href="https://github.com/UnBBayes/unbbayes/labels/good%20first%20issue">good first issue</a> are a place to start.</p>
     </div>
   </section>
 </Base>
@@ -39,5 +41,6 @@ cd UnBBayes && mvn package</code></pre>
   .options { margin: 2rem 0 3rem; }
   .options .card { display: flex; flex-direction: column; }
   .options .btn { margin-top: auto; align-self: flex-start; }
+  .small { font-size: 0.85rem; margin-top: 0.75rem; }
   pre { font-size: 0.85rem; white-space: pre-wrap; word-break: break-all; }
 </style>

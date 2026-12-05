@@ -114,3 +114,9 @@ img { max-width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Images in two versions, one per site theme (news posts):
+   <img class="only-light" ...> and <img class="only-dark" ...> side by side. */
+.only-dark { display: none; }
+[data-theme="dark"] .only-light { display: none; }
+[data-theme="dark"] .only-dark { display: revert; }
