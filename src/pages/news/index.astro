@@ -1,0 +1,54 @@
+---
+/**
+ * /news: the weekly progress notes, newest first (issue #406).
+ */
+import Base from "../../layouts/Base.astro";
+import { getPosts, formatDate } from "../../lib/news";
+
+const posts = await getPosts();
+---
+
+<Base title="News" description="This week in UnBBayes: what changed, with screenshots, every week.">
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">News</p>
+      <h1>This week in UnBBayes</h1>
+      <p class="lead">
+        What changed in UnBBayes each week, with screenshots and what comes next.
+        Follow along with the <a href="/news/rss.xml">RSS feed</a>.
+      </p>
+
+      {posts.length === 0 && <p class="muted">The first post is coming soon.</p>}
+
+      <ol class="posts">
+        {posts.map((p) => (
+          <li>
+            <a class="card post" href={`/news/${p.id}`}>
+              {p.data.image && <img src={p.data.image} alt={p.data.imageAlt ?? ""} loading="lazy" />}
+              <div>
+                <p class="meta">
+                  <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+                  {p.data.issue && <span> · Issue {p.data.issue}</span>}
+                  {p.data.draft && <span class="draft"> · Draft</span>}
+                </p>
+                <h2>{p.data.title}</h2>
+                <p class="muted">{p.data.summary}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 820px; }
+  .posts { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.25rem; }
+  .post { display: grid; grid-template-columns: 220px 1fr; gap: 1.25rem; align-items: start; text-decoration: none; color: inherit; }
+  .post img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 10px; border: 1px solid var(--border); }
+  .post h2 { font-size: 1.35rem; margin: 0.2rem 0 0.4rem; }
+  .meta { font-size: 0.875rem; color: var(--text-muted); margin: 0; }
+  .draft { color: var(--evidence); font-weight: 600; }
+  @media (max-width: 640px) { .post { grid-template-columns: 1fr; } }
+</style>
