@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, publishedNewestFirst } from "../src/lib/news/order";
+import { formatDate, freshnessLabel, publishedNewestFirst } from "../src/lib/news/order";
 
 const entry = (id: string, date: string, draft = false) => ({ id, data: { date: new Date(date), draft } });
 
@@ -33,5 +33,19 @@ describe("publishedNewestFirst", () => {
 describe("formatDate", () => {
   it("writes the day, month and year in UTC", () => {
     expect(formatDate(new Date("2026-12-05"))).toBe("5 December 2026");
+  });
+});
+
+describe("freshnessLabel", () => {
+  const post = new Date("2026-12-06T00:00:00Z");
+
+  it("calls a post New on its day and for the next 29 days", () => {
+    expect(freshnessLabel(post, new Date("2026-12-06T12:00:00Z"))).toBe("New");
+    expect(freshnessLabel(post, new Date("2027-01-04T23:00:00Z"))).toBe("New");
+  });
+
+  it("calls it Latest from day 30 on", () => {
+    expect(freshnessLabel(post, new Date("2027-01-05T00:00:00Z"))).toBe("Latest");
+    expect(freshnessLabel(post, new Date("2027-06-01T00:00:00Z"))).toBe("Latest");
   });
 });

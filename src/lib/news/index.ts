@@ -4,7 +4,7 @@
 import { getCollection } from "astro:content";
 import { publishedNewestFirst } from "./order";
 
-export { formatDate } from "./order";
+export { formatDate, freshnessLabel } from "./order";
 
 /** Published posts, newest first. `astro dev` also shows drafts so they can be previewed. */
 export async function getPosts() {

@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import LiveNetwork from "../components/LiveNetwork.astro";
+import LatestNews from "../components/LatestNews.astro";
 import asia from "../data/models/asia.net?raw";
 import { publications } from "../data/publications";
 
@@ -20,6 +21,7 @@ const numbers = [
 ---
 
 <Base>
+  <LatestNews />
   <section class="hero">
     <div class="container container--wide hero__grid">
       <div class="hero__copy">
