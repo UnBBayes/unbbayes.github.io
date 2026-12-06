@@ -26,3 +26,19 @@ export function publishedNewestFirst<T extends NewsLike>(entries: T[], includeDr
 export function formatDate(date: Date): string {
   return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
+
+/** How long a post is "New" on the home page's strip; after that it is only "Latest". */
+export const NEW_FOR_DAYS = 30;
+
+/**
+ * The label of the home page's news strip: "New" while the post is under
+ * {@link NEW_FOR_DAYS} days old at build time, then "Latest", so an old post is never
+ * announced as new. The site is rebuilt on every push, so the label follows.
+ *
+ * @param date the post's date
+ * @param now the build time
+ */
+export function freshnessLabel(date: Date, now: Date): "New" | "Latest" {
+  const ageDays = (now.getTime() - date.getTime()) / 86_400_000;
+  return ageDays < NEW_FOR_DAYS ? "New" : "Latest";
+}
