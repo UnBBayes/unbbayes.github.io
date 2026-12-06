@@ -1,10 +1,10 @@
 ---
-title: "UnBBayes 4.37.62: a new editor"
+title: "UnBBayes 4.38.64: a new editor"
 summary: "The first release since 2020, and the first on GitHub: light and dark themes, an Edit menu with undo, inference that no longer freezes the window, and every plug-in rebuilt."
 date: 2026-12-11
 issue: 1
 image: /news/2026-12-new-editor/after/light/02-edit.png
-imageAlt: "The asia.net network in the UnBBayes 4.37.62 editor"
+imageAlt: "The asia.net network in the UnBBayes 4.38.64 editor"
 draft: true
 ---
 
@@ -18,10 +18,10 @@ UnBBayes is a free, open-source editor and framework for probabilistic networks:
 diagrams and, with plug-ins, Multi-Entity Bayesian Networks (MEBN/PR-OWL), learning and sampling. It was
 started at the University of Brasília (UnB), and its last release, 4.22.18, came out on SourceForge in March 2020.
 
-**UnBBayes 4.37.62 is out**, the first release in almost seven years and the first on GitHub. It has a new
+**UnBBayes 4.38.64 is out**, the first release in almost seven years and the first on GitHub. It has a new
 editor, an Edit menu with undo, inference that no longer freezes the window, fixes across file formats,
 inference and learning, and every plug-in rebuilt and checked against the current core. Below, the same
-example in the same window: 4.22.18 on the left, 4.37.62 on the right in this site's theme (switch the site
+example in the same window: 4.22.18 on the left, 4.38.64 on the right in this site's theme (switch the site
 between light and dark to see both editor themes).
 
 ## A new look, in light and dark
@@ -36,9 +36,9 @@ high-resolution screens. Here is the classic "Asia" chest-clinic network (`examp
     <figcaption>Before: 4.22.18, the last release (2020)</figcaption>
   </figure>
   <figure>
-    <img class="only-light" src="/news/2026-12-new-editor/after/light/02-edit.png" alt="asia.net in the editor in 4.37.62" />
-    <img class="only-dark" src="/news/2026-12-new-editor/after/dark/02-edit.png" alt="asia.net in the editor in 4.37.62, dark theme" />
-    <figcaption>Now: 4.37.62</figcaption>
+    <img class="only-light" src="/news/2026-12-new-editor/after/light/02-edit.png" alt="asia.net in the editor in 4.38.64" />
+    <img class="only-dark" src="/news/2026-12-new-editor/after/dark/02-edit.png" alt="asia.net in the editor in 4.38.64, dark theme" />
+    <figcaption>Now: 4.38.64</figcaption>
   </figure>
 </div>
 
@@ -53,9 +53,9 @@ states read as headers instead of saturated blue and yellow cells.
     <figcaption>Before: 4.22.18, the last release (2020)</figcaption>
   </figure>
   <figure>
-    <img class="only-light" src="/news/2026-12-new-editor/after/light/03-table.png" alt="The table of node D in 4.37.62" />
-    <img class="only-dark" src="/news/2026-12-new-editor/after/dark/03-table.png" alt="The table of node D in 4.37.62, dark theme" />
-    <figcaption>Now: 4.37.62</figcaption>
+    <img class="only-light" src="/news/2026-12-new-editor/after/light/03-table.png" alt="The table of node D in 4.38.64" />
+    <img class="only-dark" src="/news/2026-12-new-editor/after/dark/03-table.png" alt="The table of node D in 4.38.64, dark theme" />
+    <figcaption>Now: 4.38.64</figcaption>
   </figure>
 </div>
 
@@ -72,9 +72,9 @@ and compiling runs in the background and can be cancelled.
     <figcaption>Before: 4.22.18, the last release (2020)</figcaption>
   </figure>
   <figure>
-    <img class="only-light" src="/news/2026-12-new-editor/after/light/04-evidence.png" alt="Evidence entered in 4.37.62" />
-    <img class="only-dark" src="/news/2026-12-new-editor/after/dark/04-evidence.png" alt="Evidence entered in 4.37.62, dark theme" />
-    <figcaption>Now: 4.37.62</figcaption>
+    <img class="only-light" src="/news/2026-12-new-editor/after/light/04-evidence.png" alt="Evidence entered in 4.38.64" />
+    <img class="only-dark" src="/news/2026-12-new-editor/after/dark/04-evidence.png" alt="Evidence entered in 4.38.64, dark theme" />
+    <figcaption>Now: 4.38.64</figcaption>
   </figure>
 </div>
 
@@ -83,7 +83,7 @@ every number on that page on each build.
 
 ## An Edit menu, with undo
 
-4.22.18 had no Edit menu. 4.37.62 has Undo, Redo, Cut, Copy, Paste, Delete and Select All, with ⌘ shortcuts
+4.22.18 had no Edit menu. 4.38.64 has Undo, Redo, Cut, Copy, Paste, Delete and Select All, with ⌘ shortcuts
 on macOS and Ctrl elsewhere. Every edit can be undone: adding, deleting, moving and resizing nodes, arcs,
 names, states and table cells. Copy and paste keep the arcs between the copied nodes and their tables. The
 canvas also zooms and pans (pinch to zoom on a Mac trackpad).
@@ -105,9 +105,9 @@ CI repeats their steps and checks the numbers on each page.
     <figcaption>Before: 4.22.18, the last release (2020)</figcaption>
   </figure>
   <figure>
-    <img class="only-light" src="/news/2026-12-new-editor/after/light/05-help-menu.png" alt="The Help menu in 4.37.62" />
-    <img class="only-dark" src="/news/2026-12-new-editor/after/dark/05-help-menu.png" alt="The Help menu in 4.37.62, dark theme" />
-    <figcaption>Now: 4.37.62</figcaption>
+    <img class="only-light" src="/news/2026-12-new-editor/after/light/05-help-menu.png" alt="The Help menu in 4.38.64" />
+    <img class="only-dark" src="/news/2026-12-new-editor/after/dark/05-help-menu.png" alt="The Help menu in 4.38.64, dark theme" />
+    <figcaption>Now: 4.38.64</figcaption>
   </figure>
 </div>
 
@@ -118,13 +118,13 @@ CI repeats their steps and checks the numbers on each page.
   round-trip tests for every format.
 - **Plug-ins**: MEBN/PR-OWL, learning, sampling, OOBN, MSBN and more are built from one repository against the
   current core. CI installs each plug-in ZIP into a fresh download and checks that it loads.
-- **15 new features and 44 bug fixes** since 4.22.18. Every one is listed in
-  [What's new in 4.37.62](https://unbbayes.github.io/unbbayes/project/whats-new/)
+- **16 new features and 46 bug fixes** since 4.22.18. Every one is listed in
+  [What's new in 4.38.64](https://unbbayes.github.io/unbbayes/project/whats-new/)
   ([em português](https://unbbayes.github.io/unbbayes/pt/novidades/)).
 
 ## Try it
 
-[Download UnBBayes 4.37.62](https://github.com/UnBBayes/unbbayes/releases/tag/v4.37.62) (needs Java 21),
+[Download UnBBayes 4.38.64](https://github.com/UnBBayes/unbbayes/releases/tag/v4.38.64) (needs Java 21),
 unzip it and run `./unbbayes.sh` (`unbbayes.bat` on Windows), then follow
 [Your first Bayesian network](https://unbbayes.github.io/unbbayes/get-started/first-network/). Bug reports and ideas are welcome as
 [GitHub issues](https://github.com/UnBBayes/unbbayes/issues).
