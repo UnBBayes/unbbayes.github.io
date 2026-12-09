@@ -110,6 +110,9 @@ img { max-width: 100%; height: auto; }
 .prose { max-width: 72ch; }
 .prose h2 { margin-top: 2em; }
 .prose img { border-radius: 10px; border: 1px solid var(--border); margin-block: 1rem; }
+/* A figure that may grow past the text column, up to 1200 px (the alpha 1 animation, #1025). */
+.prose figure.wide { position: relative; left: 50%; transform: translateX(-50%); width: min(1200px, calc(100vw - 2rem)); max-width: none; }
+.prose figure.wide img { width: 100%; height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }

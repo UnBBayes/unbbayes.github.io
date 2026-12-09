@@ -18,10 +18,10 @@ not from the model: the panel flags in red any number that no UnBBayes tool prod
 This is an alpha. The assistant is new and its words can be wrong. For everyday work,
 [UnBBayes 4.38.64](/news/2026-12-new-editor) is still the recommended release.
 
-<figure>
-    <img class="only-light" src="/news/2026-12-assistant-alpha1/assistant-explain-light.png" alt="The assistant explaining which finding moved a probability most, and along which path" />
-    <img class="only-dark" src="/news/2026-12-assistant-alpha1/assistant-explain-dark.png" alt="The assistant explaining which finding moved a probability most, dark theme" />
-    <figcaption>"Why did that change?" The assistant names the finding that moved the probability most, and the path it took.</figcaption>
+<figure class="wide">
+    <img class="only-light" src="/news/2026-12-assistant-alpha1/assistant-demo-light.gif" width="1700" height="1044" alt="Animation of the assistant in four steps: it builds a small network with the user, enters findings on asia.net and explains why lung cancer rose, fills in an 8-row table from four numbers, and runs a lesson that checks the user's work" />
+    <img class="only-dark" src="/news/2026-12-assistant-alpha1/assistant-demo-dark.gif" width="1700" height="1044" alt="The same animation of the assistant in the dark theme" />
+    <figcaption>The assistant at work, step by step: it builds a network with you, explains why a probability moved, fills in a big table from four numbers, and teaches with lessons that check your work. Every number comes from UnBBayes.</figcaption>
 </figure>
 
 ## What it does
