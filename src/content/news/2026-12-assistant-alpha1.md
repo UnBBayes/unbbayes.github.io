@@ -76,6 +76,9 @@ MMHC, tabu search, and EM for missing values) and a set of fixes; the
 ## Known limits
 
 - A 9B local model passes most tasks, but not every run.
+- The assistant works in the network that's open, and it can't open a new one. To build a new network, open one with
+  **File > New** (or the panel's **New network** link) first. Asked to "start fresh", it may edit the open network
+  instead; each change can be undone from its card ([#1274](https://github.com/UnBBayes/unbbayes/issues/1274)).
 - Not yet: learning from data with a guide, and influence diagrams and MEBN in "show in window".
 - On macOS one learning test fails (#779), as it did in 4.38.64. No tutorial uses it.
 
