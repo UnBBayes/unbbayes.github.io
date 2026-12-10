@@ -52,7 +52,7 @@ This is an alpha. The assistant is new and its words can be wrong. For everyday 
 
 ## How well it works
 
-We measure the assistant with 39 hands-on tasks. In each one the model has to do something in the window,
+We measure the assistant with [39 hands-on tasks](https://unbbayes.github.io/unbbayes/developer/assistant-evaluation/). In each one the model has to do something in the window,
 and UnBBayes grades the result, not the model's words. Two free models that run on a laptop pass most of
 them: qwen3.5:9b passes 33 to 36 of 39 tasks, and nemotron 34 to 37, depending on the run. How it was built
 and measured, including what failed along the way:
@@ -67,7 +67,8 @@ and measured, including what failed along the way:
    free key. Keys stay on your computer, in `~/.unbbayes/assistant.properties`.
 3. **Follow the tutorial**
    [Build and learn with the assistant](https://unbbayes.github.io/unbbayes/tutorials/assistant/)
-   ([em português](https://unbbayes.github.io/unbbayes/pt/tutorial-assistente/)).
+   ([em português](https://unbbayes.github.io/unbbayes/pt/tutorial-assistente/)). The
+   [user guide](https://unbbayes.github.io/unbbayes/user-guide/assistant/) ([em português](https://unbbayes.github.io/unbbayes/pt/assistente/)) covers each feature in detail.
 
 This build also has everything since 4.38.64. That includes the learning plug-in 1.14.10 (PC-stable, GES,
 MMHC, tabu search, and EM for missing values) and a set of fixes; the
@@ -77,8 +78,9 @@ MMHC, tabu search, and EM for missing values) and a set of fixes; the
 
 - A 9B local model passes most tasks, but not every run.
 - The assistant works in the network that's open, and it can't open a second network while one is open. To build a
-  new network, open one with **File > New... > BN** (or the panel's **New network** link) first. Asked to "start fresh", it may edit the open network
-  instead; each change can be undone from its card ([#1274](https://github.com/UnBBayes/unbbayes/issues/1274)).
+  new network, open one with **File > New... > BN** (or the panel's **New network** link) first. Asked to "start
+  fresh", it may edit the open network instead; each change can be undone from its card
+  ([#1274](https://github.com/UnBBayes/unbbayes/issues/1274); see the [user guide](https://unbbayes.github.io/unbbayes/user-guide/assistant/)).
 - Not yet: learning from data with a guide, and influence diagrams and MEBN in "show in window".
 - On macOS one learning test fails (#779), as it did in 4.38.64. No tutorial uses it.
 
