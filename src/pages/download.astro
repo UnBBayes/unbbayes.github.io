@@ -27,6 +27,14 @@ cd unbbayes && mvn -DskipTests package</code></pre>
         </div>
       </div>
 
+      <div class="card alpha" id="assistant-alpha">
+        <p class="eyebrow">Pre-release · opt in</p>
+        <h3>Try the UnBBayes Assistant (alpha)</h3>
+        <p class="muted">An alpha build with an assistant beside the editor. It shows evidence in your window, explains why a probability moved, and builds and checks networks with you, using a model on your computer (Ollama) or a hosted one. It is new and can be wrong, so for everyday work use the latest release above.</p>
+        <a class="btn" href="https://github.com/UnBBayes/unbbayes/releases/tag/v4.46.66-alpha1">Download 4.46.66-alpha1</a>
+        <p class="muted small"><a href="/news/2026-12-assistant-alpha1">What it does and how to set it up</a> · <a href="https://unbbayes.github.io/unbbayes/tutorials/assistant/">Tutorial</a> (<a href="https://unbbayes.github.io/unbbayes/pt/tutorial-assistente/">português</a>)</p>
+      </div>
+
       <h2>Use it from Java</h2>
       <p>Every model and algorithm is available as a library. Start with <code>unbbayes.example.TextMode</code>: it loads a network, adds findings, propagates them and reads posteriors. The <a href="/learn/poker">poker game</a> is a complete small application.</p>
 
@@ -43,4 +51,5 @@ cd unbbayes && mvn -DskipTests package</code></pre>
   .options .btn { margin-top: auto; align-self: flex-start; }
   .small { font-size: 0.85rem; margin-top: 0.75rem; }
   pre { font-size: 0.85rem; white-space: pre-wrap; word-break: break-all; }
+  .alpha { margin: 1.25rem 0 3rem; border-style: dashed; } /* 3rem below, like .options, so the card does not touch the next heading */
 </style>
