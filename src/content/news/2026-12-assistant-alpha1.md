@@ -84,5 +84,22 @@ MMHC, tabu search, and EM for missing values) and a set of fixes; the
 - Not yet: learning from data with a guide, and influence diagrams and MEBN in "show in window".
 - On macOS one learning test fails (#779), as it did in 4.38.64. No tutorial uses it.
 
-Problems and ideas are welcome as [GitHub issues](https://github.com/UnBBayes/unbbayes/issues). Alpha 2, in
-two to three weeks, makes the tool calls more reliable.
+Alpha 2, in two to three weeks, makes the tool calls more reliable.
+
+<aside class="card next" aria-labelledby="next-title">
+  <p class="eyebrow" id="next-title">Where to go next</p>
+  <dl>
+    <dt><a href="https://unbbayes.github.io/unbbayes/tutorials/assistant/">Tutorial</a> · <a href="https://unbbayes.github.io/unbbayes/pt/tutorial-assistente/">português</a></dt>
+    <dd>Try it step by step in about twenty minutes: evidence, why, building, checking, lessons.</dd>
+    <dt><a href="https://unbbayes.github.io/unbbayes/user-guide/assistant/">User guide</a> · <a href="https://unbbayes.github.io/unbbayes/pt/assistente/">português</a></dt>
+    <dd>Every panel feature, setting up a model, and what to check when something surprises you.</dd>
+    <dt><a href="https://unbbayes.github.io/unbbayes/developer/assistant-evaluation/">Evaluation</a></dt>
+    <dd>The 39 graded tasks, how they are measured, and how each model does.</dd>
+    <dt><a href="https://unbbayes.github.io/unbbayes/project/assistant-writeup/">Write-up</a></dt>
+    <dd>How the assistant was built, one measured failure at a time.</dd>
+    <dt><a href="https://github.com/UnBBayes/unbbayes/releases/tag/v4.46.66-alpha1">Release page</a></dt>
+    <dd>The download, its SHA-256 checksums, and the full release notes.</dd>
+    <dt><a href="https://github.com/UnBBayes/unbbayes/issues">Issues</a></dt>
+    <dd>Report a problem or an idea.</dd>
+  </dl>
+</aside>
