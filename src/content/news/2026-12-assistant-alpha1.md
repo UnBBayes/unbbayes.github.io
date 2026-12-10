@@ -1,7 +1,7 @@
 ---
 title: "Try the UnBBayes Assistant: alpha 1"
 summary: "A pre-release with an assistant beside the network editor: it shows evidence in your window, explains why a probability moved, and builds and checks networks with you, with every number computed by UnBBayes."
-date: 2026-12-10
+date: 2026-12-09
 image: /news/2026-12-assistant-alpha1/assistant-explain-light.png
 imageAlt: "The UnBBayes Assistant beside the asia.net network, explaining why a probability moved"
 draft: false
