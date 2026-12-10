@@ -68,7 +68,7 @@ and measured, including what failed along the way:
 3. **Follow the tutorial**
    [Build and learn with the assistant](https://unbbayes.github.io/unbbayes/tutorials/assistant/)
    ([em português](https://unbbayes.github.io/unbbayes/pt/tutorial-assistente/)). The
-   [user guide](https://unbbayes.github.io/unbbayes/user-guide/assistant/) ([em português](https://unbbayes.github.io/unbbayes/pt/assistente/)) covers each feature in detail.
+   [user guide](https://unbbayes.github.io/unbbayes/user-guide/assistant/) ([em português](https://unbbayes.github.io/unbbayes/pt/assistente/)) covers each feature in detail, and its known limits.
 
 This build also has everything since 4.38.64. That includes the learning plug-in 1.14.10 (PC-stable, GES,
 MMHC, tabu search, and EM for missing values) and a set of fixes; the
@@ -80,7 +80,7 @@ MMHC, tabu search, and EM for missing values) and a set of fixes; the
 - The assistant works in the network that's open, and it can't open a second network while one is open. To build a
   new network, open one with **File > New... > BN** (or the panel's **New network** link) first. Asked to "start
   fresh", it may edit the open network instead; each change can be undone from its card
-  ([#1274](https://github.com/UnBBayes/unbbayes/issues/1274); see the [user guide](https://unbbayes.github.io/unbbayes/user-guide/assistant/)).
+  ([#1274](https://github.com/UnBBayes/unbbayes/issues/1274); see the user guide's [known limits](https://unbbayes.github.io/unbbayes/user-guide/assistant/#known-limits)).
 - Not yet: learning from data with a guide, and influence diagrams and MEBN in "show in window".
 - On macOS one learning test fails (#779), as it did in 4.38.64. No tutorial uses it.
 
@@ -92,7 +92,7 @@ Alpha 2, in two to three weeks, makes the tool calls more reliable.
     <dt><a href="https://unbbayes.github.io/unbbayes/tutorials/assistant/">Tutorial</a> · <a href="https://unbbayes.github.io/unbbayes/pt/tutorial-assistente/">português</a></dt>
     <dd>Try it step by step in about twenty minutes: evidence, why, building, checking, lessons.</dd>
     <dt><a href="https://unbbayes.github.io/unbbayes/user-guide/assistant/">User guide</a> · <a href="https://unbbayes.github.io/unbbayes/pt/assistente/">português</a></dt>
-    <dd>Every panel feature, setting up a model, and what to check when something surprises you.</dd>
+    <dd>Every panel feature, setting up a model, its known limits, and what to check when something surprises you.</dd>
     <dt><a href="https://unbbayes.github.io/unbbayes/developer/assistant-evaluation/">Evaluation</a></dt>
     <dd>The 39 graded tasks, how they are measured, and how each model does.</dd>
     <dt><a href="https://unbbayes.github.io/unbbayes/project/assistant-writeup/">Write-up</a></dt>
