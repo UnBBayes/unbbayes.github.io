@@ -110,6 +110,15 @@ img { max-width: 100%; height: auto; }
 .prose { max-width: 72ch; }
 .prose h2 { margin-top: 2em; }
 .prose img { border-radius: 10px; border: 1px solid var(--border); margin-block: 1rem; }
+/* A figure that may grow past the text column, up to 1200 px (the alpha 1 animation, #1025). */
+.prose figure.wide { position: relative; left: 50%; transform: translateX(-50%); width: min(1200px, calc(100vw - 2rem)); max-width: none; }
+.prose figure.wide img { width: 100%; height: auto; }
+/* "Where to go next" at the end of a post: one line per link, saying what it is good for (#1025). */
+.prose .next { margin-block: 2rem; }
+.prose .next dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.6rem 1.25rem; }
+.prose .next dt { font-weight: 600; }
+.prose .next dd { margin: 0; color: var(--text-muted); }
+@media (max-width: 640px) { .prose .next dl { grid-template-columns: 1fr; gap: 0.15rem; } .prose .next dd { margin-bottom: 0.6rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
