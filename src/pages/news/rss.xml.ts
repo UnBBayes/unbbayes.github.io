@@ -11,7 +11,7 @@ export async function GET(context: APIContext) {
   // never include drafts in the feed, even in development
   const posts = publishedNewestFirst(await getCollection("news"));
   return rss({
-    title: "UnBBayes news",
+    title: "This week in UnBBayes",
     description: "Release announcements and news from UnBBayes, the open-source toolkit for Bayesian networks and probabilistic reasoning.",
     site: context.site!,
     items: posts.map((p) => ({
