@@ -50,8 +50,8 @@ probabilities of evidence of 0 in influence diagrams.
   equivalence search, max-min hill climbing, bootstrap arc strength) and a parameter fitter with priors and EM.
 - The LPE and Noisy-MAX plug-ins show their names and texts in English and Portuguese.
 
-Every change is in [What's new in 4.48.85](https://unbbayes.org/unbbayes/project/whats-new/)
-([em português](https://unbbayes.org/unbbayes/pt/novidades/)). [Download UnBBayes 4.48.85](https://github.com/UnBBayes/unbbayes/releases/tag/v4.48.85)
+Every change is in [What's new in 4.48.85](https://unbbayes.org/unbbayes/project/whats-new/4.48.85/)
+([em português](https://unbbayes.org/unbbayes/pt/novidades/4.48.85/)). [Download UnBBayes 4.48.85](https://github.com/UnBBayes/unbbayes/releases/tag/v4.48.85)
 (needs Java 21) and report problems as [GitHub issues](https://github.com/UnBBayes/unbbayes/issues).
 
 <aside class="card next" aria-labelledby="next-title">
@@ -63,8 +63,8 @@ Every change is in [What's new in 4.48.85](https://unbbayes.org/unbbayes/project
     <dd>One task each, start to finish; a test repeats the verified ones on every build.</dd>
     <dt><a href="https://unbbayes.org/unbbayes/user-guide/">User guide</a></dt>
     <dd>Every menu, panel and setting, and the <a href="https://unbbayes.org/unbbayes/user-guide/#known-limits">known limits</a> with what to do about each.</dd>
-    <dt><a href="https://unbbayes.org/unbbayes/project/whats-new/">What's new</a> · <a href="https://unbbayes.org/unbbayes/pt/novidades/">português</a></dt>
-    <dd>Every feature, fix and plug-in, first since 4.38.64, then since 4.22.18.</dd>
+    <dt><a href="https://unbbayes.org/unbbayes/project/whats-new/4.48.85/">What's new</a> · <a href="https://unbbayes.org/unbbayes/pt/novidades/4.48.85/">português</a></dt>
+    <dd>Every change since 4.38.64; each release has its own page.</dd>
     <dt><a href="https://github.com/UnBBayes/unbbayes/releases/tag/v4.48.85">Release page</a></dt>
     <dd>The download, its SHA-256 checksums, and the full release notes.</dd>
     <dt><a href="https://github.com/UnBBayes/unbbayes/issues">Issues</a></dt>
