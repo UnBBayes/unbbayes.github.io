@@ -1,0 +1,7 @@
+# robots.txt for unbbayes.org (UnBBayes/unbbayes#1309). Everything may be crawled.
+User-agent: *
+Allow: /
+
+# The site's sitemap (@astrojs/sitemap) and the documentation's (MkDocs, under /unbbayes/).
+Sitemap: https://unbbayes.org/sitemap-index.xml
+Sitemap: https://unbbayes.org/unbbayes/sitemap.xml
