@@ -36,11 +36,19 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <div class="container footer__legal muted">
-    © 2001–{year} UnBBayes contributors · Released under the <a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0</a>
+    <!-- Licence line (issue UnBBayes/unbbayes#1331): the same sentence as the README and the docs home.
+         Keep the three in step; it links to the project's LICENSE.txt (LGPL-3.0), not to gnu.org. -->
+    <p class="footer__licence">
+      UnBBayes is free software under the <a href="https://github.com/UnBBayes/unbbayes/blob/main/LICENSE.txt">GNU LGPL v3</a>:
+      you can use it as a library in proprietary applications. If you distribute a modified UnBBayes,
+      you must share those changes under the same licence.
+    </p>
+    © 2001–{year} UnBBayes contributors
   </div>
 </footer>
 
 <style>
+  .footer__licence { margin: 0 0 0.5rem; }
   .footer { border-top: 1px solid var(--border); padding-block: 3rem 2rem; background: var(--bg-soft); font-size: 0.95rem; }
   .footer__grid { display: grid; gap: 2rem; grid-template-columns: 2fr repeat(3, 1fr); }
   .brand { font: 700 1.1rem var(--font-display); display: block; margin-bottom: 0.5rem; }
