@@ -76,3 +76,12 @@ describe("news page", () => {
     }
   });
 });
+
+describe("news card layout", () => {
+  const page = readFileSync(new URL("../src/pages/news/index.astro", import.meta.url), "utf8");
+
+  it("uses one full-width column for a post without a picture", () => {
+    expect(page).toContain('class:list={["card post", { "post--text": !p.data.image }]}');
+    expect(page).toContain(".post--text { grid-template-columns: 1fr; }");
+  });
+});
