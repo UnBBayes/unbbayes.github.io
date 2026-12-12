@@ -1,0 +1,199 @@
+---
+/**
+ * Entry page for people coming back from SourceForge (UnBBayes/unbbayes#1302).
+ *
+ * The SourceForge project is frozen, and its pages point here. The page puts the browser demo
+ * first (UnBBayes Web at web.unbbayes.org, released in UnBBayes/unbbayes#1205) and the current
+ * releases second, so a returning user sees what UnBBayes does today before downloading anything.
+ *
+ * The demo is the base-rate example of UnBBayes/unbbayes#741 (Eddy, 1982), with the values and
+ * results published in the docs page "Demo: my test came back positive". The page does not
+ * compute anything itself: the visitor builds the two-node network in the live web editor and
+ * reads the posterior there. The numbers below are the ones UnBBayes gave in that published demo.
+ *
+ * The site has no /pt route convention (every page is English, with lang="en" in Base.astro), so
+ * the Portuguese version is a section of this page with lang="pt-BR", linked from the top.
+ * tests/from-sourceforge.test.ts checks the order of the links and that the PT text is present.
+ */
+import Base from "../layouts/Base.astro";
+
+/** Where the demo runs: the public copy of UnBBayes Web. */
+const WEB = "https://web.unbbayes.org";
+/** The current releases. */
+const RELEASES = "https://github.com/UnBBayes/unbbayes/releases";
+/** The same base-rate run through the MCP server, in the docs (EN and PT). */
+const MCP_EN = "https://unbbayes.org/unbbayes/developer/mcp-demo-medical/";
+const MCP_PT = "https://unbbayes.org/unbbayes/pt/demo-medico/";
+/** A new GitHub issue for telling us how UnBBayes is used. */
+const USE_CASE = "https://github.com/UnBBayes/unbbayes/issues/new?title=Use%20case%3A%20";
+---
+
+<Base
+  title="Welcome back"
+  description="UnBBayes moved from SourceForge to GitHub. Try it in your browser first, then get the current release."
+>
+  <section class="section" id="en">
+    <div class="container narrow">
+      <p class="eyebrow">Coming from SourceForge</p>
+      <h1>Welcome back to UnBBayes</h1>
+      <p class="lead">
+        UnBBayes has moved from SourceForge to GitHub. The SourceForge project is kept as a frozen archive.
+        Start with the browser version, with nothing to install, then get the current release.
+      </p>
+      <p class="muted small"><a href="#pt">Em português ↓</a></p>
+
+      <div class="card step">
+        <p class="eyebrow">1 · Try it in your browser</p>
+        <h2>"My test came back positive"</h2>
+        <p>
+          A classic base-rate question (Eddy, 1982): about 1% of women screened have breast cancer, the
+          mammogram detects 80% of cancers, and 9.6% of women without cancer also test positive. After a
+          positive test, how likely is cancer? Most people, and in Eddy's study most physicians, answer
+          "about 75%".
+        </p>
+        <ol>
+          <li>
+            Open <a href="https://web.unbbayes.org">UnBBayes Web</a> and choose <strong>New network</strong>.
+            Add a node <code>Disease</code> (yes, no), a node <code>Test</code> (positive, negative) and an
+            arc from Disease to Test.
+          </li>
+          <li>
+            Enter the published values: P(Disease = yes) = 1%; P(Test = positive | yes) = 80%;
+            P(Test = positive | no) = 9.6%.
+          </li>
+          <li>Set the evidence Test = positive and read the belief in Disease = yes.</li>
+          <li>
+            <strong>Predict before you change it:</strong> if the base rate falls to 0.5%, does the
+            answer go up or down? And at 2%? Then change P(Disease = yes) and read the belief again.
+          </li>
+        </ol>
+        <details>
+          <summary>What UnBBayes gives</summary>
+          <p>
+            About <strong>7.8%</strong> at a 1% base rate, <strong>4.0%</strong> at 0.5% and
+            <strong>14.5%</strong> at 2%. Out of 1,000 women, 10 have cancer and 8 of them test positive,
+            but about 95 of the 990 without cancer also test positive, so only 8 of roughly 103 positives
+            have cancer. When the condition is rare, a positive result is far from a diagnosis, and the
+            answer moves with the base rate.
+          </p>
+        </details>
+        <p class="muted small">
+          A teaching example with published figures: informational only, not a diagnosis. Talk to a
+          clinician about your own result. The public editor is open to anyone with a network's link, so
+          keep private models on your own computer.
+        </p>
+        <a class="btn btn--primary" href={WEB}>Open UnBBayes Web</a>
+        <p class="muted small">
+          The same question through the MCP server, where a model builds the network and quotes what
+          UnBBayes computes, with every source: <a href={MCP_EN}>MCP demo: medical base rates</a>.
+        </p>
+      </div>
+
+      <div class="card step">
+        <p class="eyebrow">2 · Get the current release</p>
+        <h2>Desktop, plug-ins and source</h2>
+        <p>
+          Releases are now on GitHub: the desktop program with every plug-in, on Java 21, and UnBBayes Web
+          to run on your own computer. Old releases stay on SourceForge as an archive.
+        </p>
+        <a class="btn" href={RELEASES}>Releases on GitHub</a>
+        <p class="muted small"><a href="/download">How to install</a> · <a href="https://github.com/UnBBayes/unbbayes">Code</a></p>
+      </div>
+
+      <div class="card step">
+        <p class="eyebrow">3 · Tell us what you use it for</p>
+        <p>
+          Teaching, research, a model you still have from years ago: <a href={USE_CASE}>open an issue</a> and
+          tell us. Issues are public, so share only public or synthetic data.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="pt" lang="pt-BR">
+    <div class="container narrow">
+      <p class="eyebrow">Vindo do SourceForge</p>
+      <h2>Bem-vindo de volta ao UnBBayes</h2>
+      <p class="lead">
+        O UnBBayes saiu do SourceForge e agora está no GitHub. O projeto no SourceForge fica como arquivo,
+        congelado. Comece pela versão no navegador, sem instalar nada, e depois baixe a versão atual.
+      </p>
+
+      <div class="card step">
+        <p class="eyebrow">1 · Experimente no navegador</p>
+        <h3>"Meu exame deu positivo"</h3>
+        <p>
+          Uma pergunta clássica sobre taxa de base (Eddy, 1982): cerca de 1% das mulheres rastreadas têm
+          câncer de mama, a mamografia detecta 80% dos cânceres e 9,6% das mulheres sem câncer também dão
+          positivo. Depois de um exame positivo, qual a chance de câncer? A maioria das pessoas, e no
+          estudo de Eddy a maioria dos médicos, responde "cerca de 75%".
+        </p>
+        <ol>
+          <li>
+            Abra o <a href="https://web.unbbayes.org">UnBBayes Web</a> e escolha <strong>Nova rede</strong>.
+            Crie um nó <code>Disease</code> (yes, no), um nó <code>Test</code> (positive, negative) e um
+            arco de Disease para Test.
+          </li>
+          <li>
+            Entre com os valores publicados: P(Disease = yes) = 1%; P(Test = positive | yes) = 80%;
+            P(Test = positive | no) = 9,6%.
+          </li>
+          <li>Marque a evidência Test = positive e leia a crença em Disease = yes.</li>
+          <li>
+            <strong>Preveja antes de mudar:</strong> se a taxa de base cair para 0,5%, a resposta sobe ou
+            desce? E com 2%? Depois mude P(Disease = yes) e leia a crença de novo.
+          </li>
+        </ol>
+        <details>
+          <summary>O que o UnBBayes dá</summary>
+          <p>
+            Cerca de <strong>7,8%</strong> com taxa de base de 1%, <strong>4,0%</strong> com 0,5% e
+            <strong>14,5%</strong> com 2%. De 1.000 mulheres, 10 têm câncer e 8 delas dão positivo, mas
+            cerca de 95 das 990 sem câncer também dão positivo; ou seja, só 8 de uns 103 positivos têm
+            câncer. Quando a condição é rara, um resultado positivo está longe de ser um diagnóstico, e a
+            resposta acompanha a taxa de base.
+          </p>
+        </details>
+        <p class="muted small">
+          Um exemplo didático com números publicados: apenas informativo, não é um diagnóstico. Converse
+          com um profissional de saúde sobre o seu resultado. O editor público fica aberto a quem tiver o
+          link de uma rede, então mantenha modelos privados no seu computador.
+        </p>
+        <a class="btn btn--primary" href={WEB}>Abrir o UnBBayes Web</a>
+        <p class="muted small">
+          A mesma pergunta pelo servidor MCP, em que um modelo monta a rede e cita o que o UnBBayes
+          calcula, com cada fonte: <a href={MCP_PT}>demonstração MCP: taxas de base em medicina</a>.
+        </p>
+      </div>
+
+      <div class="card step">
+        <p class="eyebrow">2 · Baixe a versão atual</p>
+        <h3>Desktop, plug-ins e código</h3>
+        <p>
+          As versões agora ficam no GitHub: o programa desktop com todos os plug-ins, em Java 21, e o
+          UnBBayes Web para rodar no seu computador. As versões antigas continuam no SourceForge, como
+          arquivo.
+        </p>
+        <a class="btn" href={RELEASES}>Versões no GitHub</a>
+        <p class="muted small"><a href="/download">Como instalar</a> · <a href="https://github.com/UnBBayes/unbbayes">Código</a></p>
+      </div>
+
+      <div class="card step">
+        <p class="eyebrow">3 · Conte para que você usa</p>
+        <p>
+          Ensino, pesquisa, um modelo que você guardou de anos atrás: <a href={USE_CASE}>abra uma issue</a> e
+          conte para nós. As issues são públicas, então compartilhe só dados públicos ou sintéticos.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 900px; }
+  .step { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .step .btn { align-self: flex-start; }
+  .step ol { padding-left: 1.25rem; display: grid; gap: 0.4rem; }
+  .small { font-size: 0.85rem; }
+  details summary { cursor: pointer; font-weight: 600; }
+</style>
