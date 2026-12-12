@@ -58,10 +58,12 @@ describe("news page", () => {
   const page = readFileSync(new URL("../src/pages/news/index.astro", import.meta.url), "utf8");
   const rssFeed = readFileSync(new URL("../src/pages/news/rss.xml.ts", import.meta.url), "utf8");
 
-  it("is titled News, with no weekly wording", () => {
-    expect(page).toContain("<h1>News</h1>");
-    expect(page + rssFeed).not.toMatch(/This week in UnBBayes|each week|every week|Weekly progress/);
-    expect(rssFeed).toContain('title: "UnBBayes news"');
+  // Rommel kept the heading and feed title "This week in UnBBayes" (2026-12-12); the lead and
+  // descriptions speak of releases and announcements, not weekly notes.
+  it("keeps the 'This week in UnBBayes' title, without weekly-notes wording", () => {
+    expect(page).toContain("<h1>This week in UnBBayes</h1>");
+    expect(rssFeed).toContain('title: "This week in UnBBayes"');
+    expect(page + rssFeed).not.toMatch(/each week|every week|Weekly progress/);
   });
 
   it("gives every published post an image that exists, with alt text", () => {
