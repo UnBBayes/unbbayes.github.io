@@ -7,6 +7,7 @@
 import Base from "../layouts/Base.astro";
 import { publications, topicLabel, type Topic } from "../data/publications";
 import { talks } from "../data/talks";
+import { apa2011, bibtex2011, apa2010, bibtex2010, pluginsLine } from "../data/citation";
 
 const dated = publications.filter((p) => p.year);
 const undated = publications.length - dated.length;
@@ -51,6 +52,20 @@ const authorsShort = (a: string[]) => (a.length <= 3 ? a.join(", ") : `${a.slice
         <div><strong>{publications.filter((p) => p.relation === "uses").length}</strong><span>studies by users</span></div>
         <div><strong>{withTalks}</strong><span>with a recorded talk</span></div>
       </div>
+    </div>
+  </section>
+
+  {/* How to cite UnBBayes (UnBBayes/unbbayes#1310); the text lives in src/data/citation.ts. */}
+  <section class="section" id="cite">
+    <div class="container narrow">
+      <h2>Cite UnBBayes</h2>
+      <p>If you use UnBBayes in your work, please cite:</p>
+      <blockquote class="cite">{apa2011}</blockquote>
+      <details><summary>BibTeX</summary><pre><code>{bibtex2011}</code></pre></details>
+      <p>For MEBN and PR-OWL work, also cite:</p>
+      <blockquote class="cite">{apa2010}</blockquote>
+      <details><summary>BibTeX</summary><pre><code>{bibtex2010}</code></pre></details>
+      <p class="muted">{pluginsLine} GitHub's <a href="https://github.com/UnBBayes/unbbayes">Cite this repository</a> button gives the same citation.</p>
     </div>
   </section>
 
@@ -274,6 +289,7 @@ const authorsShort = (a: string[]) => (a.length <= 3 ? a.join(", ") : `${a.slice
   .badge--uses::before { background: var(--series-uses); }
   .badge--warn { border-style: dashed; }
   .badge--talk { background: color-mix(in srgb, var(--evidence) 22%, transparent); color: var(--text); border-color: transparent; font-weight: 600; }
+  .cite { margin: 0.5rem 0 0.75rem; padding-left: 1rem; border-left: 3px solid var(--border); }
   .method { margin-top: 2.5rem; }
   .method p { margin: 0; font-size: 0.92rem; }
   @media (max-width: 600px) { .pub { grid-template-columns: 1fr; gap: 0.25rem; } }
