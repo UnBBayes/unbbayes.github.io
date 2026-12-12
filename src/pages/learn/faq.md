@@ -32,10 +32,10 @@ On Windows you press <kbd>Del</kbd>. On a Mac, press <kbd>Ctrl</kbd>+<kbd>Delete
 <details>
 <summary>How do I get the current source code?</summary>
 
-The code is in SourceForge's Subversion repository (the old CVS repository is no longer used). **(updated 2026)**
+The code is on [GitHub](https://github.com/UnBBayes/unbbayes), with the whole history of the old SourceForge Subversion repository. **(updated 2026)**
 
 ```bash
-svn checkout https://svn.code.sf.net/p/unbbayes/code/trunk/UnBBayes
+git clone https://github.com/UnBBayes/unbbayes.git
 ```
 </details>
 
@@ -91,4 +91,4 @@ Not currently.
 
 ## Still stuck?
 
-Ask on the [SourceForge discussion and ticket pages](https://sourceforge.net/projects/unbbayes/support).
+Ask in a [GitHub issue](https://github.com/UnBBayes/unbbayes/issues). The old [SourceForge discussion pages](https://sourceforge.net/p/unbbayes/discussion/) are kept as an archive.
