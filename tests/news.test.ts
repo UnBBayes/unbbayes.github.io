@@ -49,3 +49,30 @@ describe("freshnessLabel", () => {
     expect(freshnessLabel(post, new Date("2027-06-01T00:00:00Z"))).toBe("Latest");
   });
 });
+
+// /news lists release announcements, not weekly notes (UnBBayes/unbbayes#1419); every
+// published post has a card image.
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+
+describe("news page", () => {
+  const page = readFileSync(new URL("../src/pages/news/index.astro", import.meta.url), "utf8");
+  const rssFeed = readFileSync(new URL("../src/pages/news/rss.xml.ts", import.meta.url), "utf8");
+
+  it("is titled News, with no weekly wording", () => {
+    expect(page).toContain("<h1>News</h1>");
+    expect(page + rssFeed).not.toMatch(/This week in UnBBayes|each week|every week|Weekly progress/);
+    expect(rssFeed).toContain('title: "UnBBayes news"');
+  });
+
+  it("gives every published post an image that exists, with alt text", () => {
+    const dir = new URL("../src/content/news/", import.meta.url);
+    for (const f of readdirSync(dir).filter((n) => n.endsWith(".md"))) {
+      const front = readFileSync(new URL(f, dir), "utf8").split("---")[1];
+      if (/^draft: true$/m.test(front)) continue;
+      const image = front.match(/^image: (\S+)$/m)?.[1];
+      expect(image, f).toBeDefined();
+      expect(existsSync(new URL(`../public${image}`, import.meta.url)), f).toBe(true);
+      expect(front, f).toMatch(/^imageAlt: "[^"]+"$/m);
+    }
+  });
+});

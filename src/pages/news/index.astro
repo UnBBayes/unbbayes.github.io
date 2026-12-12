@@ -1,6 +1,7 @@
 ---
 /**
- * /news: the weekly progress notes, newest first (issue #406).
+ * /news: release announcements and other project news, newest first (issue #406 started it as
+ * weekly notes; retitled in UnBBayes/unbbayes#1419).
  */
 import Base from "../../layouts/Base.astro";
 import { getPosts, formatDate } from "../../lib/news";
@@ -8,13 +9,13 @@ import { getPosts, formatDate } from "../../lib/news";
 const posts = await getPosts();
 ---
 
-<Base title="News" description="This week in UnBBayes: what changed, with screenshots, every week.">
+<Base title="News" description="UnBBayes news: release announcements and project updates, with screenshots and what comes next.">
   <section class="section">
     <div class="container narrow">
       <p class="eyebrow">News</p>
-      <h1>This week in UnBBayes</h1>
+      <h1>News</h1>
       <p class="lead">
-        What changed in UnBBayes each week, with screenshots and what comes next.
+        New releases of UnBBayes and other announcements, with screenshots and what comes next.
         Follow along with the <a href="/news/rss.xml">RSS feed</a>.
       </p>
 

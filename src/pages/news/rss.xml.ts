@@ -1,5 +1,5 @@
 /**
- * RSS feed of the weekly posts (issue #406), at /news/rss.xml. Email services such as
+ * RSS feed of the news posts (issue #406; UnBBayes/unbbayes#1419), at /news/rss.xml. Email services such as
  * Buttondown can send each new item to subscribers.
  */
 import rss from "@astrojs/rss";
@@ -11,8 +11,8 @@ export async function GET(context: APIContext) {
   // never include drafts in the feed, even in development
   const posts = publishedNewestFirst(await getCollection("news"));
   return rss({
-    title: "This week in UnBBayes",
-    description: "Weekly progress notes from UnBBayes, the open-source toolkit for Bayesian networks and probabilistic reasoning.",
+    title: "UnBBayes news",
+    description: "Release announcements and news from UnBBayes, the open-source toolkit for Bayesian networks and probabilistic reasoning.",
     site: context.site!,
     items: posts.map((p) => ({
       title: p.data.title,
