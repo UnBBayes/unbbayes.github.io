@@ -18,9 +18,14 @@ const news = defineCollection({
     date: z.coerce.date(),
     /** Issue number from the early weekly series (1, 2, ...); optional, and unused by new posts. */
     issue: z.number().int().positive().optional(),
-    /** Path under /public of the post's lead image, e.g. /news/2026-12-05/editor-light.png. */
-    image: z.string().optional(),
-    imageAlt: z.string().optional(),
+    /**
+     * Path under /public of the post's lead image, e.g. /news/2026-12-05/editor-light.png.
+     * Required: every post has a picture (Rommel, 2026-12-12; UnBBayes/unbbayes#1419), drafts too,
+     * so a post without one fails the build. tests/news.test.ts checks that the file exists.
+     */
+    image: z.string().startsWith("/news/"),
+    /** Alt text for the image: what it shows, for screen readers and when it doesn't load. */
+    imageAlt: z.string().min(1),
     draft: z.boolean().default(false),
   }),
 });

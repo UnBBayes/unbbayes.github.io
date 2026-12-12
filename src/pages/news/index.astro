@@ -24,7 +24,9 @@ const posts = await getPosts();
       <ol class="posts">
         {posts.map((p) => (
           <li>
-            <a class="card post" href={`/news/${p.id}`}>
+            {/* Safety net: the schema requires a picture, but a card without one still gets one full-width
+                column instead of text squeezed into the image column (#1419). */}
+            <a class:list={["card post", { "post--text": !p.data.image }]} href={`/news/${p.id}`}>
               {p.data.image && <img src={p.data.image} alt={p.data.imageAlt ?? ""} loading="lazy" />}
               <div>
                 <p class="meta">
@@ -48,6 +50,7 @@ const posts = await getPosts();
   .posts { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.25rem; }
   .post { display: grid; grid-template-columns: 220px 1fr; gap: 1.25rem; align-items: start; text-decoration: none; color: inherit; }
   .post img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 10px; border: 1px solid var(--border); }
+  .post--text { grid-template-columns: 1fr; }
   .post h2 { font-size: 1.35rem; margin: 0.2rem 0 0.4rem; }
   .meta { font-size: 0.875rem; color: var(--text-muted); margin: 0; }
   .draft { color: var(--evidence); font-weight: 600; }
