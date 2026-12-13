@@ -2,8 +2,9 @@
  * Entry page for returning SourceForge users (issue UnBBayes/unbbayes#1302).
  *
  * The page exists, puts the browser demo (web.unbbayes.org) before the GitHub releases in both
- * languages, uses the published values of the #741 base-rate example, links the same run through
- * MCP, and carries the Portuguese section.
+ * languages, uses the published values of the #741 base-rate example, and carries the Portuguese
+ * section. It names no unpublished release: the MCP demo lines stay out until mcp-v1.0.0 is
+ * published (the release-reference rule), so the test checks that the page does not mention MCP.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -44,11 +45,9 @@ describe("from-sourceforge page", () => {
     expect(en).toContain("not a diagnosis");
   });
 
-  it("links the same run through the MCP server", () => {
-    expect(en).toContain("href={MCP_EN}");
-    expect(pt).toContain("href={MCP_PT}");
-    expect(page).toContain("https://unbbayes.org/unbbayes/developer/mcp-demo-medical/");
-    expect(page).toContain("https://unbbayes.org/unbbayes/pt/demo-medico/");
+  it("names no unpublished release: no MCP demo link before mcp-v1.0.0 is published", () => {
+    // Rule: any reference to a new release ships with it. Add the MCP lines back after publishing.
+    expect(page).not.toMatch(/MCP|mcp-demo|demo-medico/);
   });
 
   it("has the Portuguese section, marked as Portuguese and linked from the top", () => {
