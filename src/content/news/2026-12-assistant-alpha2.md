@@ -36,7 +36,7 @@ This is still an alpha: the assistant's words can be wrong. Final releases keep 
 - **Faster local models.** **Model thinking** in **Settings** can turn a model's thinking off. With qwen3 on
   Ollama, answers come in about 1 s instead of 14 s, at some cost on harder questions.
 - **Steadier undo.** Undo and Redo are exact for removing a node or link and for tables and states, and an old
-  card whose window is compiled says to switch to edit mode instead of failing.
+  card whose window is compiled says to switch to edit mode instead of a misleading message.
 
 <div class="pair">
   <figure>
@@ -53,8 +53,8 @@ This is still an alpha: the assistant's words can be wrong. Final releases keep 
 
 ## How well it works
 
-All [41 graded tasks](https://unbbayes.org/unbbayes/developer/assistant-evaluation/) were run three times on the
-release commit. Two free models that run on a laptop pass most of them: qwen3.5:9b passes 36 to 37 of 41, and
+All [41 graded tasks](https://unbbayes.org/unbbayes/developer/assistant-evaluation/) were run three times on main
+before the last card-text fix, which the model never sees. Two free models, run on an Apple-silicon Mac, pass most of them: qwen3.5:9b passes 36 to 37 of 41, and
 nemotron 34 to 37. Building a whole network is still the hardest part for small models.
 
 ## Try it
