@@ -21,6 +21,9 @@ import Base from "../layouts/Base.astro";
 const WEB = "https://web.unbbayes.org";
 /** The current releases. */
 const RELEASES = "https://github.com/UnBBayes/unbbayes/releases";
+/** The same base-rate run through the MCP server, in the docs (EN and PT). */
+const MCP_EN = "https://unbbayes.org/unbbayes/developer/mcp-demo-medical/";
+const MCP_PT = "https://unbbayes.org/unbbayes/pt/demo-medico/";
 /** A new GitHub issue for telling us how UnBBayes is used. */
 const USE_CASE = "https://github.com/UnBBayes/unbbayes/issues/new?title=Use%20case%3A%20";
 ---
@@ -80,6 +83,10 @@ const USE_CASE = "https://github.com/UnBBayes/unbbayes/issues/new?title=Use%20ca
           keep private models on your own computer.
         </p>
         <a class="btn btn--primary" href={WEB}>Open UnBBayes Web</a>
+        <p class="muted small">
+          The same question through the MCP server, where a model builds the network and quotes what
+          UnBBayes computes, with every source: <a href={MCP_EN}>MCP demo: medical base rates</a>.
+        </p>
       </div>
 
       <div class="card step">
@@ -153,6 +160,10 @@ const USE_CASE = "https://github.com/UnBBayes/unbbayes/issues/new?title=Use%20ca
           link de uma rede, então mantenha modelos privados no seu computador.
         </p>
         <a class="btn btn--primary" href={WEB}>Abrir o UnBBayes Web</a>
+        <p class="muted small">
+          A mesma pergunta pelo servidor MCP, em que um modelo monta a rede e cita o que o UnBBayes
+          calcula, com cada fonte: <a href={MCP_PT}>demonstração MCP: taxas de base em medicina</a>.
+        </p>
       </div>
 
       <div class="card step">
