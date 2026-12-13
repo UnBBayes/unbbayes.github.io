@@ -3,7 +3,7 @@ title: "UnBBayes Assistant alpha 2: steadier cards, more tools"
 summary: "The assistant's second alpha gives the model the editor's new tools, opens a new window for a new network, puts its answer after the cards every time, and adds a setting that makes local models faster."
 date: 2026-12-21
 image: /news/2026-12-assistant-alpha2/assistant-new-tools-light.png
-imageAlt: "The UnBBayes Assistant beside asia.net, after colouring the lung cancer node and moving it, with one Undo for both"
+imageAlt: "The UnBBayes Assistant beside asia.net, after moving the lung cancer node 150 pixels to the right, with an Undo"
 draft: true
 ---
 
@@ -19,16 +19,16 @@ download.
 This is still an alpha: the assistant's words can be wrong. Final releases keep it hidden until you turn it on (see Try it).
 
 <figure class="wide">
-    <img class="only-light" src="/news/2026-12-assistant-alpha2/assistant-new-tools-light.png" width="2720" height="1536" alt="The assistant beside asia.net: asked to colour the lung cancer node red and move it 150 pixels to the right, it shows one card, Coloured node L and Moved node L, with one Undo" />
+    <img class="only-light" src="/news/2026-12-assistant-alpha2/assistant-new-tools-light.png" width="2720" height="1536" alt="The assistant beside asia.net: asked to move the lung cancer node 150 pixels to the right, it shows a card, Moved node L, with Undo, then says where the node went" />
     <img class="only-dark" src="/news/2026-12-assistant-alpha2/assistant-new-tools-dark.png" width="2720" height="1536" alt="The same, in the dark theme" />
-    <figcaption>New tools for the model: it colours a node and moves it, and the card says so in plain words, with one <strong>Undo</strong> for both.</figcaption>
+    <figcaption>New tools for the model: it moves a node, and the card says what changed, with an <strong>Undo</strong>.</figcaption>
 </figure>
 
 ## What's new
 
 - **More tools.** The model can now move a node, colour it, mark explanation nodes, group nodes in folders, rename
   the network, and fill in a table from counts. It can also read the junction tree, compare several what-ifs in one
-  call, and evaluate a network. Each change has a card in plain words and an **Undo**.
+  call, and evaluate a network. Each change has a card and an **Undo**.
 - **A new network gets a new window.** Ask "open a new network" or "start over with a different one", and the
   assistant opens an empty network in a new window and builds there. The network you had open stays as it was,
   with its undo history.
@@ -53,8 +53,8 @@ This is still an alpha: the assistant's words can be wrong. Final releases keep 
 
 ## How well it works
 
-All [41 graded tasks](https://unbbayes.org/unbbayes/developer/assistant-evaluation/) were run three times on main
-before the last card-text fix, which the model never sees. Two free models, run on an Apple-silicon Mac, pass most of them: qwen3.5:9b passes 36 to 37 of 41, and
+All [41 graded tasks](https://unbbayes.org/unbbayes/developer/assistant-evaluation/) were run three times on
+the code in this release. Two free models, run on an Apple-silicon Mac, pass most of them: qwen3.5:9b passes 36 to 37 of 41, and
 nemotron 34 to 37. Building a whole network is still the hardest part for small models.
 
 ## Try it
@@ -71,6 +71,8 @@ nemotron 34 to 37. Building a whole network is still the hardest part for small 
 
 ## Known limits
 
+- The cards of some of the new edit tools, such as colouring a node, show the tool's raw arguments instead of
+  words. The edit is right and **Undo** works; plain words come with the next UnBBayes release.
 - Small local models still fail some build tasks, for example by passing an argument a tool doesn't take.
 - When a model's tool call is malformed, Ollama can answer with an error that ends the turn.
 - Not yet: learning from data with a guide, and influence diagrams and MEBN in "show in window".
