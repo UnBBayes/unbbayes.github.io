@@ -61,8 +61,8 @@ nemotron 34 to 37. Building a whole network is still the hardest part for small 
 
 1. [Download UnBBayes 4.49.0](https://github.com/UnBBayes/unbbayes/releases/tag/v4.49.0) (needs Java 21) and unzip
    it. Final releases keep the assistant hidden while it is an alpha, so start UnBBayes with it turned on:
-   `JAVA_OPTS=-Dunbbayes.assistant=true ./unbbayes.sh` (on Windows, `set JAVA_OPTS=-Dunbbayes.assistant=true`, then
-   `unbbayes.bat`). <!-- DECISION (Rommel, #1505): ship alpha 2 this way, or as its own 4.49.0-alpha2 build that
+   `JAVA_OPTS=-Dunbbayes.assistant=true ./unbbayes.sh` (on Windows, in the UnBBayes folder:
+   `java -Dunbbayes.assistant=true -jar unbbayes-4.49.0.jar`). <!-- DECISION (Rommel, #1505): ship alpha 2 this way, or as its own 4.49.0-alpha2 build that
    shows it without the switch, as alpha 1 did. Rewrite this step to match. -->
 2. **Pick a model.** For a free and private one, install [Ollama](https://ollama.com) and run
    `ollama pull qwen3.5:9b`. Or choose a hosted one in the panel. Keys stay on your computer.
