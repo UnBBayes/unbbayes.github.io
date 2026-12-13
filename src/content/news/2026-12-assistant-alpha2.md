@@ -16,7 +16,7 @@ your window: every number comes from UnBBayes, and each change has an **Undo**. 
 editor's tools and makes what it shows steadier, and it comes with the [UnBBayes 4.49.0](https://github.com/UnBBayes/unbbayes/releases/tag/v4.49.0)
 download.
 
-This is still an alpha: the assistant's words can be wrong. It is shown in development and alpha builds.
+This is still an alpha: the assistant's words can be wrong. Final releases keep it hidden until you turn it on (see Try it).
 
 <figure class="wide">
     <img class="only-light" src="/news/2026-12-assistant-alpha2/assistant-new-tools-light.png" width="2720" height="1536" alt="The assistant beside asia.net: asked to colour the lung cancer node red and move it 150 pixels to the right, it shows one card, Coloured node L and Moved node L, with one Undo" />
@@ -59,9 +59,11 @@ nemotron 34 to 37. Building a whole network is still the hardest part for small 
 
 ## Try it
 
-1. [Download UnBBayes 4.49.0](https://github.com/UnBBayes/unbbayes/releases/tag/v4.49.0) (needs Java 21), unzip it
-   and run `./unbbayes.sh` (`unbbayes.bat` on Windows). <!-- check at step 3: the bundle shows the assistant, or
-   say to start it with -Dunbbayes.assistant=true -->
+1. [Download UnBBayes 4.49.0](https://github.com/UnBBayes/unbbayes/releases/tag/v4.49.0) (needs Java 21) and unzip
+   it. Final releases keep the assistant hidden while it is an alpha, so start UnBBayes with it turned on:
+   `JAVA_OPTS=-Dunbbayes.assistant=true ./unbbayes.sh` (on Windows, `set JAVA_OPTS=-Dunbbayes.assistant=true`, then
+   `unbbayes.bat`). <!-- DECISION (Rommel, #1505): ship alpha 2 this way, or as its own 4.49.0-alpha2 build that
+   shows it without the switch, as alpha 1 did. Rewrite this step to match. -->
 2. **Pick a model.** For a free and private one, install [Ollama](https://ollama.com) and run
    `ollama pull qwen3.5:9b`. Or choose a hosted one in the panel. Keys stay on your computer.
 3. Follow the tutorial [Build and learn with the assistant](https://unbbayes.org/unbbayes/tutorials/assistant/)
