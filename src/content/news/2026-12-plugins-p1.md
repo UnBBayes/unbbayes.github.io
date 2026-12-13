@@ -3,7 +3,7 @@ title: "Plug-ins for 4.49.0: safer PRM, cleaner PR-OWL 2 examples, repeatable SB
 summary: "PRM (RU) 0.2.5 closes SQL injection and old-driver CVEs, the PR-OWL 2 Protégé examples say which file to open, and SBN 0.2.0 can be seeded from code."
 date: 2026-12-14
 image: /news/2026-12-plugins-p1/prm-source-light.png
-imageAlt: "The PRM (RU) New data source dialog in UnBBayes, with the JDBC URL of the BloodType example and no user or password"
+imageAlt: "The PRM (RU) New data source dialog with the default MySQL URL, its user and password empty"
 draft: true
 ---
 
@@ -16,7 +16,7 @@ draft: true
 UnBBayes 4.49.0, and their ZIPs are on the release page.
 
 <figure class="wide">
-    <img class="only-light" src="/news/2026-12-plugins-p1/prm-source-light.png" width="1200" height="732" alt="The PRM (RU) New data source dialog with the JDBC URL of the BloodType example" />
+    <img class="only-light" src="/news/2026-12-plugins-p1/prm-source-light.png" width="1200" height="732" alt="The PRM (RU) New data source dialog with the default MySQL URL, its user and password empty" />
     <img class="only-dark" src="/news/2026-12-plugins-p1/prm-source-dark.png" width="1200" height="732" alt="The same dialog in the dark theme" />
     <figcaption>PRM (RU) 0.2.5: the New data source dialog no longer starts with a database user and password.</figcaption>
 </figure>
