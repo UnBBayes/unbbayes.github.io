@@ -1,6 +1,6 @@
 ---
-title: "Plug-ins for 4.49.0: safer PRM, cleaner PR-OWL 2 examples, repeatable SBN"
-summary: "PRM (RU) 0.2.5 closes SQL injection and old-driver CVEs, the PR-OWL 2 Protégé examples say which file to open, and SBN 0.2.0 can be seeded from code."
+title: "Plug-ins for 4.49.0: safer PRM, cleaner PR-OWL 2 examples"
+summary: "PRM (RU) 0.2.5 closes SQL injection and old-driver CVEs, and the PR-OWL 2 Protégé examples now say which file to open."
 date: 2026-12-14
 image: /news/2026-12-plugins-p1/prm-source-light.png
 imageAlt: "The PRM (RU) New data source dialog with the default MySQL URL, its user and password empty"
@@ -9,11 +9,12 @@ draft: true
 
 <!-- DRAFT for plugins-p1 (UnBBayes/unbbayes#1504). It ships with the Core 4.49.0 bundle (step 3 of the
      three-step cut): merge only after that release is published and its docs are live. Rommel publishes:
-     set `date`, `draft: false`. Nothing here is live until this PR is merged. -->
+     set `date`, `draft: false`. Nothing here is live until this PR is merged.
+     OPTION (b) DRAFT: P1 without SBN (SBN 0.2.0 moves to plugins-p2, after Learning reaches Maven Central, #1482). -->
 
-**Three plug-ins get a new version for UnBBayes 4.49.0.** PRM (RU) 0.2.5 is a security update; PR-OWL 2
-(Protégé) 1.2.13 cleans up its examples; SBN 0.2.0 gives repeatable results from code. They come inside
-UnBBayes 4.49.0, and their ZIPs are on the release page.
+**Two plug-ins get a new version for UnBBayes 4.49.0.** PRM (RU) 0.2.5 is a security update, and PR-OWL 2
+(Protégé) 1.2.13 cleans up its examples. They come inside UnBBayes 4.49.0, and their ZIPs are on the
+release page.
 
 <figure class="wide">
     <img class="only-light" src="/news/2026-12-plugins-p1/prm-source-light.png" width="1200" height="732" alt="The PRM (RU) New data source dialog with the default MySQL URL, its user and password empty" />
@@ -44,20 +45,11 @@ now has a `README.txt` that says which `.ubf` file to open.
     <figcaption>The Vehicle Identification example, opened with the Protégé plug-in's reader and queried.</figcaption>
 </figure>
 
-## SBN 0.2.0: the same numbers every time, from code
-
-Monte-Carlo SBN samples at random, so its results change a little on every run. From code you can now
-fix the seed with `setSeed` and choose the number of samples with `setMaxIterations`. The same network with
-the same evidence then gives the same numbers every time. The window has no setting for these yet.
-
-The [SBN tutorial](https://unbbayes.org/unbbayes/tutorials/sbn/) also matches the program again: File > Open
-asks only which reader to use.
-
 ## Try it
 
 Download the core ZIP of UnBBayes 4.49.0 and the plug-in's ZIP from the release page, then unzip the plug-in
 into `plugins/`, as the [install page](https://unbbayes.org/unbbayes/get-started/install/) says. The PR-OWL 2
-(Protégé) plug-in also needs the MEBN plug-in, and SBN needs the Learning plug-in.
+(Protégé) plug-in also needs the MEBN plug-in.
 
 <aside class="card next" aria-labelledby="next-title">
   <p class="eyebrow" id="next-title">Where to go next</p>
@@ -66,8 +58,6 @@ into `plugins/`, as the [install page](https://unbbayes.org/unbbayes/get-started
     <dd>Connect PRM (RU) to the BloodType example database and draw its dependencies.</dd>
     <dt><a href="https://unbbayes.org/unbbayes/tutorials/prowl2/">PR-OWL 2 tutorial</a> · <a href="https://unbbayes.org/unbbayes/pt/prowl2/">português</a></dt>
     <dd>Open an OWL 2 ontology in the MEBN editor, with the Protégé reasoners.</dd>
-    <dt><a href="https://unbbayes.org/unbbayes/tutorials/sbn-api/#repeatable-results">SBN from Java</a></dt>
-    <dd>Seed Monte-Carlo SBN and get repeatable results.</dd>
     <dt><a href="https://github.com/UnBBayes/unbbayes/releases/tag/plugins-v4.49.0-p1">Release page</a></dt>
     <dd>The plug-in ZIPs, their notes and their SHA-256 checksums.</dd>
     <dt><a href="https://github.com/UnBBayes/unbbayes/issues">Issues</a></dt>
