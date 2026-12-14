@@ -25,27 +25,27 @@ tell where a copy came from and whether you may share it. The UnBBayes documenta
 
 | Model | Domain | Size (nodes / arcs) | From |
 |---|---|---|---|
-| Asia (chest clinic) | Medicine, teaching | 8 / 8 | Lauritzen & Spiegelhalter 1988 |
-| ALARM | Patient monitoring | 37 / 46 | Beinlich et al. 1989 |
-| Sachs | Protein signalling | 11 / 17 | Sachs et al. 2005 |
-| CHILD | Neonatal diagnosis | 20 / 25 | Spiegelhalter & Cowell 1992 |
-| Exam grade | Teaching | 8 nodes | Darwiche 2009, Figure 1.3 |
-| Cancer | Teaching | 5 / 4 | Korb & Nicholson 2010 |
-| Earthquake | Teaching | 5 / 4 | Korb & Nicholson 2010 |
-| Coastal maritime delays after an earthquake | Transport risk | 40 nodes | Goerlandt & Islam 2021 (bnRep) |
-| Maritime transport accidents | Transport risk | 17 nodes | Fan et al. 2020 (bnRep) |
-| HEPAR II | Liver disorders | 70 / 123 | Oniśko 2003 |
-| Pathfinder | Lymph-node pathology | 109 / 195 | Heckerman et al. 1992 |
-| Mildew | Agriculture | 35 / 46 | Jensen & Jensen 1996 |
-| Hailfinder | Weather forecasting | 56 / 66 | Abramson et al. 1996 |
-| Survey | Transport choice, teaching | 6 / 6 | Scutari & Denis 2021 |
-| Insurance | Car-insurance risk | 27 / 52 | Binder et al. 1997 |
-| Water | Wastewater treatment | 32 / 66 | Jensen et al. 1989 |
-| ANDES | Physics tutoring | 223 / 338 | Conati et al. 1997 |
-| Barley | Agriculture (desktop only) | 48 / 84 | Kristensen, Rasmussen and others |
-| Estuary ecological health | Environment | 30 nodes | Zeldis & Plew 2022 (bnRep) |
+| [Asia (chest clinic)](https://www.bnlearn.com/bnrepository/discrete-small.html#asia) | Medicine, teaching | 8 / 8 | Lauritzen & Spiegelhalter 1988 |
+| [ALARM](https://www.bnlearn.com/bnrepository/discrete-medium.html#alarm) | Patient monitoring | 37 / 46 | Beinlich et al. 1989 |
+| [Sachs](https://www.bnlearn.com/bnrepository/discrete-small.html#sachs) | Protein signalling | 11 / 17 | Sachs et al. 2005 |
+| [CHILD](https://www.bnlearn.com/bnrepository/discrete-medium.html#child) | Neonatal diagnosis | 20 / 25 | Spiegelhalter & Cowell 1992 |
+| [Exam grade](https://doi.org/10.1017/CBO9780511811357) | Teaching | 8 nodes | Darwiche 2009, Figure 1.3 |
+| [Cancer](https://doi.org/10.1201/b10391) | Teaching | 5 / 4 | Korb & Nicholson 2010 |
+| [Earthquake](https://doi.org/10.1201/b10391) | Teaching | 5 / 4 | Korb & Nicholson 2010 |
+| [Coastal maritime delays after an earthquake](https://github.com/manueleleonelli/bnRep/blob/master/man/earthquake.Rd) | Transport risk | 40 nodes | Goerlandt & Islam 2021 (bnRep) |
+| [Maritime transport accidents](https://github.com/manueleleonelli/bnRep/blob/master/man/accidents.Rd) | Transport risk | 17 nodes | Fan et al. 2020 (bnRep) |
+| [HEPAR II](https://www.bnlearn.com/bnrepository/discrete-large.html#hepar2) | Liver disorders | 70 / 123 | Oniśko 2003 |
+| [Pathfinder](https://www.bnlearn.com/bnrepository/discrete-verylarge.html#pathfinder) | Lymph-node pathology | 109 / 195 | Heckerman et al. 1992 |
+| [Mildew](https://www.bnlearn.com/bnrepository/discrete-medium.html#mildew) | Agriculture | 35 / 46 | Jensen & Jensen 1996 |
+| [Hailfinder](https://www.bnlearn.com/bnrepository/discrete-large.html#hailfinder) | Weather forecasting | 56 / 66 | Abramson et al. 1996 |
+| [Survey](https://www.bnlearn.com/bnrepository/discrete-small.html#survey) | Transport choice, teaching | 6 / 6 | Scutari & Denis 2021 |
+| [Insurance](https://www.bnlearn.com/bnrepository/discrete-medium.html#insurance) | Car-insurance risk | 27 / 52 | Binder et al. 1997 |
+| [Water](https://www.bnlearn.com/bnrepository/discrete-medium.html#water) | Wastewater treatment | 32 / 66 | Jensen et al. 1989 |
+| [ANDES](https://www.bnlearn.com/bnrepository/discrete-verylarge.html#andes) | Physics tutoring | 223 / 338 | Conati et al. 1997 |
+| [Barley](https://www.bnlearn.com/bnrepository/discrete-medium.html#barley) | Agriculture (desktop only) | 48 / 84 | Kristensen, Rasmussen and others |
+| [Estuary ecological health](https://github.com/manueleleonelli/bnRep/blob/master/man/estuary.Rd) | Environment | 30 nodes | Zeldis & Plew 2022 (bnRep) |
 
-On the gallery page, each entry also gives a full citation with its DOI where there is one, and a paragraph
+Each model's name links to where it's published. On the gallery page, each entry also gives a full citation with its DOI where there is one, and a paragraph
 on what it's good for: explaining away in Asia, expert elicitation in Hailfinder, and in Barley how
 exact inference gets expensive.
 
@@ -65,3 +65,13 @@ only. Pathfinder hit a bug in the `.net` reader, with numbers like `0.000e+00`, 
 with reference marginals computed with pgmpy 1.1.2, and for Asia and Cancer with a calculation by hand.
 
 The list is the first step towards a gallery inside UnBBayes. Which models it can include depends on their licences.
+
+## Coming next
+
+The next gallery release ([#1803](https://github.com/UnBBayes/unbbayes/issues/1803)) plans four things:
+- a source link on every gallery entry inside UnBBayes (the documentation list has them already);
+- download buttons for the models we may share;
+- **Get all gallery models**, which puts them in the desktop's examples folder;
+- **Open from URL**, with a ready-made picker of gallery models, on the desktop and the web.
+
+None of this is in a release yet, and which models can be downloaded depends on their licences.
