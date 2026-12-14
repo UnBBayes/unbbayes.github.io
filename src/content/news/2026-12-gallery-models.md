@@ -16,8 +16,8 @@ tell where a copy came from and whether you may share it. The UnBBayes documenta
 [Portuguese](https://unbbayes.org/unbbayes/pt/galeria/)) that answers both questions for nineteen of them.
 
 <figure class="wide">
-    <img class="only-light" src="/news/2026-12-gallery-models/asia-light.png" width="2400" height="1464" alt="The chest clinic network in UnBBayes Desktop: X-ray and smoking observed as yes, lung cancer at 64.6%" />
-    <img class="only-dark" src="/news/2026-12-gallery-models/asia-dark.png" width="2400" height="1464" alt="The same view in the dark theme" />
+    <img class="only-light" src="/news/2026-12-gallery-models/asia-light.png" width="1200" height="732" alt="The chest clinic network in UnBBayes Desktop: X-ray and smoking observed as yes, lung cancer at 64.6%" />
+    <img class="only-dark" src="/news/2026-12-gallery-models/asia-dark.png" width="1200" height="732" alt="The same view in the dark theme" />
     <figcaption>Asia, the first stop in the gallery: a positive X-ray and a smoker. Lung cancer rises to 64.6%.</figcaption>
 </figure>
 
@@ -42,8 +42,8 @@ ALARM in `examples/`, as it has for years.
 
 ## Checked against UnBBayes
 
-We opened the networks in UnBBayes and queried them. Fourteen of the sixteen files we tried give
-exact marginals. Barley is too big for the web version's query limit, so it's listed as desktop
+We opened the networks in UnBBayes and queried them. All but two of the bnlearn files we tried
+give exact marginals. Barley is too big for the web version's query limit, so it's listed as desktop
 only. Pathfinder hit a bug in the `.net` reader, with numbers like `0.000e+00`, which is
 [being fixed](https://github.com/UnBBayes/unbbayes/issues/1684). Tests compare UnBBayes's answers
 with reference marginals computed with pgmpy 1.1.2, and for Asia and Cancer with a calculation by hand.
