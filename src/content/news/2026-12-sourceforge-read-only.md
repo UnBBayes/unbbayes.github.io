@@ -9,7 +9,7 @@ imageAlt: "The UnBBayes Downloads page: the latest release on GitHub, how to che
 draft: true
 ---
 
-For twenty years UnBBayes lived on SourceForge: its code, its downloads, its bug tracker and its
+For more than twenty years, since 2002, UnBBayes lived on SourceForge: its code, its downloads, its bug tracker and its
 forums. **All of that is on GitHub now**, at [UnBBayes/unbbayes](https://github.com/UnBBayes/unbbayes).
 The SourceForge project stays online, read-only, so old links keep working.
 
