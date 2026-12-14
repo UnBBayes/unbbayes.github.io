@@ -6,7 +6,7 @@ image: /news/2026-12-gallery-models/asia-light.png
 imageAlt: "The chest clinic (Asia) network in UnBBayes Desktop, with X-ray and smoking observed as yes and every node's beliefs updated"
 # Ships with Core 4.49.0 (Rommel: "galery approved, ship"): the gallery pages deploy with
 # docs-v4.49.0 (UnBBayes/unbbayes#1849). Set draft: false in the step-3 publish, after that deploy.
-draft: true
+draft: false
 ---
 
 Most people meet Bayesian networks through a handful of classics: the chest clinic, ALARM, the
