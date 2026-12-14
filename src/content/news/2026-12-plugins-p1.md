@@ -12,9 +12,9 @@ draft: false
      set `date`, `draft: false`. Nothing here is live until this PR is merged.
      OPTION (b) DRAFT: P1 without SBN (SBN 0.2.0 moves to plugins-p2, after Learning reaches Maven Central, #1482). -->
 
-**Two plug-ins get a new version for UnBBayes 4.49.0.** PRM (RU) 0.2.5 is a security update, and PR-OWL 2
-(Protégé) 1.2.13 cleans up its examples. They come inside UnBBayes 4.49.0, and their ZIPs are on the
-release page.
+**Three plug-ins get a new version for UnBBayes 4.49.0.** PRM (RU) 0.2.5 is a security update, PR-OWL 2
+(Protégé) 1.2.13 cleans up its examples, and MEBN 1.20.20 is rebuilt on the 4.49.0 core with no visible
+change. They come inside UnBBayes 4.49.0, and their ZIPs are on the release page.
 
 <figure class="wide">
     <img class="only-light" src="/news/2026-12-plugins-p1/prm-source-light.png" width="1200" height="732" alt="The PRM (RU) New data source dialog with the default MySQL URL, its user and password empty" />
