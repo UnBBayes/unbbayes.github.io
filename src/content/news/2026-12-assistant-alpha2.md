@@ -1,7 +1,7 @@
 ---
 title: "UnBBayes Assistant alpha 2: steadier cards, more tools"
 summary: "The assistant's second alpha gives the model the editor's new tools, opens a new window for a new network, puts its answer after the cards every time, and adds a setting that makes local models faster."
-date: 2026-12-21
+date: 2026-12-14 # TO BE SET AT PUBLISH: the publishing day (must be the newest post)
 image: /news/2026-12-assistant-alpha2/assistant-new-tools-light.png
 imageAlt: "The UnBBayes Assistant beside asia.net, after moving the lung cancer node 150 pixels to the right, with an Undo"
 draft: true
@@ -19,8 +19,8 @@ download.
 This is still an alpha: the assistant's words can be wrong. Final releases keep it hidden until you turn it on (see Try it).
 
 <figure class="wide">
-    <img class="only-light" src="/news/2026-12-assistant-alpha2/assistant-new-tools-light.png" width="2720" height="1536" alt="The assistant beside asia.net: asked to move the lung cancer node 150 pixels to the right, it shows a card, Moved node L, with Undo, then says where the node went" />
-    <img class="only-dark" src="/news/2026-12-assistant-alpha2/assistant-new-tools-dark.png" width="2720" height="1536" alt="The same, in the dark theme" />
+    <img class="only-light" src="/news/2026-12-assistant-alpha2/assistant-new-tools-light.png" width="1360" height="768" alt="The assistant beside asia.net: asked to move the lung cancer node 150 pixels to the right, it shows a card, Moved node L, with Undo, then says where the node went" />
+    <img class="only-dark" src="/news/2026-12-assistant-alpha2/assistant-new-tools-dark.png" width="1360" height="768" alt="The same, in the dark theme" />
     <figcaption>New tools for the model: it moves a node, and the card says what changed, with an <strong>Undo</strong>.</figcaption>
 </figure>
 
@@ -40,13 +40,13 @@ This is still an alpha: the assistant's words can be wrong. Final releases keep 
 
 <div class="pair">
   <figure>
-    <img class="only-light" src="/news/2026-12-assistant-alpha2/assistant-new-window-light.png" alt="Asked to open a new network and build a rain and wet-grass model, the assistant opened New BN in a new window over Chest-clinic and built two nodes and a link, each with Undo" />
-    <img class="only-dark" src="/news/2026-12-assistant-alpha2/assistant-new-window-dark.png" alt="The same, in the dark theme" />
+    <img class="only-light" src="/news/2026-12-assistant-alpha2/assistant-new-window-light.png" width="1360" height="768" alt="Asked to open a new network and build a rain and wet-grass model, the assistant opened New BN in a new window over Chest-clinic and built two nodes and a link, each with Undo" />
+    <img class="only-dark" src="/news/2026-12-assistant-alpha2/assistant-new-window-dark.png" width="1360" height="768" alt="The same, in the dark theme" />
     <figcaption>"Open a new network" opens a new window. Chest-clinic, behind it, is untouched. A number the model made up is flagged in red.</figcaption>
   </figure>
   <figure>
-    <img class="only-light" src="/news/2026-12-assistant-alpha2/assistant-show-light.png" alt="The assistant set X = yes in the window: lung cancer 48.9 %, then its answer under the card" />
-    <img class="only-dark" src="/news/2026-12-assistant-alpha2/assistant-show-dark.png" alt="The same, in the dark theme" />
+    <img class="only-light" src="/news/2026-12-assistant-alpha2/assistant-show-light.png" width="1360" height="768" alt="The assistant set X = yes in the window: lung cancer 48.9 %, then its answer under the card" />
+    <img class="only-dark" src="/news/2026-12-assistant-alpha2/assistant-show-dark.png" width="1360" height="768" alt="The same, in the dark theme" />
     <figcaption>Evidence shown in your window first, then the answer: P(lung cancer | abnormal X-ray) = 48.9 %, from UnBBayes.</figcaption>
   </figure>
 </div>
@@ -54,7 +54,7 @@ This is still an alpha: the assistant's words can be wrong. Final releases keep 
 ## How well it works
 
 All [41 graded tasks](https://unbbayes.org/unbbayes/developer/assistant-evaluation/) were run three times on
-the code in this release. Two free models, run on an Apple-silicon Mac, pass most of them: qwen3.5:9b passes 36 to 37 of 41, and
+main just before the release (the only later change is card text the model never sees). Two free models, run on an Apple-silicon Mac, pass most of them: qwen3.5:9b passes 36 to 37 of 41, and
 nemotron 34 to 37. Building a whole network is still the hardest part for small models.
 
 ## Try it
