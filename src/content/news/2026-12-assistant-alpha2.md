@@ -1,10 +1,10 @@
 ---
 title: "UnBBayes Assistant alpha 2: steadier cards, more tools"
 summary: "The assistant's second alpha gives the model the editor's new tools, opens a new window for a new network, puts its answer after the cards every time, and adds a setting that makes local models faster."
-date: 2026-12-14 # TO BE SET AT PUBLISH: the publishing day (must be the newest post)
+date: 2026-12-14
 image: /news/2026-12-assistant-alpha2/assistant-new-tools-light.png
 imageAlt: "The UnBBayes Assistant beside asia.net, after moving the lung cancer node 150 pixels to the right, with an Undo"
-draft: true
+draft: false
 ---
 
 <!-- Draft for Assistant alpha 2 (UnBBayes/unbbayes#1505), from the kit's CHANGELOG.md. Pictures are real
