@@ -23,13 +23,29 @@ tell where a copy came from and whether you may share it. The UnBBayes documenta
 
 ## What's on the list
 
-- **Classics:** Asia, ALARM, Sachs and CHILD.
-- **Textbook examples:** Darwiche's exam grade, and Korb & Nicholson's cancer and earthquake.
-- **Medicine:** HEPAR II and Pathfinder.
-- **Environment and engineering:** Mildew, Hailfinder, Water, Barley, and two maritime risk models and an estuary health model from the bnRep collection.
-- **More classics:** Survey, Insurance and ANDES.
+| Model | Domain | Size (nodes / arcs) | From |
+|---|---|---|---|
+| Asia (chest clinic) | Medicine, teaching | 8 / 8 | Lauritzen & Spiegelhalter 1988 |
+| ALARM | Patient monitoring | 37 / 46 | Beinlich et al. 1989 |
+| Sachs | Protein signalling | 11 / 17 | Sachs et al. 2005 |
+| CHILD | Neonatal diagnosis | 20 / 25 | Spiegelhalter & Cowell 1992 |
+| Exam grade | Teaching | 8 nodes | Darwiche 2009, Figure 1.3 |
+| Cancer | Teaching | 5 / 4 | Korb & Nicholson 2010 |
+| Earthquake | Teaching | 5 / 4 | Korb & Nicholson 2010 |
+| Coastal maritime delays after an earthquake | Transport risk | 40 nodes | Goerlandt & Islam 2021 (bnRep) |
+| Maritime transport accidents | Transport risk | 17 nodes | Fan et al. 2020 (bnRep) |
+| HEPAR II | Liver disorders | 70 / 123 | Oniśko 2003 |
+| Pathfinder | Lymph-node pathology | 109 / 195 | Heckerman et al. 1992 |
+| Mildew | Agriculture | 35 / 46 | Jensen & Jensen 1996 |
+| Hailfinder | Weather forecasting | 56 / 66 | Abramson et al. 1996 |
+| Survey | Transport choice, teaching | 6 / 6 | Scutari & Denis 2021 |
+| Insurance | Car-insurance risk | 27 / 52 | Binder et al. 1997 |
+| Water | Wastewater treatment | 32 / 66 | Jensen et al. 1989 |
+| ANDES | Physics tutoring | 223 / 338 | Conati et al. 1997 |
+| Barley | Agriculture (desktop only) | 48 / 84 | Kristensen, Rasmussen and others |
+| Estuary ecological health | Environment | 30 nodes | Zeldis & Plew 2022 (bnRep) |
 
-Each entry gives the model's size, a full citation with its DOI where there is one, and a paragraph
+On the gallery page, each entry also gives a full citation with its DOI where there is one, and a paragraph
 on what it's good for: explaining away in Asia, expert elicitation in Hailfinder, and in Barley how
 exact inference gets expensive.
 
