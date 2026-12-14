@@ -7,10 +7,6 @@ imageAlt: "The UnBBayes Assistant beside asia.net, after moving the lung cancer 
 draft: false
 ---
 
-<!-- Draft for Assistant alpha 2 (UnBBayes/unbbayes#1505), from the kit's CHANGELOG.md. Pictures are real
-     runs with qwen3.5:9b on Ollama, painted with printAll. Merges after the Core 4.49.0 GitHub release
-     (step 3 of the three-step cut). Set `date` and `draft: false` then. -->
-
 **The UnBBayes Assistant has a second alpha.** Alpha 1 put an assistant beside the network editor that works in
 your window: every number comes from UnBBayes, and each change has an **Undo**. Alpha 2 gives it more of the
 editor's tools and makes what it shows steadier, and it comes with the [UnBBayes 4.49.0](https://github.com/UnBBayes/unbbayes/releases/tag/v4.49.0)
