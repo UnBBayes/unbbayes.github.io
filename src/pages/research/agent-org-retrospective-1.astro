@@ -58,6 +58,12 @@ const title = "Building software with teams of AI agents at scale: Retrospective
 .retro .org.org-wide .ahw{fill:var(--text-muted)}
 .retro .org.org-wide .bd{fill:var(--s1)}
 .retro .org.org-wide .bn{fill:var(--bg);font-size:24px;font-weight:700}
+
+/* Dashboard pictures come in light and dark; the site's toggle (data-theme) picks one. Scoped
+   to .retro because ".retro img" sets display and would otherwise beat the global .only-* rules. */
+.retro img.only-dark{display:none}
+[data-theme="dark"] .retro img.only-light{display:none}
+[data-theme="dark"] .retro img.only-dark{display:block}
 [data-theme="dark"] .retro{--s1:#3cc2a8;--s2:#f0b13c;--s3:#6f7d8d;--warn:#2a2410;--warnb:#7a6320}
 .retro .view{border-top:1px solid var(--line);margin-top:1.6em;padding-top:.2em}
 .retro .chip{font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;margin-left:8px;vertical-align:middle;border:1px solid var(--line)}
