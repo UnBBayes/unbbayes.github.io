@@ -7,11 +7,6 @@ imageAlt: "The PRM (RU) New data source dialog with the default MySQL URL, its u
 draft: false
 ---
 
-<!-- DRAFT for plugins-p1 (UnBBayes/unbbayes#1504). It ships with the Core 4.49.0 bundle (step 3 of the
-     three-step cut): merge only after that release is published and its docs are live. Rommel publishes:
-     set `date`, `draft: false`. Nothing here is live until this PR is merged.
-     OPTION (b) DRAFT: P1 without SBN (SBN 0.2.0 moves to plugins-p2, after Learning reaches Maven Central, #1482). -->
-
 **Three plug-ins get a new version for UnBBayes 4.49.0.** PRM (RU) 0.2.5 is a security update, PR-OWL 2
 (Protégé) 1.2.13 cleans up its examples, and MEBN 1.20.20 is rebuilt on the 4.49.0 core with no visible
 change. They come inside UnBBayes 4.49.0, and their ZIPs are on the release page.
