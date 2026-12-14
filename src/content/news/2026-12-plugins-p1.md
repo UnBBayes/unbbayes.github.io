@@ -4,7 +4,7 @@ summary: "PRM (RU) 0.2.5 closes SQL injection and old-driver CVEs, and the PR-OW
 date: 2026-12-14
 image: /news/2026-12-plugins-p1/prm-source-light.png
 imageAlt: "The PRM (RU) New data source dialog with the default MySQL URL, its user and password empty"
-draft: true
+draft: false
 ---
 
 <!-- DRAFT for plugins-p1 (UnBBayes/unbbayes#1504). It ships with the Core 4.49.0 bundle (step 3 of the
