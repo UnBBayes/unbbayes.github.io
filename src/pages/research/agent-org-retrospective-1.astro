@@ -37,6 +37,27 @@ const title = "Building software with teams of AI agents at scale: Retrospective
 .retro{--fg:var(--text);--mut:var(--text-muted);--line:var(--border);--card:var(--bg-soft);--acc:var(--accent);--s1:#0f7b6c;--s2:#d98a00;--s3:#8a97a8;--warn:#fff3d6;--warnb:#e0b24a;color:var(--fg);overflow-wrap:anywhere}
 /* Table cells wrap only at word breaks: "anywhere" lets short columns break inside words ("Wh en"). */
 .retro th,.retro td{overflow-wrap:break-word}
+
+/* Landscape org chart (from the LinkedIn article's cover) on wide screens; the tall one on phones. */
+.retro .org-wide{display:none}
+@media (min-width:760px){.retro .org-wide{display:block}.retro .org-tall{display:none}}
+.retro .org.org-wide svg{width:100%;height:auto;max-width:none}
+.retro .org.org-wide text{font-family:inherit}
+.retro .org.org-wide .band{fill:var(--bg-soft);stroke:var(--border);stroke-width:2}
+.retro .org.org-wide .bx{fill:var(--bg);stroke:var(--border);stroke-width:2}
+.retro .org.org-wide .hl{stroke:var(--s1);stroke-width:3.5}
+.retro .org.org-wide .dash{stroke-dasharray:9 7}
+.retro .org.org-wide .tb{fill:var(--text);font-size:34px;font-weight:700}
+.retro .org.org-wide .tb2{fill:var(--text);font-size:20px;font-weight:700}
+.retro .org.org-wide .t{fill:var(--text);font-size:25px}
+.retro .org.org-wide .ts{fill:var(--text-muted);font-size:22px}
+.retro .org.org-wide .ts2{fill:var(--text-muted);font-size:24px}
+.retro .org.org-wide .tl{fill:var(--s1);font-size:24px;font-weight:700;letter-spacing:.06em}
+.retro .org.org-wide .tl2{fill:var(--text-muted);font-size:19px;font-weight:700;letter-spacing:.06em}
+.retro .org.org-wide .ln{stroke:var(--text-muted);stroke-width:2.5}
+.retro .org.org-wide .ahw{fill:var(--text-muted)}
+.retro .org.org-wide .bd{fill:var(--s1)}
+.retro .org.org-wide .bn{fill:var(--bg);font-size:24px;font-weight:700}
 [data-theme="dark"] .retro{--s1:#3cc2a8;--s2:#f0b13c;--s3:#6f7d8d;--warn:#2a2410;--warnb:#7a6320}
 .retro .view{border-top:1px solid var(--line);margin-top:1.6em;padding-top:.2em}
 .retro .chip{font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;margin-left:8px;vertical-align:middle;border:1px solid var(--line)}
