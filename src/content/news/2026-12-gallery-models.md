@@ -4,8 +4,8 @@ summary: "The first list for the UnBBayes gallery: nineteen well-known networks,
 date: 2026-12-14
 image: /news/2026-12-gallery-models/asia-light.png
 imageAlt: "The chest clinic (Asia) network in UnBBayes Desktop, with X-ray and smoking observed as yes and every node's beliefs updated"
-# Unpublished until docs-gallery-1 is live: the gallery page deploys with the next docs release
-# (a release's news ships with the release, Rommel 2026-12-12). Set draft: false in the publish steps.
+# Ships with Core 4.49.0 (Rommel: "galery approved, ship"): the gallery pages deploy with
+# docs-v4.49.0 (UnBBayes/unbbayes#1849). Set draft: false in the step-3 publish, after that deploy.
 draft: true
 ---
 
@@ -75,3 +75,19 @@ The next gallery release ([#1803](https://github.com/UnBBayes/unbbayes/issues/18
 - **Open from URL**, with a ready-made picker of gallery models, on the desktop and the web.
 
 None of this is in a release yet, and which models can be downloaded depends on their licences.
+
+<aside class="card next" aria-labelledby="next-title">
+  <p class="eyebrow" id="next-title">Where to go next</p>
+  <dl>
+    <dt><a href="https://unbbayes.org/unbbayes/gallery/list/">Gallery models</a> · <a href="https://unbbayes.org/unbbayes/pt/galeria/">português</a></dt>
+    <dd>The first nineteen models: where each comes from and how to cite it, what we know about its licence, and whether we ship a copy or only link to the source.</dd>
+    <dt><a href="/news/2026-12-core-4-49/">UnBBayes 4.49.0</a></dt>
+    <dd>The release these pages ship with.</dd>
+    <dt><a href="https://www.bnlearn.com/bnrepository/">bnlearn Bayesian network repository</a></dt>
+    <dd>Where most of the nineteen come from, with their original files.</dd>
+    <dt><a href="https://github.com/UnBBayes/unbbayes/issues/1803">Next gallery release (#1803)</a></dt>
+    <dd>Source links inside UnBBayes, download buttons and Open from URL.</dd>
+    <dt><a href="https://github.com/UnBBayes/unbbayes/issues">Issues</a></dt>
+    <dd>Report a problem with a model, or suggest one for the gallery.</dd>
+  </dl>
+</aside>
