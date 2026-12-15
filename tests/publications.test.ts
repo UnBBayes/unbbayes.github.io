@@ -47,3 +47,21 @@ describe("no near-duplicate titles", () => {
     }
   });
 });
+
+// Ke Cai edited "Java in Academia and Research"; he is not an author of the 2011 chapter
+// (Rommel, 2026-12-12; UnBBayes/unbbayes#1399). The author list matches the preferred citation
+// in CITATION.cff and src/data/citation.ts.
+describe("the 2011 chapter (preferred citation)", () => {
+  const chapter = publications.find((p) => p.title === "UnBBayes: a Java Framework for Probabilistic Models in AI");
+
+  it("lists the eight authors, in order, without the editor", () => {
+    expect(chapter?.authors).toEqual([
+      "Shou Matsumoto", "Rommel N. Carvalho", "Marcelo Ladeira", "Paulo C. G. Costa",
+      "Laecio L. Santos", "Danilo Silva", "Michael Onishi", "Emerson Machado",
+    ]);
+  });
+
+  it("names Ke Cai as the book's editor in the venue", () => {
+    expect(chapter?.venue).toBe("Java in Academia and Research, ed. K. Cai (iConcept Press)");
+  });
+});

@@ -43,6 +43,10 @@ const ogImage = new URL("/og.png", Astro.site).href;
       const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = dark ? "dark" : "light";
     </script>
+    <!-- GoatCounter page views and referrers (UnBBayes/unbbayes#1309): cookie-free, aggregate,
+         no personal data. Site code "unbbayes" (Rommel's account); the docs at /unbbayes/ use the
+         same code. What it collects: the docs page "Site analytics". -->
+    <script data-goatcounter="https://unbbayes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

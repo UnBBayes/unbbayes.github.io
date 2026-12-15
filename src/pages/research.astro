@@ -7,6 +7,7 @@
 import Base from "../layouts/Base.astro";
 import { publications, topicLabel, type Topic } from "../data/publications";
 import { talks } from "../data/talks";
+import { apa2011, bibtex2011, apa2010, bibtex2010, pluginsLine } from "../data/citation";
 
 const dated = publications.filter((p) => p.year);
 const undated = publications.length - dated.length;
@@ -51,6 +52,29 @@ const authorsShort = (a: string[]) => (a.length <= 3 ? a.join(", ") : `${a.slice
         <div><strong>{publications.filter((p) => p.relation === "uses").length}</strong><span>studies by users</span></div>
         <div><strong>{withTalks}</strong><span>with a recorded talk</span></div>
       </div>
+    </div>
+  </section>
+
+  {/* Building UnBBayes with AI agents: the agent-org retrospectives, one sub-page each. */}
+  <section class="section" id="ai-agents">
+    <div class="container narrow">
+      <h2>Building UnBBayes with AI agents</h2>
+      <p>Since December 2026 UnBBayes is developed by one person and a team of AI agent sessions, each with a fixed role: implementers, reviewers, a technical lead and a coordinator. We write down what works and what breaks.</p>
+      <p><a href="/research/agent-org-retrospective-1/"><strong>Building software with teams of AI agents at scale: Retrospective 1</strong></a> · December 14, 2026 · Rommel Carvalho, with the UnBBayes agent org<br /><span class="muted">Dec 12–14: the timeline, where the time went, root causes, what worked, and the improvements we made. The first of a series.</span></p>
+    </div>
+  </section>
+
+  {/* How to cite UnBBayes (UnBBayes/unbbayes#1310); the text lives in src/data/citation.ts. */}
+  <section class="section" id="cite">
+    <div class="container narrow">
+      <h2>Cite UnBBayes</h2>
+      <p>If you use UnBBayes in your work, please cite:</p>
+      <blockquote class="cite">{apa2011}</blockquote>
+      <details><summary>BibTeX</summary><pre><code>{bibtex2011}</code></pre></details>
+      <p>For MEBN and PR-OWL work, also cite:</p>
+      <blockquote class="cite">{apa2010}</blockquote>
+      <details><summary>BibTeX</summary><pre><code>{bibtex2010}</code></pre></details>
+      <p class="muted">{pluginsLine} GitHub's <a href="https://github.com/UnBBayes/unbbayes">Cite this repository</a> button gives the same citation.</p>
     </div>
   </section>
 
@@ -139,8 +163,7 @@ const authorsShort = (a: string[]) => (a.length <= 3 ? a.join(", ") : `${a.slice
       <div class="method card">
         <h3>How this list was made</h3>
         <p class="muted">
-          Compiled in December 2026 from the previous site's publication list, Crossref, OpenAIRE, Europe PMC, the University of Brasília repository, the Google Scholar profiles of the core team, OpenAlex full-text search and web search. Papers from other groups are listed only when their full text shows they used UnBBayes; papers that only cite it are left out. Some publishers blocked automated access, so recent work is still under-counted. Know of a paper that's missing? <a href="https://sourceforge.net/p/unbbayes/feature-requests/">Tell us</a>.
-          Know a paper that's missing? <a href="https://sourceforge.net/p/unbbayes/feature-requests/">Tell us on SourceForge</a>.
+          Compiled in December 2026 from the previous site's publication list, Crossref, OpenAIRE, Europe PMC, the University of Brasília repository, the Google Scholar profiles of the core team, OpenAlex full-text search and web search. Papers from other groups are listed only when their full text shows they used UnBBayes; papers that only cite it are left out. Some publishers blocked automated access, so recent work is still under-counted. Know of a paper that's missing? <a href="https://github.com/UnBBayes/unbbayes/issues/new?title=Missing%20paper%3A%20">Tell us in a GitHub issue</a>.
         </p>
       </div>
     </div>
@@ -275,6 +298,7 @@ const authorsShort = (a: string[]) => (a.length <= 3 ? a.join(", ") : `${a.slice
   .badge--uses::before { background: var(--series-uses); }
   .badge--warn { border-style: dashed; }
   .badge--talk { background: color-mix(in srgb, var(--evidence) 22%, transparent); color: var(--text); border-color: transparent; font-weight: 600; }
+  .cite { margin: 0.5rem 0 0.75rem; padding-left: 1rem; border-left: 3px solid var(--border); }
   .method { margin-top: 2.5rem; }
   .method p { margin: 0; font-size: 0.92rem; }
   @media (max-width: 600px) { .pub { grid-template-columns: 1fr; gap: 0.25rem; } }

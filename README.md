@@ -38,6 +38,17 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-## 👀 Want to learn more?
+## 📰 News posts
+
+Posts live in `src/content/news/`, one Markdown file each, with their pictures under
+`public/news/<post-id>/`. Most are release announcements, rendered from the templates in
+UnBBayes/unbbayes (`tools/release/announce/templates/`); edit the template, not the rendered file.
+
+- **Every post has a picture** (Rommel, 2026-12-12): `image` (a path under `/news/`) and `imageAlt` are
+  required in the front matter, drafts included. The build fails without them, and `npm test` checks that the
+  image file exists.
+- `draft: true` keeps a post off the site and out of the RSS feed until it is published.
+
+
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
