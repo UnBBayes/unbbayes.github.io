@@ -28,6 +28,8 @@ describe("footer: community links", () => {
   it("sends feature requests and bug reports to GitHub issues", () => {
     expect(footer).toContain('href="https://github.com/UnBBayes/unbbayes/issues/new?labels=enhancement">Feature requests</a>');
     expect(footer).toContain('href="https://github.com/UnBBayes/unbbayes/issues/new?labels=bug">Report a bug</a>');
+    // UnBBayes/unbbayes#1954: questions go to GitHub Discussions.
+    expect(footer).toContain('href="https://github.com/UnBBayes/unbbayes/discussions">Discussions</a>');
   });
 });
 
