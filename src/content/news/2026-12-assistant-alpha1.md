@@ -7,9 +7,6 @@ imageAlt: "The UnBBayes Assistant beside the asia.net network, explaining why a 
 draft: false
 ---
 
-<!-- Written for the alpha 1 launch (UnBBayes/unbbayes#1025) from the release notes of
-     v4.46.66-alpha1. Publishing = merging this PR; set `date` to the launch day first. -->
-
 **UnBBayes 4.46.66-alpha1 is a pre-release for trying something new: the UnBBayes Assistant.** It is a panel
 beside the network editor that works in your window with a language model. The model can run on your own
 computer (Ollama), or you can use a hosted one (Gemini, OpenAI, Anthropic). Every number comes from UnBBayes,
