@@ -91,4 +91,4 @@ Not currently.
 
 ## Still stuck?
 
-Ask in a [GitHub issue](https://github.com/UnBBayes/unbbayes/issues). The old [SourceForge discussion pages](https://sourceforge.net/p/unbbayes/discussion/) are kept as an archive.
+Ask in [GitHub Discussions](https://github.com/UnBBayes/unbbayes/discussions/categories/q-a), in English or Portuguese. Report a bug in a [GitHub issue](https://github.com/UnBBayes/unbbayes/issues). The old [SourceForge discussion pages](https://sourceforge.net/p/unbbayes/discussion/) are kept as a read-only archive, and the mailing lists are retired.
