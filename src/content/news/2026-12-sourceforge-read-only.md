@@ -1,12 +1,10 @@
 ---
 title: "UnBBayes has left SourceForge: everything is on GitHub now"
 summary: "Releases, issues, docs and every older download from 2002 on are on GitHub. The SourceForge project stays online as a read-only archive."
-date: 2026-12-14
+date: 2026-12-15T02:30:00Z
 image: /news/2026-12-sourceforge-read-only/downloads-light.png
 imageAlt: "The UnBBayes Downloads page: the latest release on GitHub, how to check a download, and the older releases mirrored from SourceForge"
-# Unpublished until sourceforge-exit is released: the legacy mirror (#190) has run and the docs
-# that list it are live (a release's news ships with the release). Set draft: false in the publish steps.
-draft: true
+draft: false
 ---
 
 For more than twenty years, since 2002, UnBBayes lived on SourceForge: its code, its downloads, its bug tracker and its
