@@ -59,7 +59,7 @@ The [release notes](https://github.com/UnBBayes/unbbayes/releases/tag/plugins-v4
 
 Every combination above was installed from the release ZIPs on a fresh UnBBayes 4.49.0 and taken through
 its tutorial. On a first use, no plug-in wrote anything outside its folder or contacted any server.
-UnBBayes 4.49.0 itself prints three harmless `log4j:WARN` lines when it starts; they are gone in 4.50.0
+UnBBayes 4.49.0 itself prints three harmless `log4j:WARN` lines when it starts; they will be gone in 4.50.0
 (the release notes' known issues). What else doesn't work yet is in the user guide's
 [Known limits](https://unbbayes.org/unbbayes/user-guide/#known-limits).
 
