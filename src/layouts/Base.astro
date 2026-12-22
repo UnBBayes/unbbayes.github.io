@@ -6,9 +6,15 @@ import Footer from "../components/Footer.astro";
 interface Props {
   title?: string;
   description?: string;
+  /** Page language: sets <html lang> (default "en"). */
+  lang?: "en" | "pt";
+  /** The same page in the other language, as a path: adds a hreflang link for search engines. */
+  alternate?: string;
 }
 const {
   title,
+  lang = "en",
+  alternate,
   description = "UnBBayes: open-source probabilistic reasoning — Bayesian networks, probabilistic ontologies (PR-OWL/MEBN), learning and inference, since 2001.",
 } = Astro.props;
 const fullTitle = title ? `${title} · UnBBayes` : "UnBBayes — Reason under uncertainty";
@@ -18,13 +24,14 @@ const ogImage = new URL("/og.png", Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternate && <link rel="alternate" hreflang={lang === "en" ? "pt" : "en"} href={new URL(alternate, Astro.site).href} />}
     <!-- Social preview: the card is rendered from scripts/og/og.html (npm run og). -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="UnBBayes" />
