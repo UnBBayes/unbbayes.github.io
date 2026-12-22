@@ -40,7 +40,8 @@ describe("download page", () => {
 
   it("downloads from GitHub Releases", () => {
     const links = hrefs(download);
-    expect(links).toContain("https://github.com/UnBBayes/unbbayes/releases/latest");
+    // releases/latest is whichever product shipped last (UnBBayes/unbbayes#1107): the page links each product's
+    // own release instead (tests/releases.test.ts), plus the list of every release.
     expect(links).toContain("https://github.com/UnBBayes/unbbayes/releases");
   });
 });
