@@ -1,10 +1,11 @@
 /**
  * The current release of each UnBBayes product, for the download page (issue UnBBayes/unbbayes#1107).
  *
- * Every product is released from the same GitHub repository, so GitHub's "latest release" is whichever
- * product shipped last: since 2026-12-16 it is web-v1.0.0, and a link to releases/latest would hand the
- * web jar to someone who wants the desktop app. The download page therefore links each product's own
- * release, pinned here.
+ * Every product is released from the same GitHub repository, so GitHub's "latest release" can point at any
+ * of them. The rule is that only the desktop release is marked latest (the others publish with
+ * --latest=false), but one slip is enough for a link to releases/latest to hand the web jar to someone who
+ * wants the desktop app (it happened with web-v1.0.0 in December 2026; UnBBayes/unbbayes#2439 checks the
+ * flag). The download page therefore links each product's own release, pinned here.
  *
  * **Keep it current.** A product's release changes its line here, in a pull request to this site, when the
  * release is published (UnBBayes docs/developer/docs-on-release.md, "Release checklist line"). Only final
