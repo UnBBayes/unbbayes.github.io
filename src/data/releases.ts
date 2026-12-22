@@ -1,0 +1,71 @@
+/**
+ * The current release of each UnBBayes product, for the download page (issue UnBBayes/unbbayes#1107).
+ *
+ * Every product is released from the same GitHub repository, so GitHub's "latest release" is whichever
+ * product shipped last: since 2026-12-16 it is web-v1.0.0, and a link to releases/latest would hand the
+ * web jar to someone who wants the desktop app. The download page therefore links each product's own
+ * release, pinned here.
+ *
+ * **Keep it current.** A product's release changes its line here, in a pull request to this site, when the
+ * release is published (UnBBayes docs/developer/docs-on-release.md, "Release checklist line"). Only final
+ * releases go here, never an rc, alpha or legacy tag; tests/releases.test.ts checks each tag's form.
+ */
+
+export interface ProductRelease {
+  /** Stable key, used in tests and as the card's anchor. */
+  id: string;
+  /** What the user gets, as the page shows it. */
+  name: string;
+  /** The release tag on GitHub, for example "v4.49.0" or "web-v1.0.0". */
+  tag: string;
+  /** The tag's prefix for this product: "v" for the core, "<product>-v" for the others. */
+  prefix: string;
+  /** One line on what the release holds. */
+  what: string;
+}
+
+export const REPO = "https://github.com/UnBBayes/unbbayes";
+
+export const RELEASES: ProductRelease[] = [
+  {
+    id: "desktop",
+    name: "Desktop app (core)",
+    tag: "v4.49.0",
+    prefix: "v",
+    what: "unbbayes-<version>.zip: the desktop app and the Java library, with SHA256SUMS.txt.",
+  },
+  {
+    id: "plugins",
+    name: "Plug-ins",
+    tag: "plugins-v4.49.0-p2",
+    prefix: "plugins-v",
+    what: "One zip per plug-in (MEBN, PRM, SBN, data mining and more), for the matching desktop version.",
+  },
+  {
+    id: "learning",
+    name: "Learning plug-in",
+    tag: "learning-v1.15.0",
+    prefix: "learning-v",
+    what: "Learn a network's structure and tables from data.",
+  },
+  {
+    id: "web",
+    name: "Web editor (server)",
+    tag: "web-v1.0.0",
+    prefix: "web-v",
+    what: "The jar and container image to run the web editor on your own machine or server.",
+  },
+  {
+    id: "mcp",
+    name: "MCP server (for Claude and ChatGPT)",
+    tag: "mcp-v1.2.2",
+    prefix: "mcp-v",
+    what: "Bayesian networks as tools for an AI assistant.",
+  },
+];
+
+/** The release page of a product. */
+export const releaseUrl = (r: ProductRelease) => `${REPO}/releases/tag/${r.tag}`;
+
+/** The version a tag names, without its prefix ("web-v1.0.0" -> "1.0.0"). */
+export const versionOf = (r: ProductRelease) => r.tag.slice(r.prefix.length);
