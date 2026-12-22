@@ -1,10 +1,10 @@
 ---
 title: "Plug-ins for 4.49.0: SVG icons in light and dark"
 summary: "Fifteen plug-ins get new versions for UnBBayes 4.49.0: crisp SVG icons that follow the light and dark themes, fixes that quiet their first start, and SBN back in the lineup."
-date: 2026-12-17
+date: 2026-12-22
 image: /news/2026-12-plugins-p2/tools-menu-light.png
 imageAlt: "The Tools menu of UnBBayes 4.49.0 with the plug-ins installed: AFIN Metaphor, UMPST, MLN, Medical Metaphor and Data Mining Project with their new line icons"
-draft: true
+draft: false
 ---
 
 **Fifteen plug-ins get a new version for UnBBayes 4.49.0.** Their menu items, tool-bar buttons and
