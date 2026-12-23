@@ -137,6 +137,20 @@ describe("a draft post after its release is published (#2665)", () => {
     expect(stale("---\ntitle: \"Plug-ins 4.49.0 p2\"\ndraft: true\n---\nb")).toEqual(["plugins-v4.49.0-p2"]);
   });
 
+  it("tells a patch release by the pN in the title, not by an earlier sibling", () => {
+    const only1 = new Set([...list, "plugins-v4.49.0-p1"].filter((t) => t !== "plugins-v4.49.0-p2"));
+    const titled = (title: string) => staleDraftReleases(`---\ntitle: "${title}"\ndraft: true\n---\nb`, only1).map((r: { tag: string }) => r.tag);
+    expect(titled("Plug-ins 4.49.0 p2")).toEqual([]);
+    expect(titled("Plug-ins 4.49.0 p1")).toEqual(["plugins-v4.49.0-p1"]);
+    expect(titled("Plug-ins 4.49.0")).toEqual([]);
+  });
+
+  it("reads draft: true and a quoted title with a trailing comment or a # inside", () => {
+    expect(staleDraftReleases("---\ntitle: \"MEBN 1.22.0 #1\" # the headline\ndraft: true # waits for review\n---\nb", list)).toHaveLength(1);
+    expect(unpublishedIn("---\ntitle: \"x\"\ndraft: true # not yet\n---\nMEBN 1.23.0.", published)).toEqual([]);
+    expect(parsePost("---\ntitle: \"A # B\"\ndraft: false\n---\n").body).toContain("A # B");
+  });
+
   it("passes a draft whose release is not out, or is only a pre-release", () => {
     expect(stale("---\ntitle: \"MEBN 1.23.0 is coming\"\ndraft: true\n---\nb")).toEqual([]);
     expect(stale("---\ntitle: \"Web 1.0.0 rc7\"\nrelease: web-v1.0.0-rc7\ndraft: true\n---\nb")).toEqual([]);

@@ -32,9 +32,13 @@ export function parsePost(text) {
   if (!m) return { draft: false, mentionsUnreleased: [], release: "", title: "", body: text };
   const front = m[1];
   // the title and the summary are where a release post names its version, so they are scanned with the body
-  const field = (key) => (new RegExp(`^${key}:\\s*(.*)$`, "m").exec(front) || [, ""])[1];
-  const draft = /^draft:\s*true\s*$/m.test(front);
-  const list = /^mentionsUnreleased:\s*\[([^\]]*)\]\s*$/m.exec(front);
+  const field = (key) => {
+    const raw = (new RegExp(`^${key}:[ \\t]*(.*)$`, "m").exec(front) || [, ""])[1].trim();
+    const quoted = /^(["'])(.*?)\1/.exec(raw); // a quoted value ends at its closing quote: a "#" inside is text
+    return quoted ? quoted[2] : raw.replace(/\s+#.*$/, "");
+  };
+  const draft = /^draft:\s*true\s*(#.*)?$/m.test(front);
+  const list = /^mentionsUnreleased:\s*\[([^\]]*)\]\s*(#.*)?$/m.exec(front);
   const mentionsUnreleased = list ? list[1].split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean) : [];
   const release = field("release").trim().replace(/^["']|["']$/g, "");
   return { draft, mentionsUnreleased, release, title: field("title"), body: [field("title"), field("summary"), field("description"), m[2]].join("\n") };
@@ -133,10 +137,12 @@ export function staleDraftReleases(text, published) {
   const candidates = post.release ? [{ tag: post.release, kind: "tag" }] : namedReleases(post.title);
   const out = [];
   for (const c of candidates) {
-    const tag = [...published].find((t) => t === c.tag || (c.kind === "prose" && t.startsWith(c.tag) && FINAL.test(t.slice(prefixOf(c.tag).length)) && tagMatchesVersion(t, c.tag)));
-    if (!tag) continue;
+    // a patch release ("Plug-ins 4.49.0 p2") is told from its siblings by the pN in the title; without one the
+    // exact tag is looked for, so plugins-v4.49.0-p1 is not taken for it
+    const patch = c.kind === "prose" ? new RegExp(`${c.tag.slice(prefixOf(c.tag).length).replace(/\./g, "\\.")}[\\s-]*p(\\d+)\\b`, "i").exec(post.title) : null;
+    const tag = patch ? `${c.tag}-p${patch[1]}` : c.tag;
     const prefix = prefixOf(tag);
-    if (prefix && FINAL.test(tag.slice(prefix.length)) && !out.some((o) => o.tag === tag)) out.push({ tag });
+    if (published.has(tag) && prefix && FINAL.test(tag.slice(prefix.length)) && !out.some((o) => o.tag === tag)) out.push({ tag });
   }
   return out;
 }
@@ -145,6 +151,3 @@ export function staleDraftReleases(text, published) {
 function prefixOf(tag) {
   return PRODUCT_NAMES.map((p) => p.prefix).filter((p) => tag.startsWith(p) && /^\d/.test(tag.slice(p.length))).sort((a, b) => b.length - a.length)[0] || "";
 }
-
-/** Whether a published tag is the one a prose name "<prefix><version>" stands for (the version, with or without -pN). */
-const tagMatchesVersion = (published, named) => published === named || published.startsWith(named + "-p");
