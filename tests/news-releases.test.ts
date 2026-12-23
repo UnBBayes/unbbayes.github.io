@@ -46,6 +46,10 @@ describe("a live post that names an unpublished release fails", () => {
     expect(unpublishedIn(fixture("live-names-unpublished-pt.md"), published).map((n: { tag: string }) => n.tag)).toEqual(["mebn-v1.23.0"]);
   });
 
+  it("when the title or the summary names it, not only the body", () => {
+    expect(unpublishedIn(fixture("live-title-names-unpublished.md"), published).map((n: { tag: string }) => n.tag)).toEqual(["mebn-v1.23.0"]);
+  });
+
   it("when the release is only a draft on GitHub", () => {
     expect(unpublishedIn("---\ndraft: false\n---\nmebn-v1.23.0 is out.", published).map((n: { tag: string }) => n.tag)).toEqual(["mebn-v1.23.0"]);
   });
@@ -58,6 +62,15 @@ describe("a live post that names an unpublished release fails", () => {
 describe("what passes", () => {
   it("a post that names only published releases", () => {
     expect(unpublishedIn(fixture("live-published.md"), published)).toEqual([]);
+  });
+
+  it("the Python language's version is not the Python client's", () => {
+    expect(unpublishedIn(fixture("live-other-python.md"), new Set([...published, "python-v0.1.0"]))).toEqual([]);
+    expect(unpublishedIn("---\ndraft: false\n---\nThe Python client 0.2.0 is out.", published).map((n: { tag: string }) => n.tag)).toEqual(["python-v0.2.0"]);
+  });
+
+  it("a version named twice is reported once", () => {
+    expect(unpublishedIn("---\ndraft: false\n---\nCore v4.51.0, and UnBBayes 4.51.0 again.", published)).toHaveLength(1);
   });
 
   it("a pre-release counts as published", () => {

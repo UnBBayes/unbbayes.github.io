@@ -20,7 +20,7 @@ export const PRODUCT_NAMES = [
   { prefix: "mebn-v", names: ["MEBN"] },
   { prefix: "web-v", names: ["UnBBayes Web", "Web"] },
   { prefix: "mcp-v", names: ["MCP"] },
-  { prefix: "python-v", names: ["Python"] },
+  { prefix: "python-v", names: ["Python client", "unbbayes Python", "UnBBayes Python"] },
 ];
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -34,7 +34,9 @@ export function parsePost(text) {
   const draft = /^draft:\s*true\s*$/m.test(front);
   const list = /^mentionsUnreleased:\s*\[([^\]]*)\]\s*$/m.exec(front);
   const mentionsUnreleased = list ? list[1].split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean) : [];
-  return { draft, mentionsUnreleased, body: m[2] };
+  // the title and the summary are where a release post names its version, so they are scanned with the body
+  const field = (key) => (new RegExp(`^${key}:\\s*(.*)$`, "m").exec(front) || [, ""])[1];
+  return { draft, mentionsUnreleased, body: [field("title"), field("summary"), field("description"), m[2]].join("\n") };
 }
 
 /**
@@ -109,5 +111,5 @@ export function unpublishedIn(text, published) {
   const allowed = new Set(post.mentionsUnreleased);
   const seen = new Set();
   return namedReleases(post.body).filter((n) => !allowed.has(n.tag) && !isPublished(n, published))
-    .filter((n) => !seen.has(n.kind + n.tag) && seen.add(n.kind + n.tag));
+    .filter((n) => !seen.has(n.tag) && seen.add(n.tag));
 }
