@@ -9,7 +9,7 @@ import { getPosts, formatDate } from "../../lib/news";
 const posts = await getPosts();
 ---
 
-<Base title="News" description="UnBBayes news: release announcements and project updates, with screenshots and what comes next.">
+<Base alternate="/pt/noticias" title="News" description="UnBBayes news: release announcements and project updates, with screenshots and what comes next.">
   <section class="section">
     <div class="container narrow">
       <p class="eyebrow">News</p>
@@ -17,6 +17,7 @@ const posts = await getPosts();
       <p class="lead">
         What's new in UnBBayes: releases and other announcements, with screenshots and what comes next.
         Follow along with the <a href="/news/rss.xml">RSS feed</a>.
+        <a href="/pt/noticias" hreflang="pt" lang="pt">Notícias em português</a>.
       </p>
 
       {posts.length === 0 && <p class="muted">The first post is coming soon.</p>}

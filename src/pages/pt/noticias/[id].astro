@@ -1,0 +1,66 @@
+---
+/**
+ * One Portuguese news post (UnBBayes/unbbayes#1408), at /pt/noticias/<slug>. The slug is the
+ * file name under src/content/news/pt, the same as the English post's, so the language switch
+ * can pair them.
+ */
+import { render } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import { getPosts, getAllPosts, formatDate, postPath, postSlug, translationOf } from "../../../lib/news";
+
+export async function getStaticPaths() {
+  const posts = await getPosts("pt");
+  const all = await getAllPosts();
+  return posts.map((post, i) => ({
+    params: { id: postSlug(post.id) },
+    props: { post, newer: posts[i - 1], older: posts[i + 1], english: translationOf(post, all) },
+  }));
+}
+
+const { post, newer, older, english } = Astro.props;
+const { Content } = await render(post);
+const englishPath = english ? postPath(english.id) : "/news";
+---
+
+<Base lang="pt" alternate={englishPath} title={post.data.title} description={post.data.summary}>
+  <article class="section">
+    <div class="container prose narrow">
+      <p class="eyebrow"><a href="/pt/noticias">Notícias</a></p>
+      <h1>{post.data.title}</h1>
+      <p class="meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, "pt")}</time>
+        {post.data.draft && <span class="draft"> · Rascunho: ainda não publicado</span>}
+        {" · "}
+        {english
+          ? <a class="lang-switch" href={englishPath} hreflang="en" lang="en">Read in English</a>
+          : <span class="lang-switch lang-switch--none" lang="en">Not yet available in English</span>}
+      </p>
+      <p class="lead">{post.data.summary}</p>
+      <Content />
+
+      <nav class="pager" aria-label="Mais notícias">
+        {older ? <a href={postPath(older.id)}>← {older.data.title}</a> : <span />}
+        {newer && <a href={postPath(newer.id)}>{newer.data.title} →</a>}
+      </nav>
+      <p class="muted subscribe">Receba as novidades: <a href="/pt/noticias/rss.xml">feed RSS</a>.</p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .narrow { max-width: 820px; }
+  .meta { font-size: 0.9rem; color: var(--text-muted); }
+  .draft { color: var(--evidence); font-weight: 600; }
+  .prose :global(h2) { font-size: 1.5rem; margin-top: 2.2rem; }
+  .prose :global(img) { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+  .prose :global(figure) { margin: 1.5rem 0; }
+  .prose :global(figcaption) { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.4rem; }
+  .prose :global(.pair) { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  @media (max-width: 640px) { .prose :global(.pair) { grid-template-columns: 1fr; } }
+  .prose :global(table) { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.95rem; }
+  .prose :global(th), .prose :global(td) { padding: 0.4rem 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  .prose :global(th) { font-weight: 600; border-bottom-width: 2px; }
+  .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+  .subscribe { margin-top: 1rem; font-size: 0.95rem; }
+  .lang-switch--none { font-style: italic; }
+</style>

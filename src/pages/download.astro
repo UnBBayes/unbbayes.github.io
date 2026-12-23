@@ -1,5 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
+import { RELEASES, REPO, releaseUrl, versionOf } from "../data/releases";
+
+// Each product links its own release, never releases/latest: GitHub's "latest" is whichever product
+// shipped last (UnBBayes/unbbayes#1107). The tags are pinned in src/data/releases.ts.
+const desktop = RELEASES.find((r) => r.id === "desktop")!;
 ---
 
 <Base title="Download" description="Download UnBBayes, or build it from source.">
@@ -15,7 +20,7 @@ import Base from "../layouts/Base.astro";
           <p class="muted">Install Java 21, download <code>unbbayes-&lt;version&gt;.zip</code>, unzip it, and run the launcher (<code>unbbayes.bat</code> on Windows).</p>
           <pre><code>cd unbbayes-&lt;version&gt;
 ./unbbayes.sh</code></pre>
-          <a class="btn btn--primary" href="https://github.com/UnBBayes/unbbayes/releases/latest">Latest release on GitHub</a>
+          <a class="btn btn--primary" href={releaseUrl(desktop)}>Download {versionOf(desktop)} on GitHub</a>
           <!-- Downloads come from GitHub Releases (issue UnBBayes/unbbayes#1122). Versions up to 4.22.18 are still only
                on SourceForge; the install guide links them as history, so this page sends no one there to download. -->
           <p class="muted small">Step by step: <a href="https://unbbayes.org/unbbayes/get-started/install/">Install and run</a>. Every release is on <a href="https://github.com/UnBBayes/unbbayes/releases">GitHub Releases</a>; for versions up to 4.22.18 (2020), see the <a href="https://unbbayes.org/unbbayes/get-started/install/">install guide</a>.</p>
@@ -37,6 +42,18 @@ cd unbbayes && mvn -DskipTests package</code></pre>
         <p class="muted small"><a href="/news/2026-12-assistant-alpha1">What it does and how to set it up</a> · <a href="https://unbbayes.org/unbbayes/tutorials/assistant/">Tutorial</a> (<a href="https://unbbayes.org/unbbayes/pt/tutorial-assistente/">português</a>)</p>
       </div>
 
+      <h2 id="products">Every product</h2>
+      <p>Each UnBBayes product has its own releases on GitHub. These are the current ones:</p>
+      <ul class="products">
+        {RELEASES.map((r) => (
+          <li id={`release-${r.id}`}>
+            <a href={releaseUrl(r)}><strong>{r.name}</strong> {versionOf(r)}</a>
+            <span class="muted"> · {r.what}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="muted small after-products">Older versions, release candidates and alphas are on <a href={`${REPO}/releases`}>GitHub Releases</a>.</p>
+
       <h2>Use it from Java</h2>
       <p>Every model and algorithm is available as a library. Start with <code>unbbayes.example.TextMode</code>: it loads a network, adds findings, propagates them and reads posteriors. The <a href="/learn/poker">poker game</a> is a complete small application.</p>
 
@@ -53,5 +70,8 @@ cd unbbayes && mvn -DskipTests package</code></pre>
   .options .btn { margin-top: auto; align-self: flex-start; }
   .small { font-size: 0.85rem; margin-top: 0.75rem; }
   pre { font-size: 0.85rem; white-space: pre-wrap; word-break: break-all; }
+  .products { margin: 1rem 0 0.5rem; padding-left: 1.2rem; }
+  .products li { margin: 0.4rem 0; }
+  .after-products { margin-bottom: 2.5rem; }
   .alpha { margin: 1.25rem 0 3rem; border-style: dashed; } /* 3rem below, like .options, so the card does not touch the next heading */
 </style>

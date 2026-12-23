@@ -1,0 +1,54 @@
+---
+/**
+ * /pt/noticias: the Portuguese news list (UnBBayes/unbbayes#1408). Only posts filed under
+ * src/content/news/pt appear here; the English list at /news never shows them.
+ */
+import Base from "../../../layouts/Base.astro";
+import { getPosts, formatDate, postPath } from "../../../lib/news";
+
+const posts = await getPosts("pt");
+---
+
+<Base lang="pt" alternate="/news" title="Notícias" description="Notícias do UnBBayes em português: lançamentos e outros anúncios, com imagens e o que vem a seguir.">
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Notícias</p>
+      <h1>Notícias do UnBBayes</h1>
+      <p class="lead">
+        Lançamentos e outros anúncios do UnBBayes, com imagens e o que vem a seguir. Acompanhe pelo
+        <a href="/pt/noticias/rss.xml">feed RSS</a>. <a href="/news" hreflang="en" lang="en">Read the news in English</a>.
+      </p>
+
+      {posts.length === 0 && <p class="muted">As primeiras notícias em português estão a caminho.</p>}
+
+      <ol class="posts">
+        {posts.map((p) => (
+          <li>
+            <a class="card post" href={postPath(p.id)}>
+              <img src={p.data.image} alt={p.data.imageAlt} loading="lazy" />
+              <div>
+                <p class="meta">
+                  <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, "pt")}</time>
+                  {p.data.draft && <span class="draft"> · Rascunho</span>}
+                </p>
+                <h2>{p.data.title}</h2>
+                <p class="muted">{p.data.summary}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 820px; }
+  .posts { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.25rem; }
+  .post { display: grid; grid-template-columns: 220px 1fr; gap: 1.25rem; align-items: start; text-decoration: none; color: inherit; }
+  .post img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 10px; border: 1px solid var(--border); }
+  .post h2 { font-size: 1.35rem; margin: 0.2rem 0 0.4rem; }
+  .meta { font-size: 0.875rem; color: var(--text-muted); margin: 0; }
+  .draft { color: var(--evidence); font-weight: 600; }
+  @media (max-width: 640px) { .post { grid-template-columns: 1fr; } }
+</style>

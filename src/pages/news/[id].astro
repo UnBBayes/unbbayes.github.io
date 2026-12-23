@@ -5,22 +5,24 @@
  */
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { getPosts, formatDate } from "../../lib/news";
+import { getPosts, getAllPosts, formatDate, postPath, postSlug, translationOf } from "../../lib/news";
 
 export async function getStaticPaths() {
   const posts = await getPosts();
+  const all = await getAllPosts();
   return posts.map((post, i) => ({
     params: { id: post.id },
-    // posts are newest first: the next item is the older post
-    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+    // posts are newest first: the next item is the older post; `portuguese` is the PT translation, if any (#1408)
+    props: { post, newer: posts[i - 1], older: posts[i + 1], portuguese: translationOf(post, all) },
   }));
 }
 
-const { post, newer, older } = Astro.props;
+const { post, newer, older, portuguese } = Astro.props;
+const portuguesePath = portuguese ? postPath(portuguese.id) : null;
 const { Content } = await render(post);
 ---
 
-<Base title={post.data.title} description={post.data.summary}>
+<Base alternate={portuguesePath ?? undefined} title={post.data.title} description={post.data.summary}>
   <article class="section">
     <div class="container prose narrow">
       <p class="eyebrow"><a href="/news">News</a>{post.data.issue && ` · Issue ${post.data.issue}`}</p>
@@ -28,6 +30,10 @@ const { Content } = await render(post);
       <p class="meta">
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
         {post.data.draft && <span class="draft"> · Draft: not published yet</span>}
+        {" · "}
+        {portuguesePath
+          ? <a class="lang-switch" href={portuguesePath} hreflang="pt" lang="pt">Ler em português</a>
+          : <span class="lang-switch lang-switch--none">Not yet in Portuguese</span>}
       </p>
       <p class="lead">{post.data.summary}</p>
       <Content />
@@ -36,7 +42,7 @@ const { Content } = await render(post);
         {older ? <a href={`/news/${older.id}`}>← {older.data.title}</a> : <span />}
         {newer && <a href={`/news/${newer.id}`}>{newer.data.title} →</a>}
       </nav>
-      <p class="muted subscribe">Get these every week: <a href="/news/rss.xml">RSS feed</a>.</p>
+      <p class="muted subscribe">Get these every week: <a href="/news/rss.xml">RSS feed</a> · <a href="/pt/noticias" hreflang="pt" lang="pt">Notícias em português</a>.</p>
     </div>
   </article>
 </Base>
@@ -44,6 +50,7 @@ const { Content } = await render(post);
 <style>
   .narrow { max-width: 820px; }
   .meta { font-size: 0.9rem; color: var(--text-muted); }
+  .lang-switch--none { font-style: italic; }
   .draft { color: var(--evidence); font-weight: 600; }
   .prose :global(h2) { font-size: 1.5rem; margin-top: 2.2rem; }
   .prose :global(img) { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
