@@ -45,7 +45,7 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "learning",
     name: "Learning plug-in",
-    tag: "learning-v1.15.0",
+    tag: "learning-v1.16.0",
     prefix: "learning-v",
     what: "Learn a network's structure and tables from data.",
   },
