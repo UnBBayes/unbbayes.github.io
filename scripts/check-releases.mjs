@@ -7,24 +7,17 @@
 //
 //   node scripts/check-releases.mjs          # exit 1 when a pin is behind
 //
-// It reads the public GitHub API without a token (60 requests an hour per address); one run makes one or two.
+// It reads the public GitHub API, with GITHUB_TOKEN when set (60 requests an hour per address without one);
+// the fetch is shared with check-news-releases.mjs (scripts/lib/releases.mjs).
 import { readFileSync } from "node:fs";
+import { fetchReleases } from "./lib/releases.mjs";
 
 const source = readFileSync(new URL("../src/data/releases.ts", import.meta.url), "utf8");
 const pins = [...source.matchAll(/id: "([^"]+)",[\s\S]*?tag: "([^"]+)",\s*prefix: "([^"]+)"/g)]
   .map(([, id, tag, prefix]) => ({ id, tag, prefix }));
 
 const FINAL = /^\d+\.\d+\.\d+(-p\d+)?$/;
-const releases = [];
-for (let page = 1; page <= 3; page++) {
-  const res = await fetch(`https://api.github.com/repos/UnBBayes/unbbayes/releases?per_page=100&page=${page}`, {
-    headers: { accept: "application/vnd.github+json", "user-agent": "unbbayes-site-check-releases" },
-  });
-  if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
-  const batch = await res.json();
-  releases.push(...batch);
-  if (batch.length < 100) break;
-}
+const releases = await fetchReleases();
 
 let behind = 0;
 for (const pin of pins) {

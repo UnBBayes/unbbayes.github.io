@@ -24,3 +24,14 @@ jobs:
       - run: npm ci
       - run: npx vitest run
       - run: npx astro build
+      # A live news post must not name a release that is not published (UnBBayes/unbbayes#2664). The read-only
+      # workflow token lifts the API's 60-requests-an-hour limit.
+      - run: node scripts/check-news-releases.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The download page's pins are behind when a product shipped since (#1107). That is the release's job
+      # to fix, not a reason to fail an unrelated pull request: report it, never fail on it.
+      - run: node scripts/check-releases.mjs
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
