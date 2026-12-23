@@ -5,6 +5,7 @@ date: 2026-12-24   # TODO(release): a data de publicação (#1761)
 image: /news/2026-12-mebn-learning-0-2-0/results-pt-light.png
 imageAlt: "O UnBBayes com a MTheory VehicleIdentification original e a aprendida lado a lado no editor MEBN, e o relatório de comparação embaixo"
 draft: true
+release: mebn-learning-v0.2.0
 ---
 
 **O MEBN Learning 0.2.0 fecha o ciclo com o UnBBayes.** A versão 0.1.0 aprendia teorias sobre coisas
