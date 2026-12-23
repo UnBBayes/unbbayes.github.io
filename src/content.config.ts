@@ -27,6 +27,11 @@ const news = defineCollection({
     /** Alt text for the image: what it shows, for screen readers and when it doesn't load. */
     imageAlt: z.string().min(1),
     draft: z.boolean().default(false),
+    /**
+     * Tags of unpublished releases this post names on purpose ("planned for 1.24.0"). scripts/check-news-releases.mjs
+     * fails a live post that names an unpublished release unless the tag is listed here, where a reviewer sees it.
+     */
+    mentionsUnreleased: z.array(z.string()).default([]),
   }),
 });
 
