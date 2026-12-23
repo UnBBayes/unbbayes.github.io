@@ -1,0 +1,35 @@
+# Fails when a news post is still `draft: true` after its release is published (UnBBayes/unbbayes#2665).
+#
+# A draft is right when it merges and wrong once the release is out, and nothing opens a pull request at that
+# moment: the Core 4.50.0 post stayed a draft for an hour after the release (2026-12-23). So this also runs
+# on a schedule on main, and a red run is the signal. Owner of a red run: the Docs & community team.
+# On a pull request it runs only when news or the check itself changes.
+name: Draft posts after release
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"   # every two hours, at minute 17
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "src/content/news/**"
+      - "scripts/check-draft-posts.mjs"
+      - "scripts/lib/**"
+
+permissions:
+  contents: read
+
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+      - run: node scripts/check-draft-posts.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

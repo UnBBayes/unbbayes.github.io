@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 // @ts-expect-error plain ESM script, no types
 import { fetchReleases, publishedTags } from "../scripts/lib/releases.mjs";
 // @ts-expect-error plain ESM script, no types
-import { PRODUCT_NAMES, namedReleases, parsePost, unpublishedIn } from "../scripts/lib/news-releases.mjs";
+import { PRODUCT_NAMES, namedReleases, parsePost, staleDraftReleases, unpublishedIn } from "../scripts/lib/news-releases.mjs";
 import { RELEASES } from "../src/data/releases";
 
 const fixture = (name: string) => readFileSync(fileURLToPath(new URL(`./news-releases-fixtures/${name}`, import.meta.url)), "utf8");
@@ -114,5 +114,39 @@ describe("the release list", () => {
 
   it("stops with an error when GitHub refuses", async () => {
     await expect(fetchReleases({ token: "", fetchImpl: async () => ({ ok: false, status: 403 }) })).rejects.toThrow("403");
+  });
+});
+
+describe("a draft post after its release is published (#2665)", () => {
+  const list = new Set([...published, "web-v1.0.0-rc7", "learning-v1.16.0"]);
+  const stale = (text: string) => staleDraftReleases(text, list).map((r: { tag: string }) => r.tag);
+
+  it("fails a draft whose title names a published final release", () => {
+    expect(stale(fixture("draft-release-published.md"))).toEqual(["mebn-v1.22.0"]);
+  });
+
+  it("also in Portuguese", () => {
+    expect(stale(fixture("draft-release-published-pt.md"))).toEqual(["learning-v1.16.0"]);
+  });
+
+  it("uses the release field when there is one", () => {
+    expect(stale("---\ntitle: \"Something new\"\nrelease: v4.50.0\ndraft: true\n---\nb")).toEqual(["v4.50.0"]);
+  });
+
+  it("takes Plug-ins 4.49.0 for plugins-v4.49.0-p2", () => {
+    expect(stale("---\ntitle: \"Plug-ins 4.49.0 p2\"\ndraft: true\n---\nb")).toEqual(["plugins-v4.49.0-p2"]);
+  });
+
+  it("passes a draft whose release is not out, or is only a pre-release", () => {
+    expect(stale("---\ntitle: \"MEBN 1.23.0 is coming\"\ndraft: true\n---\nb")).toEqual([]);
+    expect(stale("---\ntitle: \"Web 1.0.0 rc7\"\nrelease: web-v1.0.0-rc7\ndraft: true\n---\nb")).toEqual([]);
+  });
+
+  it("passes a draft that only names a published release in its body", () => {
+    expect(stale("---\ntitle: \"Coming soon\"\ndraft: true\n---\nNeeds UnBBayes 4.50.0.")).toEqual([]);
+  });
+
+  it("passes a live post", () => {
+    expect(stale("---\ntitle: \"MEBN 1.22.0\"\ndraft: false\n---\nb")).toEqual([]);
   });
 });

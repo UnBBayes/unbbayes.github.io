@@ -31,6 +31,11 @@ const news = defineCollection({
      * Tags of unpublished releases this post names on purpose ("planned for 1.24.0"). scripts/check-news-releases.mjs
      * fails a live post that names an unpublished release unless the tag is listed here, where a reviewer sees it.
      */
+    /**
+     * The tag of the release this post announces ("mebn-v1.22.0"). Optional; scripts/check-draft-posts.mjs uses it to
+     * fail a post that is still draft: true after that release is published. Without it, the title decides.
+     */
+    release: z.string().optional(),
     mentionsUnreleased: z.array(z.string()).default([]),
   }),
 });
