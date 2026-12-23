@@ -50,9 +50,16 @@ export const RELEASES: ProductRelease[] = [
     what: "Learn a network's structure and tables from data.",
   },
   {
+    id: "mebn",
+    name: "MEBN plug-in",
+    tag: "mebn-v1.22.0",
+    prefix: "mebn-v",
+    what: "Multi-Entity Bayesian Networks (PR-OWL); 1.22.0 runs queries headless, without a window.",
+  },
+  {
     id: "web",
     name: "Web editor (server)",
-    tag: "web-v1.0.0",
+    tag: "web-v1.1.0",
     prefix: "web-v",
     what: "The jar and container image to run the web editor on your own machine or server.",
   },
