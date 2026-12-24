@@ -1,0 +1,36 @@
+# Fails when the download page doesn't name a product's newest release, or has no line for a product
+# (UnBBayes/unbbayes#3694).
+#
+# Six releases once didn't change their line, and nobody noticed (#3652). "Draft posts after release" calls this
+# workflow every day and when a release captain runs it by hand after publishing.
+# Owner of a red run: the Docs & community team. The fix is a line in src/data/releases.ts.
+# On a pull request it runs only when the lines or the check itself change.
+name: Download page
+
+on:
+  workflow_call:
+  pull_request:
+    paths:
+      - "src/data/releases.ts"
+      - "scripts/check-releases.mjs"
+      - "scripts/lib/download-page.mjs"
+      - "scripts/lib/releases.mjs"
+      - ".github/workflows/download-page.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  newest-releases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+      - run: node scripts/check-releases.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

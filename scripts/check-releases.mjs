@@ -1,32 +1,27 @@
 #!/usr/bin/env node
-// Compares the release pins in src/data/releases.ts with GitHub (issue UnBBayes/unbbayes#1107).
+// Checks that the download page names each product's newest final release (UnBBayes/unbbayes#1107, #3694).
 //
-// For each product, finds the newest published final release whose tag has the product's prefix (the core's
-// "v" prefix takes only tags that start with "v" and a digit) and reports any pin that is behind.
-// Needs the network; run it when a product is released:
+// It fails when a line of src/data/releases.ts is behind GitHub, and when a product has a final release but no
+// line. Docs releases (docs-v...) are no download and need none. The rules: scripts/lib/download-page.mjs.
+// .github/workflows/download-page.yml runs it every day. By hand (needs the network):
 //
-//   node scripts/check-releases.mjs          # exit 1 when a pin is behind
+//   node scripts/check-releases.mjs          # exit 1 when a line is behind or missing
 //
 // It reads the public GitHub API, with GITHUB_TOKEN when set (60 requests an hour per address without one);
 // the fetch is shared with check-news-releases.mjs (scripts/lib/releases.mjs).
 import { readFileSync } from "node:fs";
+import { compareDownloadPage } from "./lib/download-page.mjs";
 import { fetchReleases } from "./lib/releases.mjs";
 
+// A line that this pattern misses shows up as a product without a line, so the check can't pass by mistake.
 const source = readFileSync(new URL("../src/data/releases.ts", import.meta.url), "utf8");
 const pins = [...source.matchAll(/id: "([^"]+)",[\s\S]*?tag: "([^"]+)",\s*prefix: "([^"]+)"/g)]
   .map(([, id, tag, prefix]) => ({ id, tag, prefix }));
 
-const FINAL = /^\d+\.\d+\.\d+(-p\d+)?$/;
-const releases = await fetchReleases();
+const rows = compareDownloadPage(pins, await fetchReleases());
+for (const { id, tag, status } of rows) console.log(`${id.padEnd(14)} ${tag.padEnd(22)} ${status}`);
 
-let behind = 0;
-for (const pin of pins) {
-  const newest = releases
-    .filter((r) => !r.draft && !r.prerelease && r.tag_name.startsWith(pin.prefix))
-    .filter((r) => FINAL.test(r.tag_name.slice(pin.prefix.length)))
-    .sort((a, b) => b.published_at.localeCompare(a.published_at))[0];
-  const status = !newest ? "no release found" : newest.tag_name === pin.tag ? "ok" : `behind: newest is ${newest.tag_name}`;
-  if (status !== "ok") behind++;
-  console.log(`${pin.id.padEnd(9)} ${pin.tag.padEnd(22)} ${status}`);
+if (rows.some((r) => !r.ok)) {
+  console.log("\nUpdate src/data/releases.ts in a pull request to this site: one line per product, with its newest final release.");
+  process.exit(1);
 }
-process.exit(behind ? 1 : 0);

@@ -9,7 +9,8 @@
  *
  * **Keep it current.** A product's release changes its line here, in a pull request to this site, when the
  * release is published (UnBBayes docs/developer/docs-on-release.md, "Release checklist line"). Only final
- * releases go here, never an rc, alpha or legacy tag; tests/releases.test.ts checks each tag's form.
+ * releases go here, never an rc, alpha or legacy tag; tests/releases.test.ts checks each tag's form. Every product
+ * with a final release has a line; scripts/check-releases.mjs checks that daily.
  */
 
 export interface ProductRelease {
