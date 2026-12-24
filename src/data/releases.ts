@@ -66,7 +66,7 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "mcp",
     name: "MCP server (for Claude and ChatGPT)",
-    tag: "mcp-v1.2.3",
+    tag: "mcp-v1.3.0",
     prefix: "mcp-v",
     what: "Bayesian networks as tools for an AI assistant.",
   },
