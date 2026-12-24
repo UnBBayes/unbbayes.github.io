@@ -3,8 +3,8 @@
  *
  * GitHub's "latest release" is whichever product shipped last (web-v1.0.0 since 2026-12-16), so no page
  * may link releases/latest. src/data/releases.ts pins each product's current final release; these tests
- * check the pins' form. scripts/check-releases.mjs compares them with GitHub (it needs the network, so a
- * release runs it by hand; see UnBBayes docs/developer/docs-on-release.md).
+ * check the pins' form. scripts/check-releases.mjs compares them with GitHub every day (it needs the
+ * network; its rules are tested in tests/download-page.test.ts).
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";

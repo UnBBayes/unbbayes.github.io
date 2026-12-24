@@ -35,3 +35,9 @@ jobs:
       - run: node scripts/check-draft-posts.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # The download page's lines, checked at the same two moments (UnBBayes/unbbayes#3694). A pull request that
+  # changes them starts download-page.yml itself; one that only changes news has no part in them.
+  download-page:
+    if: github.event_name != 'pull_request'
+    uses: ./.github/workflows/download-page.yml
