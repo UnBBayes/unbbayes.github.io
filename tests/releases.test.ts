@@ -38,6 +38,22 @@ describe("release pins", () => {
     }
   });
 
+  it("name no other version in the description than the one they link", () => {
+    for (const r of RELEASES) {
+      for (const version of r.what.match(/\d+\.\d+\.\d+(-p\d+)?/g) ?? []) {
+        expect(version, r.id).toBe(versionOf(r));
+      }
+    }
+  });
+
+  it("point to an older release of the same product for the parts that the newest doesn't hold", () => {
+    for (const r of RELEASES) {
+      if (!r.rest) continue;
+      expect(r.rest.tag.startsWith(r.prefix), r.id).toBe(true);
+      expect(r.rest.tag, r.id).not.toBe(r.tag);
+    }
+  });
+
   it("keeps the core's prefix from swallowing another product's tag", () => {
     const desktop = RELEASES.find((r) => r.id === "desktop")!;
     expect(desktop.tag).toMatch(/^v\d/);

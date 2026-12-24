@@ -23,6 +23,8 @@ export interface ProductRelease {
   prefix: string;
   /** One line on what the release holds. */
   what: string;
+  /** An older release that still holds the newest version of some parts, when `tag` doesn't hold them all. */
+  rest?: { what: string; tag: string };
 }
 
 export const REPO = "https://github.com/UnBBayes/unbbayes";
@@ -38,9 +40,10 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "plugins",
     name: "Plug-ins",
-    tag: "plugins-v4.49.0-p2",
+    tag: "plugins-v4.50.0-p4",
     prefix: "plugins-v",
-    what: "One zip per plug-in (MEBN, PRM, SBN, data mining and more), for the matching desktop version.",
+    what: "One zip per plug-in: data mining, PR-OWL 2, Metaphor, MSBN, MLN, Junction Tree LPE and incremental junction tree.",
+    rest: { what: "PRM, SBN, OOBN, MEDG, UMP-ST, Noisy-MAX, sampling and the other plug-ins are in", tag: "plugins-v4.50.0-p3" },
   },
   {
     id: "learning",
@@ -52,9 +55,9 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "mebn",
     name: "MEBN plug-in",
-    tag: "mebn-v1.22.0",
+    tag: "mebn-v1.23.3",
     prefix: "mebn-v",
-    what: "Multi-Entity Bayesian Networks (PR-OWL); 1.22.0 runs queries headless, without a window.",
+    what: "Multi-Entity Bayesian Networks (PR-OWL), in the window or headless; 1.23.3 fixes wrong answers over time steps after a knowledge base is loaded.",
   },
   {
     id: "web",
@@ -73,7 +76,7 @@ export const RELEASES: ProductRelease[] = [
 ];
 
 /** The release page of a product. */
-export const releaseUrl = (r: ProductRelease) => `${REPO}/releases/tag/${r.tag}`;
+export const releaseUrl = (r: Pick<ProductRelease, "tag">) => `${REPO}/releases/tag/${r.tag}`;
 
 /** The version a tag names, without its prefix ("web-v1.0.0" -> "1.0.0"). */
 export const versionOf = (r: ProductRelease) => r.tag.slice(r.prefix.length);
