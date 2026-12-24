@@ -26,7 +26,7 @@ describe("release pins", () => {
     const ids = RELEASES.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids[0]).toBe("desktop");
-    expect(ids).toEqual(expect.arrayContaining(["desktop", "plugins", "learning", "web", "mcp"]));
+    expect(ids).toEqual(expect.arrayContaining(["desktop", "plugins", "learning", "mebn", "mebn-learning", "web", "mcp", "python"]));
   });
 
   it("are final releases with the product's own prefix", () => {
@@ -51,6 +51,12 @@ describe("release pins", () => {
       if (!r.rest) continue;
       expect(r.rest.tag.startsWith(r.prefix), r.id).toBe(true);
       expect(r.rest.tag, r.id).not.toBe(r.tag);
+    }
+  });
+
+  it("link guides on the documentation site", () => {
+    for (const r of RELEASES) {
+      if (r.guide) expect(r.guide.url, r.id).toMatch(/^https:\/\/unbbayes\.org\/unbbayes\/.+\/$/);
     }
   });
 

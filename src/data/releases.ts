@@ -25,6 +25,8 @@ export interface ProductRelease {
   what: string;
   /** An older release that still holds the newest version of some parts, when `tag` doesn't hold them all. */
   rest?: { what: string; tag: string };
+  /** The page that shows how to install and first use it, for products whose release page is not enough. */
+  guide?: { label: string; url: string };
 }
 
 export const REPO = "https://github.com/UnBBayes/unbbayes";
@@ -60,6 +62,14 @@ export const RELEASES: ProductRelease[] = [
     what: "Multi-Entity Bayesian Networks (PR-OWL), in the window or headless; 1.23.3 fixes wrong answers over time steps after a knowledge base is loaded.",
   },
   {
+    id: "mebn-learning",
+    name: "MEBN Learning",
+    tag: "mebn-learning-v0.2.0",
+    prefix: "mebn-learning-v",
+    what: "Learn an MEBN model from data and open it in UnBBayes, from the command line or with a preview plug-in.",
+    guide: { label: "Tutorial", url: "https://unbbayes.org/unbbayes/tutorials/mebn-learning-headless/" },
+  },
+  {
     id: "web",
     name: "Web editor (server)",
     tag: "web-v1.1.0",
@@ -72,6 +82,14 @@ export const RELEASES: ProductRelease[] = [
     tag: "mcp-v1.3.0",
     prefix: "mcp-v",
     what: "Bayesian networks as tools for an AI assistant.",
+  },
+  {
+    id: "python",
+    name: "Python package",
+    tag: "python-v0.1.0",
+    prefix: "python-v",
+    what: "Build and query Bayesian networks from Python, through the web editor's server.",
+    guide: { label: "Install and tutorial", url: "https://unbbayes.org/unbbayes/tutorials/python/" },
   },
 ];
 
