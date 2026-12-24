@@ -55,9 +55,9 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "mebn",
     name: "MEBN plug-in",
-    tag: "mebn-v1.23.3",
+    tag: "mebn-v1.24.0",
     prefix: "mebn-v",
-    what: "Multi-Entity Bayesian Networks (PR-OWL), in the window or headless; 1.23.3 fixes wrong answers over time steps after a knowledge base is loaded.",
+    what: "Multi-Entity Bayesian Networks (PR-OWL), in the window or headless; 1.24.0 keeps the rest of a model right when you rename a part of it.",
   },
   {
     id: "web",
