@@ -3,8 +3,8 @@
  *
  * GitHub's "latest release" is whichever product shipped last (web-v1.0.0 since 2026-12-16), so no page
  * may link releases/latest. src/data/releases.ts pins each product's current final release; these tests
- * check the pins' form. scripts/check-releases.mjs compares them with GitHub (it needs the network, so a
- * release runs it by hand; see UnBBayes docs/developer/docs-on-release.md).
+ * check the pins' form. scripts/check-releases.mjs compares them with GitHub every day (it needs the
+ * network; its rules are tested in tests/download-page.test.ts).
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -26,7 +26,7 @@ describe("release pins", () => {
     const ids = RELEASES.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids[0]).toBe("desktop");
-    expect(ids).toEqual(expect.arrayContaining(["desktop", "plugins", "learning", "web", "mcp"]));
+    expect(ids).toEqual(expect.arrayContaining(["desktop", "plugins", "learning", "mebn", "mebn-learning", "web", "mcp", "python"]));
   });
 
   it("are final releases with the product's own prefix", () => {
@@ -51,6 +51,12 @@ describe("release pins", () => {
       if (!r.rest) continue;
       expect(r.rest.tag.startsWith(r.prefix), r.id).toBe(true);
       expect(r.rest.tag, r.id).not.toBe(r.tag);
+    }
+  });
+
+  it("link guides on the documentation site", () => {
+    for (const r of RELEASES) {
+      if (r.guide) expect(r.guide.url, r.id).toMatch(/^https:\/\/unbbayes\.org\/unbbayes\/.+\/$/);
     }
   });
 

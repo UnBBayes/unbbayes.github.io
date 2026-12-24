@@ -10,7 +10,7 @@
 
 /**
  * Product names as a post writes them in prose -> the tag prefix of that product's releases (the prefixes
- * of src/data/releases.ts, plus Python, which has a release but no download card). tests/news-releases.test.ts
+ * of src/data/releases.ts). tests/news-releases.test.ts
  * checks that every prefix of releases.ts is here.
  */
 export const PRODUCT_NAMES = [
@@ -18,6 +18,7 @@ export const PRODUCT_NAMES = [
   { prefix: "plugins-v", names: ["Plug-ins", "Plugins"] },
   { prefix: "learning-v", names: ["Learning"] },
   { prefix: "mebn-v", names: ["MEBN"] },
+  { prefix: "mebn-learning-v", names: ["MEBN Learning", "mebn-learning"] },
   { prefix: "web-v", names: ["UnBBayes Web", "Web"] },
   { prefix: "mcp-v", names: ["MCP"] },
   { prefix: "python-v", names: ["Python client", "unbbayes Python", "UnBBayes Python"] },
