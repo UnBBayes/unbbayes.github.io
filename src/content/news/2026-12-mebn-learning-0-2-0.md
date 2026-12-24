@@ -1,7 +1,7 @@
 ---
 title: "MEBN Learning 0.2.0: learn an MTheory from data and open it in UnBBayes"
 summary: "The research learner now hands what it learns to UnBBayes: one command, or one menu item, samples data from an MTheory, learns a theory back and writes a report comparing them. The menu item also opens both side by side."
-date: 2026-12-24T00:56:00Z
+date: 2026-12-24T01:04:00Z
 image: /news/2026-12-mebn-learning-0-2-0/results-light.png
 imageAlt: "UnBBayes with the original and the learned VehicleIdentification MTheory side by side in the MEBN editor, and the comparison report below them"
 draft: false
@@ -56,7 +56,7 @@ UnBBayes 4.50.0 or later, with the MEBN plug-in 1.22.0 or later. We recommend
 - **Exact export:** learn with the `VALUE` and `ANY` aggregators (the cycle's default) so that every family exports
   exactly. `MODE` is learned but not exported. See the [known limits](https://github.com/UnBBayes/unbbayes/blob/mebn-learning-v0.2.0/python/mebn-learning/docs/export-mtheory.md#limits-read-these-first).
 - **Findings that contradict each other:** in the MEBN window, and in `compare` with questions of your own, many strong
-  ones can give a wrong answer with no error ([#2926](https://github.com/UnBBayes/unbbayes/issues/2926)).
+  ones can give a wrong answer with no error ([#2923](https://github.com/UnBBayes/unbbayes/issues/2923), [#2926](https://github.com/UnBBayes/unbbayes/issues/2926)).
   `mebn-learning query` is not affected.
 - **Large queries:** query time grows quickly with the number of related instances; for a query too large for
   exact inference, use Grounded Gibbs Sampling in UnBBayes.

@@ -1,7 +1,7 @@
 ---
 title: "MEBN Learning 0.2.0: aprenda uma MTheory com dados e abra no UnBBayes"
 summary: "O aprendiz de pesquisa agora entrega ao UnBBayes o que aprende: um comando, ou um item de menu, amostra dados de uma MTheory, aprende uma teoria de volta e escreve um relatório que as compara. O item de menu também abre as duas lado a lado."
-date: 2026-12-24T00:56:00Z
+date: 2026-12-24T01:04:00Z
 image: /news/2026-12-mebn-learning-0-2-0/results-pt-light.png
 imageAlt: "O UnBBayes com a MTheory VehicleIdentification original e a aprendida lado a lado no editor MEBN, e o relatório de comparação embaixo"
 draft: false
@@ -60,7 +60,7 @@ Descompacte `unbbayes.learning.mebn-0.2.0-dist.zip`, da página da versão, na p
   exportada de forma exata. `MODE` é aprendido, mas não exportado. Veja os
   [limites conhecidos](https://github.com/UnBBayes/unbbayes/blob/mebn-learning-v0.2.0/python/mebn-learning/docs/export-mtheory.md#limits-read-these-first) (em inglês).
 - **Evidências que se contradizem:** na janela MEBN, e no `compare` com perguntas suas, muitas evidências fortes assim podem
-  dar uma resposta errada sem nenhum erro ([#2926](https://github.com/UnBBayes/unbbayes/issues/2926)). O
+  dar uma resposta errada sem nenhum erro ([#2923](https://github.com/UnBBayes/unbbayes/issues/2923), [#2926](https://github.com/UnBBayes/unbbayes/issues/2926)). O
   `mebn-learning query` não é afetado.
 - **Consultas grandes:** o tempo de consulta cresce rápido com o número de instâncias relacionadas; para uma
   consulta grande demais para inferência exata, use o Grounded Gibbs Sampling do UnBBayes.
