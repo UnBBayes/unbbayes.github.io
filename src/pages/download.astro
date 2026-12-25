@@ -48,7 +48,7 @@ cd unbbayes && mvn -DskipTests package</code></pre>
         {RELEASES.map((r) => (
           <li id={`release-${r.id}`}>
             <a href={releaseUrl(r)}><strong>{r.name}</strong> {versionOf(r)}</a>
-            <span class="muted"> · {r.what}{r.rest && <> {r.rest.what} <a href={releaseUrl(r.rest)}>{r.rest.tag.slice(r.prefix.length)}</a>.</>}{r.guide && <> <a href={r.guide.url}>{r.guide.label}</a>.</>}</span>
+            <span class="muted"> · {r.what}{r.rest?.map((older) => <> {older.what} <a href={releaseUrl(older)}>{older.tag.slice(r.prefix.length)}</a>.</>)}{r.guide && <> <a href={r.guide.url}>{r.guide.label}</a>.</>}</span>
           </li>
         ))}
       </ul>
