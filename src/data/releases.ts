@@ -36,7 +36,7 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "desktop",
     name: "Desktop app (core)",
-    tag: "v4.52.1",
+    tag: "v4.52.2",
     prefix: "v",
     what: "unbbayes-<version>.zip: the desktop app and the Java library, with SHA256SUMS.txt.",
   },
