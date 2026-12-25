@@ -1,10 +1,10 @@
 ---
 title: "MEBN Learning 0.3.0: aprenda um modelo das suas tabelas, em uma janela"
 summary: "Escolha uma pasta de tabelas. O MEBN Learning acha os problemas nelas, aprende um modelo de todas juntas, testa o modelo em linhas que ele não viu e responde perguntas sobre as suas linhas. E avisa quando não confiar no resultado."
-date: 2026-12-26T00:00:00Z
+date: 2026-12-25T19:41:00Z
 image: /news/2026-12-mebn-learning-0-3-0/quality-pt-light.png
 imageAlt: "A página Qualidade do MEBN Learning: ele prevê quatro de cinco colunas melhor do que as frequências gerais delas, e avisa para não confiar no modelo para late"
-draft: true
+draft: false
 release: mebn-learning-v0.3.0
 ---
 

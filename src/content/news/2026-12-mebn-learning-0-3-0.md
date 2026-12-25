@@ -1,10 +1,10 @@
 ---
 title: "MEBN Learning 0.3.0: learn a model from your own tables, in a window"
 summary: "Choose a folder of tables. MEBN Learning finds the problems in them, learns a model of all of them together, tests it on rows it hasn't seen, and answers questions about your rows. It says when not to rely on the result."
-date: 2026-12-26T00:00:00Z
+date: 2026-12-25T19:41:00Z
 image: /news/2026-12-mebn-learning-0-3-0/quality-light.png
 imageAlt: "The Quality page of MEBN Learning: it predicts four of five columns better than their overall frequencies, and says not to rely on the model for late"
-draft: true
+draft: false
 release: mebn-learning-v0.3.0
 ---
 
