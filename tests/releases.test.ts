@@ -46,11 +46,11 @@ describe("release pins", () => {
     }
   });
 
-  it("point to an older release of the same product for the parts that the newest doesn't hold", () => {
+  it("point to older releases of the same product, each once, for the parts that the newest doesn't hold", () => {
     for (const r of RELEASES) {
-      if (!r.rest) continue;
-      expect(r.rest.tag.startsWith(r.prefix), r.id).toBe(true);
-      expect(r.rest.tag, r.id).not.toBe(r.tag);
+      const tags = (r.rest ?? []).map((older) => older.tag);
+      for (const tag of tags) expect(tag.startsWith(r.prefix), r.id).toBe(true);
+      expect(new Set([r.tag, ...tags]).size, r.id).toBe(tags.length + 1);
     }
   });
 

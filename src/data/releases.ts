@@ -24,8 +24,8 @@ export interface ProductRelease {
   prefix: string;
   /** One line on what the release holds. */
   what: string;
-  /** An older release that still holds the newest version of some parts, when `tag` doesn't hold them all. */
-  rest?: { what: string; tag: string };
+  /** Older releases that still hold the newest version of some parts, newest first, when `tag` doesn't hold them all. */
+  rest?: { what: string; tag: string }[];
   /** The page that shows how to install and first use it, for products whose release page is not enough. */
   guide?: { label: string; url: string };
 }
@@ -43,10 +43,13 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "plugins",
     name: "Plug-ins",
-    tag: "plugins-v4.50.0-p4",
+    tag: "plugins-v4.50.0-p5",
     prefix: "plugins-v",
-    what: "One zip per plug-in: data mining, PR-OWL 2, Metaphor, MSBN, MLN, Junction Tree LPE and incremental junction tree.",
-    rest: { what: "PRM, SBN, OOBN, MEDG, UMP-ST, Noisy-MAX, sampling and the other plug-ins are in", tag: "plugins-v4.50.0-p3" },
+    what: "One zip per plug-in: PR-OWL 2, PR-OWL 2 RL, PR-OWL 2 text mode, MEDG and incremental junction tree.",
+    rest: [
+      { what: "Data mining, Metaphor, MSBN, MLN and Junction Tree LPE are in", tag: "plugins-v4.50.0-p4" },
+      { what: "PRM, SBN, OOBN, UMP-ST, Noisy-MAX, sampling and the other plug-ins are in", tag: "plugins-v4.50.0-p3" },
+    ],
   },
   {
     id: "learning",
@@ -65,15 +68,15 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "mebn-learning",
     name: "MEBN Learning",
-    tag: "mebn-learning-v0.2.0",
+    tag: "mebn-learning-v0.3.0",
     prefix: "mebn-learning-v",
-    what: "Learn an MEBN model from data and open it in UnBBayes, from the command line or with a preview plug-in.",
-    guide: { label: "Tutorial", url: "https://unbbayes.org/unbbayes/tutorials/mebn-learning-headless/" },
+    what: "Learn an MEBN model from your own tables, in a window of UnBBayes (a preview plug-in) or from the command line.",
+    guide: { label: "Tutorial", url: "https://unbbayes.org/unbbayes/tutorials/mebn-learning-own-data-window/" },
   },
   {
     id: "web",
     name: "Web editor (server)",
-    tag: "web-v1.1.0",
+    tag: "web-v1.2.0",
     prefix: "web-v",
     what: "The jar and container image to run the web editor on your own machine or server.",
   },
