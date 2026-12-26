@@ -68,7 +68,7 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "mebn-learning",
     name: "MEBN Learning",
-    tag: "mebn-learning-v0.3.0",
+    tag: "mebn-learning-v0.3.1",
     prefix: "mebn-learning-v",
     what: "Learn an MEBN model from your own tables, in a window of UnBBayes (a preview plug-in) or from the command line.",
     guide: { label: "Tutorial", url: "https://unbbayes.org/unbbayes/tutorials/mebn-learning-own-data-window/" },
