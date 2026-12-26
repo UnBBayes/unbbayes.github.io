@@ -36,7 +36,7 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "desktop",
     name: "Desktop app (core)",
-    tag: "v4.52.2",
+    tag: "v4.53.0",
     prefix: "v",
     what: "unbbayes-<version>.zip: the desktop app and the Java library, with SHA256SUMS.txt.",
   },
@@ -68,7 +68,7 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "mebn-learning",
     name: "MEBN Learning",
-    tag: "mebn-learning-v0.3.1",
+    tag: "mebn-learning-v0.4.0",
     prefix: "mebn-learning-v",
     what: "Learn an MEBN model from your own tables, in a window of UnBBayes (a preview plug-in) or from the command line.",
     guide: { label: "Tutorial", url: "https://unbbayes.org/unbbayes/tutorials/mebn-learning-own-data-window/" },
