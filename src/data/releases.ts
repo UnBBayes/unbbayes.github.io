@@ -61,9 +61,9 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "mebn",
     name: "MEBN plug-in",
-    tag: "mebn-v1.25.0",
+    tag: "mebn-v1.26.0",
     prefix: "mebn-v",
-    what: "Multi-Entity Bayesian Networks (PR-OWL), in the window or headless; 1.25.0 adds tables that count and compare the parents of a node.",
+    what: "Multi-Entity Bayesian Networks (PR-OWL), in the window or headless; 1.26.0 adds numbers, such as a temperature, and repairs answers about links that nobody knows and about later time steps.",
   },
   {
     id: "mebn-learning",
