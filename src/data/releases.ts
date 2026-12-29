@@ -56,7 +56,7 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "learning",
     name: "Learning plug-in",
-    tag: "learning-v1.18.0",
+    tag: "learning-v1.18.1",
     prefix: "learning-v",
     what: "Learn a network's structure and tables from data.",
   },
@@ -70,7 +70,7 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "mebn-learning",
     name: "MEBN Learning",
-    tag: "mebn-learning-v0.4.0",
+    tag: "mebn-learning-v0.5.0",
     prefix: "mebn-learning-v",
     what: "Learn an MEBN model from your own tables, in a window of UnBBayes (a preview plug-in) or from the command line.",
     guide: { label: "Tutorial", url: "https://unbbayes.org/unbbayes/tutorials/mebn-learning-own-data-window/" },
