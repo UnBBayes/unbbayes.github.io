@@ -37,7 +37,7 @@ than the plain share of late flights. And these two flights were among the rows 
 - **Learn from a column that connects two tables** (0.4.0). A flight finds its weather by airport, day and hour, and the hour can now
   help to explain the delay, too.
 - **Give the saved model a number** (0.5.0), such as 149 seats, and it finds the group that the number falls in. In the window you can type
-  one, and it says when the number is beyond everything it learned from. A column with empty cells keeps its groups.
+  one, and it says when the number is beyond everything it learned from. A column with empty cells keeps only its groups.
 - **Take your rows to the MEBN editor** (0.5.0), saved with the model, and ask about them there.
 - **Choose how small counts are treated** (0.5.0), under **Learning settings…**.
 
@@ -82,7 +82,7 @@ The [release page of 0.5.0](https://github.com/UnBBayes/unbbayes/releases/tag/me
 
 You need UnBBayes 4.53.0 or later (not 5.0), the MEBN plug-in 1.26.0 or later, and [uv](https://docs.astral.sh/uv/) 0.13 or later.
 Unzip `unbbayes.learning.mebn-0.5.0-dist.zip` from the [release page](https://github.com/UnBBayes/unbbayes/releases/tag/mebn-learning-v0.5.0) into the `plugins` folder of your
-UnBBayes. MEBN comes on its own: unzip [unbbayes.prs.mebn-1.26.0-dist.zip](https://github.com/UnBBayes/unbbayes/releases/download/mebn-v1.26.0/unbbayes.prs.mebn-1.26.0-dist.zip) there too. Delete older `unbbayes.learning.mebn-…`
+UnBBayes. MEBN is a separate download: unzip [unbbayes.prs.mebn-1.26.0-dist.zip](https://github.com/UnBBayes/unbbayes/releases/download/mebn-v1.26.0/unbbayes.prs.mebn-1.26.0-dist.zip) there too. Delete older `unbbayes.learning.mebn-…`
 and `unbbayes.prs.mebn-…` folders, and choose Tools > "MEBN Learning...". The window installs the program. If a run was stopped in an earlier version, finish it there before you update.
 
 <aside class="card next" aria-labelledby="next-title">

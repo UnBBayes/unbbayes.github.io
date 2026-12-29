@@ -40,7 +40,7 @@ simples proporção de voos atrasados. E esses dois voos estavam entre as linhas
 - **Aprender de uma coluna que liga duas tabelas** (0.4.0). Um voo encontra o seu clima pelo aeroporto, dia e hora, e agora a hora
   também pode ajudar a explicar o atraso.
 - **Dar um número ao modelo salvo** (0.5.0), como 149 assentos, e ele acha o grupo em que o número cai. Na janela você pode digitar um,
-  e ela avisa quando o número passa de tudo o que o modelo viu. Uma coluna com células vazias fica com os grupos.
+  e ela avisa quando o número passa de tudo o que o modelo viu. Uma coluna com células vazias fica só com os grupos.
 - **Levar as suas linhas para o editor MEBN** (0.5.0), salvas com o modelo, e perguntar sobre elas lá.
 - **Escolher como tratar contagens pequenas** (0.5.0), em **Configurações do aprendizado…**.
 
@@ -88,7 +88,7 @@ A [página da versão 0.5.0](https://github.com/UnBBayes/unbbayes/releases/tag/m
 
 Você precisa do UnBBayes 4.53.0 ou mais novo (mas não 5.0), do plug-in MEBN 1.26.0 ou mais novo e do [uv](https://docs.astral.sh/uv/)
 0.13 ou mais novo. Descompacte o `unbbayes.learning.mebn-0.5.0-dist.zip` da [página da versão](https://github.com/UnBBayes/unbbayes/releases/tag/mebn-learning-v0.5.0) na pasta
-`plugins` do seu UnBBayes. O MEBN vem à parte: descompacte ali também o [unbbayes.prs.mebn-1.26.0-dist.zip](https://github.com/UnBBayes/unbbayes/releases/download/mebn-v1.26.0/unbbayes.prs.mebn-1.26.0-dist.zip). Apague as pastas
+`plugins` do seu UnBBayes. O MEBN é um download separado: descompacte ali também o [unbbayes.prs.mebn-1.26.0-dist.zip](https://github.com/UnBBayes/unbbayes/releases/download/mebn-v1.26.0/unbbayes.prs.mebn-1.26.0-dist.zip). Apague as pastas
 antigas `unbbayes.learning.mebn-…` e `unbbayes.prs.mebn-…`, e escolha Ferramentas > "Aprendizado MEBN...". A janela instala o programa. Se uma execução foi parada em uma versão anterior, termine-a lá antes de atualizar.
 
 <aside class="card next" aria-labelledby="next-title">
