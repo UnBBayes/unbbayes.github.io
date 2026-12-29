@@ -36,19 +36,21 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "desktop",
     name: "Desktop app (core)",
-    tag: "v4.54.0",
+    tag: "v4.54.1",
     prefix: "v",
     what: "unbbayes-<version>.zip: the desktop app and the Java library, with SHA256SUMS.txt.",
   },
   {
     id: "plugins",
     name: "Plug-ins",
-    tag: "plugins-v4.50.0-p5",
+    tag: "plugins-v4.54.1-p6",
     prefix: "plugins-v",
-    what: "One zip per plug-in: PR-OWL 2, PR-OWL 2 RL, PR-OWL 2 text mode, MEDG and incremental junction tree.",
+    what: "One zip per plug-in: likelihood weighting and Gibbs sampling. Both need the newest desktop app.",
     rest: [
-      { what: "Data mining, Metaphor, MSBN, MLN and Junction Tree LPE are in", tag: "plugins-v4.50.0-p4" },
-      { what: "PRM, SBN, OOBN, UMP-ST, Noisy-MAX, sampling and the other plug-ins are in", tag: "plugins-v4.50.0-p3" },
+      { what: "MLN is in", tag: "plugins-v4.54.0-p7" },
+      { what: "PR-OWL 2, PR-OWL 2 RL, PR-OWL 2 text mode, MEDG and incremental junction tree are in", tag: "plugins-v4.50.0-p5" },
+      { what: "Data mining, Metaphor, MSBN and Junction Tree LPE are in", tag: "plugins-v4.50.0-p4" },
+      { what: "PRM, SBN, OOBN, UMP-ST, Noisy-MAX, Monte Carlo sampling and the other plug-ins are in", tag: "plugins-v4.50.0-p3" },
     ],
   },
   {
