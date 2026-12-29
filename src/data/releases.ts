@@ -78,7 +78,7 @@ export const RELEASES: ProductRelease[] = [
   {
     id: "web",
     name: "Web editor (server)",
-    tag: "web-v1.2.0",
+    tag: "web-v1.2.1",
     prefix: "web-v",
     what: "The jar and container image to run the web editor on your own machine or server.",
   },
