@@ -1,37 +1,52 @@
 ---
-title: "MEBN Learning 0.5.0: números, e o que a maioria das casas de uma cidade tem"
-summary: "As versões 0.4.0 e 0.5.0 do MEBN Learning, que aprende um modelo probabilístico de várias tabelas ligadas: ele pode usar o valor mais comum de muitas linhas, mantém números como números e leva as suas linhas para o editor MEBN. Com as limitações conhecidas."
+title: "MEBN Learning 0.5.0: aprenda um modelo de tabelas ligadas e faça perguntas a ele"
+summary: "Dê ao MEBN Learning tabelas que apontam umas para as outras, como cidades e suas casas. Ele aprende um modelo probabilístico delas, testa-o e responde a perguntas sobre as suas linhas. O que as versões 0.4.0 e 0.5.0 trazem, e as limitações conhecidas."
 date: 2026-12-29T17:00:00Z
-image: /news/2026-12-mebn-learning-0-5-0/ask-pt-light.png
-imageAlt: "A página Perguntar do MEBN Learning: o voo 33401 atrasa com probabilidade de 33,5 %, contra 24,8 % antes de se saber algo sobre ele, e um aviso diz que é incerto se o modelo prevê o atraso melhor que as frequências"
+image: /news/2026-12-mebn-learning-0-5-0/towns-pt-light.png
+imageAlt: "A página Revisar do MEBN Learning: o estilo de uma cidade depende do clima e da cor mais comum das suas casas, com uma tabela das probabilidades"
 draft: false
 release: mebn-learning-v0.5.0
 ---
 
 <!-- Tradução em português do post 2026-12-mebn-learning-0-5-0. Esta versão é mantida à mão: ao mudar o inglês, mude aqui. -->
 
-**O MEBN Learning aprende um modelo probabilístico de tabelas que apontam umas para as outras, como voos, os seus aviões e o clima
-na hora da partida.** Depois você pode perguntar sobre uma linha: qual a chance de este voo atrasar? Ele aprende em uma janela ou por
-comandos, e você não precisa conhecer MEBN.
+**O MEBN Learning aprende um modelo probabilístico de tabelas que apontam umas para as outras, como cidades e suas casas, ou voos,
+os seus aviões e o clima.** Depois você pode perguntar sobre uma linha: que estilo esta cidade deve ter? Este voo deve atrasar? Ele
+aprende em uma janela ou por comandos, e você não precisa conhecer MEBN.
 
 MEBN (Multi-Entity Bayesian Networks, redes bayesianas de múltiplas entidades) descreve um modelo com uma regra para todas as coisas
 de um tipo, então o mesmo modelo serve para dez voos ou dez mil. Um modelo assim se chama MTheory. Este post cobre duas versões, 0.4.0
 e 0.5.0.
 
-## Um exemplo: este voo vai atrasar?
+## Ele encontra uma regra que conhecemos?
 
-O exemplo tem voos reais que saíram dos aeroportos de Nova York em 2013. O voo 33401 devia sair às 18:20 de um dia de outubro, sem
-chuva registrada. O modelo dá a ele 33,5 % de chance de chegar com 15 minutos de atraso ou mais. Antes de saber algo sobre o voo, a
-resposta era 24,8 %. Para outro voo, previsto para as 18:00 de um dia chuvoso de agosto, a resposta é 65,8 %.
+Aqui estão duas pequenas tabelas inventadas, de cidades e das suas casas. A regra nelas é nossa: em clima frio, o estilo de uma cidade é
+a cor que a maioria das suas casas tem. Em clima quente, é branco.
+
+O modelo encontra a regra. Ele aprendeu que o estilo de uma cidade depende do clima e da cor **mais comum** das suas casas. Em uma
+cidade fria, o estilo é azul com mais de 99 % quando a maioria das casas é azul, vermelho com 94 % quando a maioria é vermelha, e branco
+com 92 % quando a maioria é branca.
+
+<figure class="wide">
+    <img class="only-light" src="/news/2026-12-mebn-learning-0-5-0/towns-pt-light.png" width="2400" height="1520" alt="A página Revisar do MEBN Learning: o estilo de uma cidade depende do clima e da cor mais comum das suas casas, com uma tabela das probabilidades" />
+    <img class="only-dark" src="/news/2026-12-mebn-learning-0-5-0/towns-pt-dark.png" width="2400" height="1520" alt="A mesma página no tema escuro" />
+    <figcaption>O que ele aprendeu: o sinal “+ comum” marca um arco que usa o valor mais comum de muitas linhas.</figcaption>
+</figure>
+
+## Com dados reais: este voo vai atrasar?
+
+Estes são voos que saíram dos aeroportos de Nova York em 2013. O modelo dá ao voo 33401, previsto para as 18:20 de um dia de outubro sem
+chuva registrada, 33,5 % de chance de chegar com 15 minutos de atraso ou mais, contra 24,8 % antes de saber algo sobre ele. Para um voo
+previsto para as 18:00 de um dia chuvoso de agosto, a resposta é 65,8 %.
+
+A janela também diz até onde confiar. No teste com os meses seguintes, ficou **incerto** se o modelo prevê o atraso melhor do que a
+simples proporção de voos atrasados. E esses dois voos estavam entre as linhas de que ele aprendeu, então as respostas não são um teste.
 
 <figure class="wide">
     <img class="only-light" src="/news/2026-12-mebn-learning-0-5-0/ask-pt-light.png" width="2400" height="1520" alt="A página Perguntar do MEBN Learning: o voo 33401 atrasa com probabilidade de 33,5 %, contra 24,8 % antes de se saber algo sobre ele, e um aviso diz que é incerto se o modelo prevê o atraso melhor que as frequências" />
     <img class="only-dark" src="/news/2026-12-mebn-learning-0-5-0/ask-pt-dark.png" width="2400" height="1520" alt="A mesma página no tema escuro" />
     <figcaption>Perguntar: um voo, o que se sabe sobre ele, e até onde confiar na resposta.</figcaption>
 </figure>
-
-A janela também diz até onde confiar. No teste com os meses seguintes, ficou **incerto** se o modelo prevê o atraso melhor do que a
-simples proporção de voos atrasados. E esses dois voos estavam entre as linhas de que ele aprendeu, então as respostas não são um teste.
 
 ## O que dá para fazer agora que não dava com a 0.3.0
 
@@ -44,15 +59,6 @@ simples proporção de voos atrasados. E esses dois voos estavam entre as linhas
 - **Levar as suas linhas para o editor MEBN** (0.5.0), salvas com o modelo, e perguntar sobre elas lá.
 - **Escolher como tratar contagens pequenas** (0.5.0), em **Configurações do aprendizado…**.
 
-Pequenas tabelas inventadas de cidades e casas mostram a primeira, porque nelas conhecemos a regra: em clima frio, o estilo da cidade é a
-cor que a maioria das suas casas tem. O modelo a encontra.
-
-<figure class="wide">
-    <img class="only-light" src="/news/2026-12-mebn-learning-0-5-0/towns-pt-light.png" width="2400" height="1520" alt="A página Revisar do MEBN Learning: o estilo de uma cidade depende do clima e da cor mais comum das suas casas, com uma tabela das probabilidades" />
-    <img class="only-dark" src="/news/2026-12-mebn-learning-0-5-0/towns-pt-dark.png" width="2400" height="1520" alt="A mesma página no tema escuro" />
-    <figcaption>O que ele aprendeu: o sinal “+ comum” marca um arco que usa o valor mais comum de muitas linhas.</figcaption>
-</figure>
-
 ## Confira o que você salvou ou compartilhou antes
 
 - **Uma ligação deixada de fora agora quer dizer que ninguém a conhece** (0.5.0). Antes, os comandos `e2e` e `ask-both` podiam dar uma
@@ -64,25 +70,17 @@ cor que a maioria das suas casas tem. O modelo a encontra.
 
 - **É uma prévia**, e as páginas podem mudar.
 - **Um arco não é uma causa.** Ele diz que uma coluna ajuda a prever outra. *Qualidade* diz em quais colunas não confiar.
-- **A nota do teste é independente na primeira vez.** Se você mudar as escolhas e aprender de novo, as mesmas linhas de teste já foram
-  usadas para escolher.
-- **As respostas sobre um número são as do grupo dele.** 149 e 170 assentos no mesmo grupo dão a mesma resposta, e não há média.
-- **Um modelo salvo com números precisa do plug-in MEBN 1.26.0 ou mais novo.** Se você der o arquivo a outra pessoa, avise: o
-  `report.md` não diz isso, ou cita a 1.25.0 (#4524).
-- **Algo que realmente não tem ligação** não recebe uma resposta certa de um modelo aprendido, porque o modelo nunca viu um caso assim.
-  Deixe de fora uma ligação se você não a conhece, não se ela não existe. Se o MEBN não conseguiu contar todas as ligações
-  desconhecidas, a resposta pode estar errada, e a janela avisa.
 - **As linhas salvas e as pastas de uma execução têm os seus dados.** O arquivo da base de conhecimento (`.plm`) tem as suas linhas. De uma
   execução, dê a outras pessoas o `report.md`, o `report.json` e a pasta `learned/`, e guarde o resto. Um número ainda pode aparecer
   neles, então olhe antes.
-- **O editor MEBN fica lento com bases grandes.** Salvar as suas linhas para com mais de 10.000 delas; o comando `save-data --all-rows` as grava
-  mesmo assim. **Perguntar** funciona com tabelas maiores.
-- **Um modelo com o valor mais comum pode recusar uma pergunta** quando há muito mais linhas ligadas do que havia ao aprender.
-- **Um grupo com probabilidade zero, informado como evidência, é respondido sem aviso** no modelo salvo (#4463).
-- **A 0.5.0 não foi testada à mão, no Windows nem com um leitor de tela.** Programas a testaram no macOS. Os botões de instalar e atualizar da janela não foram testados: o programa foi instalado
-  pelo terminal.
+- **Um modelo salvo com números precisa do plug-in MEBN 1.26.0 ou mais novo.** Se você der o arquivo a outra pessoa, avise: o
+  `report.md` não diz isso, ou cita a 1.25.0 (#4524).
+- **Algo que realmente não tem ligação** não recebe uma resposta certa de um modelo aprendido, porque o modelo nunca viu um caso assim.
+  Deixe de fora uma ligação se você não a conhece, não se ela não existe.
+- **A 0.5.0 não foi testada à mão, no Windows nem com um leitor de tela.** Programas a testaram no macOS. Os botões de instalar e
+  atualizar da janela não foram testados: o programa foi instalado pelo terminal.
 
-A [página da versão 0.5.0](https://github.com/UnBBayes/unbbayes/releases/tag/mebn-learning-v0.5.0) e a [da 0.4.0](https://github.com/UnBBayes/unbbayes/releases/tag/mebn-learning-v0.4.0) têm as listas completas.
+Há outras: veja a [página da versão 0.5.0](https://github.com/UnBBayes/unbbayes/releases/tag/mebn-learning-v0.5.0) e a [da 0.4.0](https://github.com/UnBBayes/unbbayes/releases/tag/mebn-learning-v0.4.0).
 
 ## Experimente
 
