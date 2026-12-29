@@ -37,7 +37,7 @@ than the plain share of late flights. And these two flights were among the rows 
 - **Learn from a column that connects two tables** (0.4.0). A flight finds its weather by airport, day and hour, and the hour can now
   help to explain the delay, too.
 - **Give the saved model a number** (0.5.0), such as 149 seats, and it finds the group that the number falls in. In the window you can type
-  one, and it says when the number is beyond everything it learned from.
+  one, and it says when the number is beyond everything it learned from. A column with empty cells keeps its groups.
 - **Take your rows to the MEBN editor** (0.5.0), saved with the model, and ask about them there.
 - **Choose how small counts are treated** (0.5.0), under **Learning settings…**.
 
@@ -63,12 +63,18 @@ paint that most of its houses have. The model finds it.
 - **An arc isn't a cause.** It says that one column helps to predict another. *Quality* says which columns not to rely on.
 - **The test score is independent the first time.** If you change your choices and learn again, the same test rows have been used to choose.
 - **The answers about a number are those of its group.** 149 and 170 seats in one group give the same answer, and there is no average.
+- **A saved model with numbers needs the MEBN plug-in 1.26.0 or later.** If you give the file to somebody else, tell them: `report.md`
+  doesn't say so, or names 1.25.0 (#4524).
+- **Something that really has no link** gets no right answer from a learned model, because the model never saw one. Leave a link out
+  if you don't know it, not if there is none. If MEBN couldn't count all unknown links, the answer can be wrong, and the window says so.
 - **The saved rows and the run's folders hold your data.** The knowledge base file (`.plm`) has your rows. From a run, give others
   `report.md`, `report.json` and the folder `learned/`, and keep the rest. A number can still appear in them, so look first.
-- **The MEBN editor gets slow with large knowledge bases.** Saving stops above 10,000 rows. **Ask** works with larger tables.
+- **The MEBN editor gets slow with large knowledge bases.** Saving your rows stops above 10,000 of them; the command `save-data --all-rows` writes them
+  all the same. **Ask** works with larger tables.
 - **A model with the most common value can refuse a question** when there are many more linked rows than it learned from.
 - **A group with probability zero, given as evidence, is answered without a message** in the saved model (#4463).
-- **It wasn't tried by hand, on Windows or with a screen reader** for 0.5.0. Programs tried it on macOS.
+- **It wasn't tried by hand, on Windows or with a screen reader** for 0.5.0. Programs tried it on macOS. The window's install and update buttons weren't tried: the program was installed from a
+  terminal.
 
 The [release page of 0.5.0](https://github.com/UnBBayes/unbbayes/releases/tag/mebn-learning-v0.5.0) and [that of 0.4.0](https://github.com/UnBBayes/unbbayes/releases/tag/mebn-learning-v0.4.0) have the full lists.
 
@@ -76,8 +82,8 @@ The [release page of 0.5.0](https://github.com/UnBBayes/unbbayes/releases/tag/me
 
 You need UnBBayes 4.53.0 or later (not 5.0), the MEBN plug-in 1.26.0 or later, and [uv](https://docs.astral.sh/uv/) 0.13 or later.
 Unzip `unbbayes.learning.mebn-0.5.0-dist.zip` from the [release page](https://github.com/UnBBayes/unbbayes/releases/tag/mebn-learning-v0.5.0) into the `plugins` folder of your
-UnBBayes, delete older `unbbayes.learning.mebn-…` and `unbbayes.prs.mebn-…` folders, and choose Tools > "MEBN Learning...". The window
-installs the program. If a run was stopped in an earlier version, finish it there before you update.
+UnBBayes. MEBN comes on its own: unzip [unbbayes.prs.mebn-1.26.0-dist.zip](https://github.com/UnBBayes/unbbayes/releases/download/mebn-v1.26.0/unbbayes.prs.mebn-1.26.0-dist.zip) there too. Delete older `unbbayes.learning.mebn-…`
+and `unbbayes.prs.mebn-…` folders, and choose Tools > "MEBN Learning...". The window installs the program. If a run was stopped in an earlier version, finish it there before you update.
 
 <aside class="card next" aria-labelledby="next-title">
   <p class="eyebrow" id="next-title">Where to go next</p>

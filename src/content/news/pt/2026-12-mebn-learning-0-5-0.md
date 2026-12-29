@@ -40,7 +40,7 @@ simples proporção de voos atrasados. E esses dois voos estavam entre as linhas
 - **Aprender de uma coluna que liga duas tabelas** (0.4.0). Um voo encontra o seu clima pelo aeroporto, dia e hora, e agora a hora
   também pode ajudar a explicar o atraso.
 - **Dar um número ao modelo salvo** (0.5.0), como 149 assentos, e ele acha o grupo em que o número cai. Na janela você pode digitar um,
-  e ela avisa quando o número passa de tudo o que o modelo viu.
+  e ela avisa quando o número passa de tudo o que o modelo viu. Uma coluna com células vazias fica com os grupos.
 - **Levar as suas linhas para o editor MEBN** (0.5.0), salvas com o modelo, e perguntar sobre elas lá.
 - **Escolher como tratar contagens pequenas** (0.5.0), em **Configurações do aprendizado…**.
 
@@ -67,13 +67,20 @@ cor que a maioria das suas casas tem. O modelo a encontra.
 - **A nota do teste é independente na primeira vez.** Se você mudar as escolhas e aprender de novo, as mesmas linhas de teste já foram
   usadas para escolher.
 - **As respostas sobre um número são as do grupo dele.** 149 e 170 assentos no mesmo grupo dão a mesma resposta, e não há média.
+- **Um modelo salvo com números precisa do plug-in MEBN 1.26.0 ou mais novo.** Se você der o arquivo a outra pessoa, avise: o
+  `report.md` não diz isso, ou cita a 1.25.0 (#4524).
+- **Algo que realmente não tem ligação** não recebe uma resposta certa de um modelo aprendido, porque o modelo nunca viu um caso assim.
+  Deixe de fora uma ligação se você não a conhece, não se ela não existe. Se o MEBN não conseguiu contar todas as ligações
+  desconhecidas, a resposta pode estar errada, e a janela avisa.
 - **As linhas salvas e as pastas de uma execução têm os seus dados.** O arquivo da base de conhecimento (`.plm`) tem as suas linhas. De uma
   execução, dê a outras pessoas o `report.md`, o `report.json` e a pasta `learned/`, e guarde o resto. Um número ainda pode aparecer
   neles, então olhe antes.
-- **O editor MEBN fica lento com bases grandes.** Não dá para salvar mais de 10.000 linhas. **Perguntar** funciona com tabelas maiores.
+- **O editor MEBN fica lento com bases grandes.** Salvar as suas linhas para com mais de 10.000 delas; o comando `save-data --all-rows` as grava
+  mesmo assim. **Perguntar** funciona com tabelas maiores.
 - **Um modelo com o valor mais comum pode recusar uma pergunta** quando há muito mais linhas ligadas do que havia ao aprender.
 - **Um grupo com probabilidade zero, informado como evidência, é respondido sem aviso** no modelo salvo (#4463).
-- **A 0.5.0 não foi testada à mão, no Windows nem com um leitor de tela.** Programas a testaram no macOS.
+- **A 0.5.0 não foi testada à mão, no Windows nem com um leitor de tela.** Programas a testaram no macOS. Os botões de instalar e atualizar da janela não foram testados: o programa foi instalado
+  pelo terminal.
 
 A [página da versão 0.5.0](https://github.com/UnBBayes/unbbayes/releases/tag/mebn-learning-v0.5.0) e a [da 0.4.0](https://github.com/UnBBayes/unbbayes/releases/tag/mebn-learning-v0.4.0) têm as listas completas.
 
@@ -81,8 +88,8 @@ A [página da versão 0.5.0](https://github.com/UnBBayes/unbbayes/releases/tag/m
 
 Você precisa do UnBBayes 4.53.0 ou mais novo (mas não 5.0), do plug-in MEBN 1.26.0 ou mais novo e do [uv](https://docs.astral.sh/uv/)
 0.13 ou mais novo. Descompacte o `unbbayes.learning.mebn-0.5.0-dist.zip` da [página da versão](https://github.com/UnBBayes/unbbayes/releases/tag/mebn-learning-v0.5.0) na pasta
-`plugins` do seu UnBBayes, apague as pastas antigas `unbbayes.learning.mebn-…` e `unbbayes.prs.mebn-…`, e escolha Ferramentas >
-"Aprendizado MEBN...". A janela instala o programa. Se uma execução foi parada em uma versão anterior, termine-a lá antes de atualizar.
+`plugins` do seu UnBBayes. O MEBN vem à parte: descompacte ali também o [unbbayes.prs.mebn-1.26.0-dist.zip](https://github.com/UnBBayes/unbbayes/releases/download/mebn-v1.26.0/unbbayes.prs.mebn-1.26.0-dist.zip). Apague as pastas
+antigas `unbbayes.learning.mebn-…` e `unbbayes.prs.mebn-…`, e escolha Ferramentas > "Aprendizado MEBN...". A janela instala o programa. Se uma execução foi parada em uma versão anterior, termine-a lá antes de atualizar.
 
 <aside class="card next" aria-labelledby="next-title">
   <p class="eyebrow" id="next-title">Para continuar</p>
