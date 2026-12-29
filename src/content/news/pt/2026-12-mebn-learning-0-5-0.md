@@ -21,11 +21,11 @@ e 0.5.0.
 ## Ele encontra uma regra que conhecemos?
 
 Aqui estão duas pequenas tabelas inventadas, de cidades e das suas casas. A regra nelas é nossa: em clima frio, o estilo de uma cidade é
-a cor que a maioria das suas casas tem. Em clima quente, é branco.
+a cor que a maioria das suas casas tem. Em clima quente, é branco. Para não ficar fácil demais, o estilo de 8 cidades em cada 100 é sorteado.
 
 O modelo encontra a regra. Ele aprendeu que o estilo de uma cidade depende do clima e da cor **mais comum** das suas casas. Em uma
 cidade fria, o estilo é azul com mais de 99 % quando a maioria das casas é azul, vermelho com 94 % quando a maioria é vermelha, e branco
-com 92 % quando a maioria é branca.
+com 92 % quando a maioria é branca. Um modelo desses pode não responder sobre uma cidade com mais casas do que qualquer uma de que ele aprendeu.
 
 <figure class="wide">
     <img class="only-light" src="/news/2026-12-mebn-learning-0-5-0/towns-pt-light.png" width="2400" height="1520" alt="A página Revisar do MEBN Learning: o estilo de uma cidade depende do clima e da cor mais comum das suas casas, com uma tabela das probabilidades" />

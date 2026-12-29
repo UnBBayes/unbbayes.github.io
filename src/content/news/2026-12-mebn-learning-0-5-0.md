@@ -18,11 +18,11 @@ flights or ten thousand. Such a model is called an MTheory. This post covers two
 ## Does it find a rule that we know?
 
 Here are two small made-up tables, of towns and of their houses. We made the rule in them: in a cold climate, a town's style is the paint
-that most of its houses have. In a hot one, it is white.
+that most of its houses have. In a hot one, it is white. To keep it from being too easy, the style of 8 towns in 100 is drawn at random.
 
 The model finds the rule. It learned that the style of a town depends on its climate and on the **most common** paint of its houses. In a
 cold town, the style is blue with more than 99 % when most houses are blue, red with 94 % when most are red, and white with 92 % when
-most are white.
+most are white. Such a model may give no answer for a town with more houses than any it learned from.
 
 <figure class="wide">
     <img class="only-light" src="/news/2026-12-mebn-learning-0-5-0/towns-light.png" width="2400" height="1520" alt="The Review page of MEBN Learning: the style of a town depends on its climate and on the most common paint of its houses, with a table of the probabilities" />
