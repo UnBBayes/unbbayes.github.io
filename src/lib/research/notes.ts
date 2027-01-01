@@ -15,6 +15,11 @@ export interface ResearchNote {
 
 export const researchNotes: ResearchNote[] = [
   {
+    title: "Each bottleneck was hiding the next. Building software with teams of AI agents: Retrospective 2",
+    href: "/research/agent-org-retrospective-2/",
+    date: new Date("2026-12-31"),
+  },
+  {
     title: "Building software with teams of AI agents at scale: Retrospective 1",
     href: "/research/agent-org-retrospective-1/",
     date: new Date("2026-12-14"),
